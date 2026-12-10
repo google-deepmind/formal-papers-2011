@@ -33,11 +33,11 @@ paper, and cites both the compiling Lean 4 counterexample and the sharp repaired
    $\beta = e$, $a = 1$, $b = 1$, $k = 1$, $x = 0$, and $t = 2$ gives
    $\lvert 2 + 1 \cdot \ln(e / 1)\rvert = 3 < 2\pi$, yet the kernel $t / (e^{t + 1} - 1)$ has a
    simple pole at $t = -1$, so the Maclaurin series diverges at $t = 2$.
-3. **Compiling Lean counterexample** (`Papers/arxiv-1107.5950/UnifiedGenocchiPreliminaries.lean`):
+3. **Compiling Lean counterexample** (`Papers/arxiv_1107_5950/UnifiedGenocchiPreliminaries.lean`):
    - `Papers.arxiv_1107_5950.norm_two_add_log_exp_one_lt_two_pi`,
      `Papers.arxiv_1107_5950.abs_two_add_log_exp_one_lt_two_pi`, and
      `Papers.arxiv_1107_5950.not_summable_ozdenUnifiedPoly_at_two_exp_one`.
-4. **Sharp repaired Lean theorems** (`Papers/arxiv-1107.5950/UnifiedGenocchiPreliminaries.lean`):
+4. **Sharp repaired Lean theorems** (`Papers/arxiv_1107_5950/UnifiedGenocchiPreliminaries.lean`):
    - `Papers.arxiv_1107_5950.hasSum_ozdenUnifiedPoly_of_cpow_ne` (valid on any zero-free open disk
      $\|t\| < R$ around $0$ when $\beta^b \neq a^b$) and
      `Papers.arxiv_1107_5950.hasSum_ozdenUnifiedPoly_of_cpow_eq` (valid on $\|t\| < 2\pi$ when
@@ -62,10 +62,10 @@ paper, and cites both the compiling Lean 4 counterexample and the sharp repaired
    - For $n = 2$, $S_{2, 1, 1/2}(1 \mid 1, 2, 1) = -8/3$ whereas the umbral expansion
      $\sum_{l=0}^2 \binom{2}{l} S_{l, 1, 1/2}(1, 2, 1) [1]_{1/2}^{2-l}$ evaluates to
      $0 + 2(-1) + (-4/3) = -10/3$.
-3. **Compiling Lean counterexamples** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+3. **Compiling Lean counterexamples** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_ne_printed_thm1`
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_ne_printed_cor1`
-4. **Sharp repaired Lean theorem** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+4. **Sharp repaired Lean theorem** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_eq_q_shift_sum` (restoring the $q^{-kx}$
      prefactor).
 
@@ -89,10 +89,10 @@ paper, and cites both the compiling Lean 4 counterexample and the sharp repaired
    - For the repaired rational form, $S_{1, 1^{-1}, (1/2)^{-1}}^{\mathrm{rat}}(1 \mid 1, 2^{-1}, 1)
      = 2$, matching $(-1)^{-1} (1/2)^0 \cdot 2^1 \cdot 1^1 \cdot (-1) = 2$, whereas the printed
      Theorem 4 right-hand side with $a^{3b}$ evaluates to $8$.
-3. **Compiling Lean counterexamples** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+3. **Compiling Lean counterexamples** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_ne_printed_thm3`
    - `Papers.arxiv_1107_5950.unifiedQGenocchiClosedForm_ne_printed_thm4`
-4. **Sharp repaired Lean theorems** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+4. **Sharp repaired Lean theorems** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_eq_closedForm` (without the spurious $a^{-b}$)
    - `Papers.arxiv_1107_5950.unifiedQGenocchiClosedForm_symm` (with $a^b$ in place of $a^{3b}$).
 
@@ -115,11 +115,11 @@ paper, and cites both the compiling Lean 4 counterexample and the sharp repaired
      $(-1) - \frac{1}{2}(-1) = -1/2 \neq +1/2$.
    - At $n = 1$, $k = 1$, $q = 1/2$, $a = 2$, $b = 2$, $\beta = 1$: using $\beta / a = 1/2$ yields
      $-1/3 - \frac{1}{2}(-1/3) = -1/6$, matching neither $+1/4$ nor $-1/4$.
-3. **Compiling Lean counterexamples** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+3. **Compiling Lean counterexamples** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiNumber_ne_printed_thm5_sign`
    - `Papers.arxiv_1107_5950.unifiedQGenocchiNumber_ne_printed_thm5_exp`
    - `Papers.arxiv_1107_5950.unifiedQGenocchiNumber_ne_printed_cor2`
-4. **Sharp repaired Lean theorems** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+4. **Sharp repaired Lean theorems** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiGenFun_shift`,
      `Papers.arxiv_1107_5950.unifiedQGenocchiNumber_sub_mul_one`, and
      `Papers.arxiv_1107_5950.unifiedQGenocchiNumber_sub_umbral_sum`.
@@ -136,9 +136,9 @@ paper, and cites both the compiling Lean 4 counterexample and the sharp repaired
    $(a^b)^{d - 1}$ to match $a^{-b}$. At $d = 2$, $n = 1$, $k = 1$, $q = 1/2$, $x = 0$, $a = 2$,
    $b = 1$, $\beta = 1$, the left-hand side is $-1$ while the unscaled sum on the right-hand side
    is $(1 + 1/2)(-1/3) = -1/2$.
-3. **Compiling Lean counterexample** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+3. **Compiling Lean counterexample** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_ne_printed_thm6`.
-4. **Sharp repaired Lean theorem** (`Papers/arxiv-1107.5950/UnifiedQGenocchiPolynomials.lean`):
+4. **Sharp repaired Lean theorem** (`Papers/arxiv_1107_5950/UnifiedQGenocchiPolynomials.lean`):
    - `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_distribution`.
 
 ---
@@ -156,11 +156,11 @@ paper, and cites both the compiling Lean 4 counterexample and the sharp repaired
    $x = 1$, $k = 1$, $a = 2$, $b = 1$, and $n = 1$,
    $\boldsymbol{\Im}_{1, 1/2}(-1; 1, 2, 1) = 4/3$, whereas
    $-\frac{(1 - 1)!}{1!} S_{1, 1, 1/2}(1 \mid 1, 2, 1) = 1$.
-3. **Compiling Lean counterexample** (`Papers/arxiv-1107.5950/HurwitzZetaInterpolation.lean`):
+3. **Compiling Lean counterexample** (`Papers/arxiv_1107_5950/HurwitzZetaInterpolation.lean`):
    - `Papers.arxiv_1107_5950.unifiedQHurwitzZeta_neg_one_ne_printed_thm8` (using
      `Papers.arxiv_1107_5950.unifiedQHurwitzZeta_neg_one_witness` and
      `Papers.arxiv_1107_5950.unifiedQGenocchiPoly_one_one`).
-4. **Sharp repaired Lean theorems** (`Papers/arxiv-1107.5950/HurwitzZetaInterpolation.lean`):
+4. **Sharp repaired Lean theorems** (`Papers/arxiv_1107_5950/HurwitzZetaInterpolation.lean`):
    - `Papers.arxiv_1107_5950.unifiedQHurwitzZeta_neg_nat_eq_poly_add` (at $s = -n$ for all
      $n, k \in \mathbb{N}$)
    - `Papers.arxiv_1107_5950.unifiedQHurwitzZeta_neg_sub_eq_poly` (at $s = -(n - k)$ for

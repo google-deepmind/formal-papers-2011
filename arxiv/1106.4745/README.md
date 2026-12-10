@@ -184,44 +184,44 @@ Lean 4 counterexample witnesses and amended theorems in `namespace Papers.arxiv_
 ## Module Map
 
 - `Papers/arxiv-1106.4745.lean` — Top-level umbrella re-exporting all 15 leaf modules.
-- `Papers/arxiv-1106.4745/Defs.lean` — §1: Matrix polynomial algebras, diagonalizability (Lemma 1.1),
+- `Papers/arxiv_1106_4745/Defs.lean` — §1: Matrix polynomial algebras, diagonalizability (Lemma 1.1),
   coherent algebras, unique standard basis (Theorem 1.2), Corollary 1.3, Corollary 1.4,
   Observation 1.5, and coherent closure.
-- `Papers/arxiv-1106.4745/PatternDefs.lean` — §§2–3 definitions: `paramPolyMatrix`, pattern
+- `Papers/arxiv_1106_4745/PatternDefs.lean` — §§2–3 definitions: `paramPolyMatrix`, pattern
   matrices, `patternSubspace`, Theorem 2.2 (`sec_one_matPolyAlgebra_eq_coherentClosure_iff`),
   Lemma 3.2 (`lem_J`), `IsPatternPolynomial`, `IsDistancePolynomial`, `IsSuperRegular`,
   `IsGraphPolynomialIn`.
-- `Papers/arxiv-1106.4745/PatternMatrices.lean` — §2 Observation 2.1 and §3 intro: Hadamard-closure
+- `Papers/arxiv_1106_4745/PatternMatrices.lean` — §2 Observation 2.1 and §3 intro: Hadamard-closure
   minimality, Equation (1), Lemma 3.1, Corollary 3.3, complement algebras, and Corollary 3.6.
-- `Papers/arxiv-1106.4745/Properties.lean` — §3.1 Part I: connected regularity, distance
+- `Papers/arxiv_1106_4745/Properties.lean` — §3.1 Part I: connected regularity, distance
   polynomial graphs (Observation 3.8, Lemma 3.9, Corollary 3.10), Theorem 3.11 (Weichsel `⇐`),
   walk-regularity (Theorem 3.12), regularity of pattern graphs (Corollary 3.14), and edge-regularity.
-- `Papers/arxiv-1106.4745/PropertiesExtra.lean` — §3.1 Part II: spectral multiplicities, Biggs's
+- `Papers/arxiv_1106_4745/PropertiesExtra.lean` — §3.1 Part II: spectral multiplicities, Biggs's
   Lemma 3.16, multiple-eigenvalue Corollaries 3.17–3.18, Corollary 3.19, and odd-order `(n + 1)/2`
   dimension bound (Lemma 3.20).
-- `Papers/arxiv-1106.4745/WeichselCounterexample.lean` — §3.1: 12-vertex Cayley graph on `A_4`
+- `Papers/arxiv_1106_4745/WeichselCounterexample.lean` — §3.1: 12-vertex Cayley graph on `A_4`
   refuting the forward direction (`super-regular ⇒ A_i A_j = A_j A_i`) of Theorem 3.11 (Weichsel's
   theorem).
-- `Papers/arxiv-1106.4745/CentralizerAndOrbit.lean` — §4 Part 1: permutation/graph centralizer
+- `Papers/arxiv_1106_4745/CentralizerAndOrbit.lean` — §4 Part 1: permutation/graph centralizer
   algebras, K–R–R–T orbital basis (Theorem 4.2), orbit polynomial graphs, pattern-graph
   automorphisms, and Beezer's prime-order theorem (Lemma 4.6).
-- `Papers/arxiv-1106.4745/DistanceRegular.lean` — §4 Part 3: distance-transitive graphs (Remark 4.7,
+- `Papers/arxiv_1106_4745/DistanceRegular.lean` — §4 Part 3: distance-transitive graphs (Remark 4.7,
   Lemma 4.8, `ZMod 7` circulant non-DT witness), distance-regular graphs, three-term recurrence,
   Damerell's Theorem 4.11, and Corollary 4.12.
-- `Papers/arxiv-1106.4745/DistanceRegularSeparations.lean` — §4 Part 4: complements of `diam ≥ 3`
+- `Papers/arxiv_1106_4745/DistanceRegularSeparations.lean` — §4 Part 4: complements of `diam ≥ 3`
   DRGs (`C_6ᶜ`), trivial-automorphism DRG consequences, 16-vertex Shrikhande graph separation, and
   Figure 1 class hierarchy.
-- `Papers/arxiv-1106.4745/CompactGraphs.lean` — §4 Part 2: `IsCompactGraph` and Godsil's
+- `Papers/arxiv_1106_4745/CompactGraphs.lean` — §4 Part 2: `IsCompactGraph` and Godsil's
   Theorem 4.9 with its orbit-polynomial Corollary 4.10.
-- `Papers/arxiv-1106.4745/CycleSixCompact.lean` — §4 Part 2: complement invariance of compactness,
+- `Papers/arxiv_1106_4745/CycleSixCompact.lean` — §4 Part 2: complement invariance of compactness,
   compactness of `C_6`, and the non-distance-transitive compact graph `C_6ᶜ`.
-- `Papers/arxiv-1106.4745/LineGraphWhitney.lean` — §4 Part 2: distance-transitivity of `L(K_n)`,
+- `Papers/arxiv_1106_4745/LineGraphWhitney.lean` — §4 Part 2: distance-transitivity of `L(K_n)`,
   `C_3 ⊔ C_{n-3}` subgraph, and Whitney's clique-star rigidity.
-- `Papers/arxiv-1106.4745/LineGraphCompact.lean` — §4 Part 2: Godsil's non-compactness theorem
+- `Papers/arxiv_1106_4745/LineGraphCompact.lean` — §4 Part 2: Godsil's non-compactness theorem
   for `L(K_n)` (`n ≥ 7`).
-- `Papers/arxiv-1106.4745/Designs.lean` — §5: `t`-design parameter reduction, Bose–Mesner scheme of
+- `Papers/arxiv_1106_4745/Designs.lean` — §5: `t`-design parameter reduction, Bose–Mesner scheme of
   a pattern polynomial graph, `ℂ[G]` and `V_r(G)` with elementary abelian `2`-group non-graph
   counterexample, `IsPBIBD`, `IsDesignObtainedFrom`, and `𝒟₁`/`𝒟₂`/`𝒟₃`.
-- `Papers/arxiv-1106.4745/PolynomialGraphs.lean` — §6: pattern-matrix subset characterization,
+- `Papers/arxiv_1106_4745/PolynomialGraphs.lean` — §6: pattern-matrix subset characterization,
   `2^(r - 1)` enumeration, coherent closure inclusion and four consequences, circulant graphs in
   `cycleGraph n`, representor polynomials, eigenvalue mapping, and Singularity Lemma.
