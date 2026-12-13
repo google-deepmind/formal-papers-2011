@@ -87,6 +87,9 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
   relative to a given densely ordered Countryman line.
 - `Main.lean`: the headline theorems.
 - `Witnesses.lean`: non-vacuity witnesses.
+- `CRank/`: [MR] Definition 4.2 (the condensation relation `x ∼ y` and the iterated
+  condensations `c_α`; `Rel.lean`, `Quot.lean`, `Stages.lean`) and Theorem 4.3 (the C-rank;
+  `Thm43.lean`).
 
 Import structure: `MooreStatements` ← `Univ/` ← `Facts` (minimality; imported by
 `Univ/Dichotomy/Interval.lean`) ← `Univ/Dichotomy/` ← `Moore` ← `Setup` ← Section 4 modules ←
@@ -111,6 +114,8 @@ into the Section 4 modules.
 | p. 205: the form of the dichotomy used in §4 (no closed interval embeds into `C` or `C*` ⇒ `η_C ⪯ A`) | `Univ.Dichotomy.emb_of_cDense`, `Univ.Dichotomy.mixed_tfae` |
 | Definition of `η_C` (§1, after Theorem 1.4) | `MooreZeta`, `MooreEta`, `IsCountryman.isAronszajnLine_mooreEta` |
 | Definition 4.1: fragmented Aronszajn lines `𝒜_F` | `IsFragmented` |
+| Definition 4.2: condensation `x ∼ y`, the maps `c_α` and the lines `A_α` | `CRank.condRel`, `CRank.stage`, `CRank.c`, `CRank.Aα`, `CRank.c_zero`, `CRank.mem_c_add_one`, `CRank.c_limit` |
+| Theorem 4.3: the condensations stabilize below `ω₂`; the C-rank | `CRank.theorem_4_3`, `CRank.cRank`, `CRank.cRank_lt_omega2_of_isFragmented` |
 | Definition 4.4: the hierarchy `𝒜^α` | `Lvl` (repaired), `OrigLvl` (literal), `origLvl_lvl` |
 | Definition 4.6: rank | `rank`, `rank_mono` |
 | Lemma 4.7 | `lemma_4_7`; parts: `lemma47_one`, `lemma47_two`, `lemma47_three`, `DD_incomparable`, `DD_rank`, `DD_isAronszajnLine` |
@@ -213,14 +218,21 @@ into the Section 4 modules.
     is Countryman; the uses of Fact 3.9 and of dense partitions in §4 are replaced by
     `emb_sigma_of_gaps`, `convex_hit` and `exists_regroup`.
 15. **Theorem 4.5 by a single condensation** (`HRel`: `x ∼ y` iff `[x, y] ∈ ⋃_{α<ω₂} 𝒜^α`)
-    instead of the transfinite condensation and C-rank of Definition 4.2 / Theorem 4.3, which
-    are not formalized; only the bound `α < ω₂` is proved, not "C-rank + 2". [MR] (before
-    Definition 4.2) states that every partition of a fragmented Aronszajn line into convex pieces
-    is a fragmented Aronszajn line. With Aronszajn lines read as uncountable (note 6), this has a
-    gap: [MR] does not check that the partition (the line whose points are the pieces) is
-    uncountable. Under [MR]'s literal class a countable partition is an A-line, so there the
-    claim holds. The formalization uses instead that an uncountable set of representatives is an
-    Aronszajn line.
+    instead of the transfinite condensation and C-rank of Definition 4.2 / Theorem 4.3; only the
+    bound `α < ω₂` is proved, not "C-rank + 2". [MR] (before Definition 4.2) states that every
+    partition of a fragmented Aronszajn line into convex pieces is a fragmented Aronszajn line.
+    With Aronszajn lines read as uncountable (note 6), this has a gap: [MR] does not check that
+    the partition (the line whose points are the pieces) is uncountable. Under [MR]'s literal
+    class a countable partition is an A-line, so there the claim holds. The formalization uses
+    instead that an uncountable set of representatives is an Aronszajn line.
+    Definition 4.2 and Theorem 4.3 themselves are formalized separately in `CRank/`: the
+    condensation relation `CRank.condRel` (`[x, y]` embeds into a sum `∑_{i ∈ I} A_i` with
+    `I ⪯ ℚ` and `A_i ∈ {C, C*}`), the iterated condensations `CRank.stage` / `CRank.c` (by
+    transfinite recursion, unions at limits) and the quotients `CRank.Aα`; Theorem 4.3
+    (`CRank.theorem_4_3`, `CRank.cRank_lt_omega2_of_isFragmented`) is proved in ZFC from
+    `#A ≤ ℵ₁`, as in [MR]. The further claims in [MR]'s proof of Theorem 4.3 (that the
+    condensation of an A-line is an A-line, and the consequences drawn for `A_α` at the C-rank)
+    are not part of its statement and are not formalized; nothing else uses the C-rank.
 16. **Facts used without proof in [MR] are proved**: `#A = ℵ₁` for Aronszajn lines
     (`IsAronszajnLine.mk_eq_aleph_one`) and regularity of `ℵ₂` (made explicit in `InH.sigma`).
 17. **Galvin–Prikry replaced.** The bqo arguments use `IsBQO.sum`, `isBQO_of_finite` and a rank
