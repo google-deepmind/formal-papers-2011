@@ -28,7 +28,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Pos
   this set is finite.
 * **`cohTree`** (GB1b Step 3): `{u : ∃ α, ht u ≤ ι(α,0) ∧ u =* b_α↾ht u}`.
 * Lemma 2.1 `CohTree.finite_code_ne`, Corollary 2.2 `CohTree.finite_code_ne_of_le`, Lemma 3.1
-  `CohTree.finite_diffSet_of_mem`.
+  `finite_diffSet_of_mem`.
 * Theorem 1, Step 4: (H1) `isLowerSet_cohTree`, (H3) `coherent_cohTree`, (H4)
   `finiteChange_cohTree` and `flip_mem_cohTree`, countable levels `countable_level_cohTree`,
   nonempty levels `nonempty_level_cohTree`, `not_countable_cohTree`, both successors

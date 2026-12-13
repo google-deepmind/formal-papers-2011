@@ -202,7 +202,7 @@ def RelCAT (T : Set (Node.{u} Bool)) : Prop :=
   ∀ K Z0 : Set (Node.{u} Bool), K ⊆ T → Z0 ⊆ T → ¬ Z0.Countable →
     ∃ X ⊆ Z0, ¬ X.Countable ∧ IsAntichain (· ≤ ·) X ∧ (meets X ⊆ K ∨ Disjoint (meets X) K)
 
-/-- **Theorem Th** as a statement (G1c §1.5, Part B; Lean form `exists_binMeet_subset` of §5.1):
+/-- **Theorem Th** as a statement (G1c §1.5, Part B; proved under PFA as `thinStmt`):
 for an Aronszajn tree `R ⊆ β^{<ω₁}`, a club `E ∋ 0` and an uncountable antichain `Z ⊆ R ↾ E`,
 there is an uncountable `X ⊆ Z` with `BIN_E(X)`. -/
 def ThinStmt (β : Type) : Prop :=

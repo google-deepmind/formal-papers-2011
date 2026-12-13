@@ -29,7 +29,7 @@ import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Club521
 * `Prm.lemmaB`: **Lemma B** (G3 22.6) for `q, q′ ∈ D*`.
 * `Prm.readOff`: **22.11–22.12**: no filter of `∂(K)` meets every `E^bad_α`, provided `F` has the
   properties of 22.3 and `E′ ∈ 𝓔`. The recursion `α_ξ` of 22.11 is a well-founded recursion on
-  `ω₁` (`exists_strictMono_rho`).
+  `ω₁` (`exists_rec`, with `ρ(q)` from `exists_rho`).
 -/
 
 @[expose] public section

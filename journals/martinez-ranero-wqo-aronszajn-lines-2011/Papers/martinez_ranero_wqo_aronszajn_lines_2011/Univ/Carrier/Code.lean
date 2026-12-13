@@ -30,8 +30,8 @@ functions (G1b §5.3 witness table: "every function returns ∅ on arguments of 
 * `decode`, `skMap`, `skMap2`, `skMapSet`: coded Skolem functions, with `Closed.skMap_mem`,
   `Closed.skMap2_mem`, `Closed.skMapSet_mem`.
 * `ord1`, `ordCode`: `ξ : Omega1` as a countable ordinal and its von Neumann code;
-  `ordCode_mem_iff_lt_delta` (G1b (E2)): for a countable basic-closed `M`, `⌜ξ⌝ ∈ M ↔ ξ < δ_M`,
-  where `delta1 M : Omega1` is `δ_M`; `isSuccLimit_delta1` (G1b (C0)).
+  `IsBasic.ordCode_mem_iff_lt_delta1` (G1b (E2)): for a countable basic-closed `M`,
+  `⌜ξ⌝ ∈ M ↔ ξ < δ_M`, where `delta1 M : Omega1` is `δ_M`; `isSuccLimit_delta1` (G1b (C0)).
 * `entryCode` (entries of an `Encodable` type), `nodeCode` (a node `t : β^{<ω₁}` is coded by
   `⟨⌜len t⌝, {⟨⌜ξ⌝, ⌜t ξ⌝⟩ : ξ < len t}⟩`), `nodeCode_injective`, `nodeCode_mem_aleph_one`.
 * `setCode` (sets of nodes), `setCode_injective`, `setCode_mem_theta1`, `setCode_mem_aleph_two`
