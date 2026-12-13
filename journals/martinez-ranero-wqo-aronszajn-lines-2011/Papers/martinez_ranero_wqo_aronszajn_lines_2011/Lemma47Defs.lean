@@ -21,7 +21,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Setup
 # The lines `D^±_α` of [MR] Lemma 4.7: definition and generic properties
 
 Throughout, `C` satisfies the abstract hypotheses `HypC C` (`Setup.lean`), which hold for every
-densely ordered Countryman line under `MA(ℵ₁)` and `MooreMinimality` (`hypC_of_martinsAxiom`).
+densely ordered Countryman line under `MA(ℵ₁)` (`hypC_of_martinsAxiom`).
 The base lines are `Bse C true = C` and `Bse C false = C*`; we write `D^+_α = DD C α true` and
 `D^-_α = DD C α false`.
 

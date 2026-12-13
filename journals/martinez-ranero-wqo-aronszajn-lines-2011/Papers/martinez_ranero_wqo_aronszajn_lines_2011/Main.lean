@@ -32,13 +32,13 @@ Embeddability is `Nonempty (A ↪o B)`; [MR]'s `A ⪯ B` ("there is a strictly i
 `A → B`") is the same thing for linear orders. No quotient by bi-embeddability is needed: wqo and
 bqo are statements about the quasi-order itself.
 
-**Hypotheses.** Besides `PFA` (`Forcing.ProperForcingAxiom.{u}`), the theorems assume the three
-cited results of J. T. Moore that [MR] uses without proof, as explicit `Prop` hypotheses
-(`Hypotheses.lean`): `MooreMinimality` (Moore 2007), `MooreUniversality` (Moore 2009,
-Theorem 1.2) and `MooreDichotomy` (Moore 2009, Proposition 6.1). These are results Moore proved
-(or, for `MooreDichotomy`, stated without proof). Each contains its own forcing-axiom
-antecedent, so it is exactly the cited statement (`MooreDichotomy` in its corrected form, as
-used by [MR] Thm 3.12).
+**Hypotheses.** The only hypothesis is `PFA` (`Forcing.ProperForcingAxiom.{u}`). [MR] uses
+three results of J. T. Moore without proof: minimality of Countryman lines under `MA(ℵ₁)`
+(Moore 2007; [MR] Fact 3.10), the universality of `η_C` (Moore 2009, Theorem 1.2; [MR]
+Theorem 1.4) and Moore's dichotomy (Moore 2009, Proposition 6.1, stated there without proof;
+[MR] Theorem 3.12). Their statements are in `MooreStatements.lean`; they are proved in this
+package (`mooreMinimality` in `Facts.lean`, `mooreUniversality` and `mooreDichotomy` in
+`Moore.lean`, from the proofs in `Univ/`), so the theorems below do not assume them.
 
 **The line `C`.** [MR] fixes a Countryman line `C`, whose existence in ZFC (Shelah) it cites.
 Here that existence is **proved** (`CountrymanExistence.lean`), and the proofs below
@@ -73,38 +73,35 @@ open PaperLib.Order.BQO
 
 section Headline
 
-variable (hPFA : Forcing.ProperForcingAxiom.{u}) (hMin : MooreMinimality.{u})
-  (hUniv : MooreUniversality.{u}) (hDich : MooreDichotomy.{u})
-include hPFA hMin hUniv hDich
+variable (hPFA : Forcing.ProperForcingAxiom.{u})
+include hPFA
 
 /-- **[MR] Theorem 1.2** (`PFA`): the Aronszajn lines (carriers in `Type u`) are
-well-quasi-ordered by embeddability. Assumes the three cited results of Moore
-(`MooreMinimality`, `MooreUniversality`, `MooreDichotomy`) as explicit hypotheses. -/
+well-quasi-ordered by embeddability. -/
 theorem theorem_1_2 :
     WellQuasiOrdered
       (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  theorem_1_2_of_isCountryman hPFA hUniv hDich isCountryman_denseCountrymanLine hMin
+  theorem_1_2_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 /-- **[MR] Theorem 1.2** (`PFA`), sequence form: every sequence `A 0, A 1, …` of Aronszajn lines
 has indices `i < j` with `A i ⪯ A j`. -/
 theorem theorem_1_2_seq (A : ℕ → Type u) [∀ n, LinearOrder (A n)]
     (hA : ∀ n, Order.IsAronszajnLine (A n)) : ∃ i j, i < j ∧ Nonempty (A i ↪o A j) :=
-  theorem_1_2_seq_of_isCountryman hPFA hUniv hDich isCountryman_denseCountrymanLine hMin A hA
+  theorem_1_2_seq_of_isCountryman hPFA isCountryman_denseCountrymanLine A hA
 
 /-- **[MR] Theorem 4.8** (`PFA`): the Aronszajn lines (carriers in `Type u`) are
-better-quasi-ordered by embeddability. Assumes the three cited results of Moore as explicit
-hypotheses. -/
+better-quasi-ordered by embeddability. -/
 theorem theorem_4_8 :
     Descriptive.IsBetterQuasiOrder
       (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  isBetterQuasiOrder_of_isCountryman hPFA hUniv hDich isCountryman_denseCountrymanLine hMin
+  isBetterQuasiOrder_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 /-- **[MR] Theorem 1.2 for the literal class `𝒜`** of [MR] §1 (`PFA`): the linear orders with
 no `ω₁`, no `ω₁*` and no uncountable suborder of real type (countable orders included) are
 well-quasi-ordered by embeddability. -/
 theorem theorem_1_2_literal :
     WellQuasiOrdered (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  theorem_1_2_literal_of_isCountryman hPFA hUniv hDich isCountryman_denseCountrymanLine hMin
+  theorem_1_2_literal_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 /-- **[MR] Theorem 4.8 for the literal class `𝒜`** of [MR] §1 (`PFA`): the class is
 better-quasi-ordered by embeddability. -/
@@ -114,7 +111,7 @@ theorem theorem_4_8_literal :
   have : IsTrans {L : LinOrd.{u} // IsLiteralA L} (fun A B ↦ Nonempty (A.1 ↪o B.1)) :=
     ⟨fun _ _ _ ⟨f⟩ ⟨g⟩ ↦ ⟨f.trans g⟩⟩
   rw [← isBQO_iff_isBetterQuasiOrder]
-  exact theorem_4_8_literal_of_isCountryman hPFA hUniv hDich isCountryman_denseCountrymanLine hMin
+  exact theorem_4_8_literal_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 end Headline
 

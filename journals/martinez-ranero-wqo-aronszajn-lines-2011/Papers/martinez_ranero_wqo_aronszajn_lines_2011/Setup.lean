@@ -16,8 +16,10 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Hierarchy
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Hypotheses
+public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.MooreStatements
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.SumTools
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Facts
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 import PaperLib.SetTheory.IteratedProperForcing.Semiproper
 
 /-!
@@ -29,11 +31,11 @@ reverse `C*`. They are collected in the `Prop`-valued structures `IsBase` (prope
 "base" line `B ∈ {C, C*}`) and `HypC` (both bases, plus the incomparability of `C` and `C*`).
 
 `hypC_of_martinsAxiom` derives `HypC C` for every **densely ordered** Countryman line `C` from
-`MA(ℵ₁)` and the cited minimality theorem `MooreMinimality` (Moore 2007, Theorem 1.6; [MR]
-Fact 3.10). Every other field is a ZFC fact about Countryman lines; `C × C ⪯ C` ([MR]
-Fact 3.11) is `fact_3_11`. [MR] fixes an `ℵ₁`-dense Countryman line; only its density is used
-here. Working relative to `HypC` keeps the Section 4 files independent of the forcing-axiom
-hypotheses.
+`MA(ℵ₁)`, using Moore's minimality theorem (`mooreMinimality`; Moore 2007, Theorem 1.6; [MR]
+Fact 3.10) for the minimality fields. Every other field is a ZFC fact about Countryman lines,
+except `C × C ⪯ C` ([MR] Fact 3.11), which is `fact_3_11`. [MR] fixes an `ℵ₁`-dense Countryman
+line; only its density is used here. Working relative to `HypC` keeps the Section 4 files
+independent of the forcing axioms.
 
 Under `PFA`, every Countryman line is bi-embeddable with `C` or `C*`
 (`IsCountryman.equi_or_equi_orderDual`), so the paper's literal hierarchy is contained in the
@@ -87,7 +89,7 @@ structure IsBase (B : Type u) [LinearOrder B] : Prop where
   inj : ∃ s : B → Omega1.{u}, Function.Injective s
 
 /-- The hypotheses on `C` used in [MR] Section 4: both `C` and `C*` are base lines, and they
-are incomparable. Derived from `MA(ℵ₁)` and `MooreMinimality` in `hypC_of_martinsAxiom`. -/
+are incomparable. Derived from `MA(ℵ₁)` in `hypC_of_martinsAxiom`. -/
 structure HypC (C : Type u) [LinearOrder C] : Prop where
   /-- `C` is a base line. -/
   base : IsBase C
@@ -126,32 +128,29 @@ theorem isBase_of {B : Type u} [LinearOrder B] (hA : Order.IsAronszajnLine B)
   obtain ⟨j⟩ := hmk
   exact ⟨j, j.injective⟩
 
-/-- **`HypC C` for a densely ordered Countryman line `C`**, from `MA(ℵ₁)` and the cited
+/-- **`HypC C` for a densely ordered Countryman line `C`**, from `MA(ℵ₁)`, by Moore's
 minimality theorem (Moore 2007, Theorem 1.6; [MR] Fact 3.10). -/
-theorem hypC_of_martinsAxiom (hMin : MooreMinimality.{u})
-    (hma : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u})) {C : Type u}
-    [LinearOrder C] (hC : IsCountryman C) [DenselyOrdered C] : HypC C where
-  base := isBase_of hC.isAronszajnLine inferInstance (fact_3_11 hMin hma hC).2
-    fun _ _ hX ⟨f⟩ ↦ (hC.equi_of_orderEmbedding hMin hma (not_countable_iff.mp hX) f).2
+theorem hypC_of_martinsAxiom (hma : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
+    {C : Type u} [LinearOrder C] (hC : IsCountryman C) [DenselyOrdered C] : HypC C where
+  base := isBase_of hC.isAronszajnLine inferInstance (fact_3_11 hma hC).2
+    fun _ _ hX ⟨f⟩ ↦ (hC.equi_of_orderEmbedding hma (not_countable_iff.mp hX) f).2
   base_dual := isBase_of hC.orderDual.isAronszajnLine inferInstance
-    (fact_3_11 hMin hma hC.orderDual).2
-    fun _ _ hX ⟨f⟩ ↦
-      (hC.orderDual.equi_of_orderEmbedding hMin hma (not_countable_iff.mp hX) f).2
+    (fact_3_11 hma hC.orderDual).2
+    fun _ _ hX ⟨f⟩ ↦ (hC.orderDual.equi_of_orderEmbedding hma (not_countable_iff.mp hX) f).2
   not_emb_dual := fun ⟨f⟩ ↦ hC.isEmpty_orderEmbedding_orderDual.false f
   not_dual_emb := fun ⟨f⟩ ↦ hC.isEmpty_orderDual_orderEmbedding.false f
 
 /-- `HypC C` for a densely ordered Countryman line `C` under `PFA` (which implies
 `MA(ℵ₁)`). -/
-theorem hypC_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) (hMin : MooreMinimality.{u})
-    {C : Type u} [LinearOrder C] (hC : IsCountryman C) [DenselyOrdered C] : HypC C :=
-  hypC_of_martinsAxiom hMin hPFA.martinsAxiom_aleph_one hC
+theorem hypC_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) {C : Type u} [LinearOrder C]
+    (hC : IsCountryman C) [DenselyOrdered C] : HypC C :=
+  hypC_of_martinsAxiom hPFA.martinsAxiom_aleph_one hC
 
 /-- Under `PFA`, [MR]'s literal hierarchy (Def 4.4: Countryman lines at level `0`, `≡` to sums
 at higher levels) is contained in the repaired one. -/
-theorem origLvl_lvl (hPFA : Forcing.ProperForcingAxiom.{u}) (hMin : MooreMinimality.{u})
-    (hDich : MooreDichotomy.{u}) {C : Type u} [LinearOrder C] (hC : IsCountryman C)
-    {α : Ordinal.{u}} {A : LinOrd.{u}} (hA : OrigLvl C α A) : Lvl C α A :=
-  hA.lvl fun _ _ hD ↦
-    (hC.equi_or_equi_orderDual hPFA hMin hDich hD).imp (fun e ↦ e.1) fun e ↦ e.1
+theorem origLvl_lvl (hPFA : Forcing.ProperForcingAxiom.{u}) {C : Type u} [LinearOrder C]
+    (hC : IsCountryman C) {α : Ordinal.{u}} {A : LinOrd.{u}} (hA : OrigLvl C α A) :
+    Lvl C α A :=
+  hA.lvl fun _ _ hD ↦ (hC.equi_or_equi_orderDual hPFA hD).imp (fun e ↦ e.1) fun e ↦ e.1
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011

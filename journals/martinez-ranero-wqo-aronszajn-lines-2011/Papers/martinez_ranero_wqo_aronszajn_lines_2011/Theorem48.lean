@@ -23,6 +23,7 @@ public import PaperLib.Order.WellQuasiOrder.BetterQuasiOrder.Basic
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LevelBQO
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LvlALine
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 import PaperLib.Order.WellQuasiOrder.BetterQuasiOrder.Ramsey
 
 /-!
@@ -30,8 +31,8 @@ import PaperLib.Order.WellQuasiOrder.BetterQuasiOrder.Ramsey
 
 This file assembles [MR] Theorem 4.8 ("(PFA) the class of Aronszajn lines is
 better-quasi-ordered by embeddability") **relative to a given densely ordered Countryman line
-`C`**, under `PFA` and the three cited hypotheses of `Hypotheses.lean`. The final headline
-theorems (in `Main.lean`) remove the parameter `C` using the existence of such a line in ZFC.
+`C`**, under `PFA`. The final headline theorems (in `Main.lean`) remove the parameter `C` using
+the existence of such a line in ZFC.
 
 ## Final assembly (repair of [MR]'s last step)
 
@@ -54,7 +55,7 @@ used, so the results below assume `[DenselyOrdered C]`, which every `ℵ₁`-den
 All names are in the namespace `Papers.martinez_ranero_wqo_aronszajn_lines_2011`.
 
 - `IsAleph1Dense`: [MR] Definition 3.7.
-- `lemma_4_7`: [MR] Lemma 4.7 (repaired hierarchy; `MA(ℵ₁)` and minimality only).
+- `lemma_4_7`: [MR] Lemma 4.7 (repaired hierarchy; `MA(ℵ₁)` only).
 - `isBQO_isFragmented`: the fragmented Aronszajn lines are bqo.
 - `theorem_4_8_of_isCountryman`, `isBetterQuasiOrder_of_isCountryman`,
   `theorem_1_2_of_isCountryman`, `theorem_1_2_seq_of_isCountryman`: [MR] Theorems 4.8 and 1.2
@@ -114,14 +115,14 @@ incomparable; moreover
 3. every `A ∈ 𝒜^α` satisfies `A ≡ D^+_α`, or `A ≡ D^-_α`, or `A ≺ D^+_α` and `A ≺ D^-_α`
    (strict, as [MR] states; [MR]'s proof gives only `⪯`).
 
-[MR] states the lemma under `MA(ℵ₁)`. For the repaired hierarchy `Lvl`, `MA(ℵ₁)` plus
-`MooreMinimality` suffice, and that is what is proved. For the literal Definition 4.4, clause (3)
+[MR] states the lemma under `MA(ℵ₁)`, and for the repaired hierarchy `Lvl` that is what is
+proved (`MA(ℵ₁)` enters through Moore's minimality theorem, `mooreMinimality`, via
+`hypC_of_martinsAxiom`). For the literal Definition 4.4, clause (3)
 at `α = 0` would need every Countryman line to be `≡ C` or `≡ C*`, which is consistently false
 under `MA(ℵ₁)` alone (Moore–Todorčević 2026, arXiv:2610.05574; Polymeris 2026,
 arXiv:2610.05582) and follows under `PFA`. -/
-theorem lemma_4_7 (hMin : MooreMinimality.{u})
-    (hma : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u})) (hCc : IsCountryman C)
-    [DenselyOrdered C] {α : Ordinal.{u}} (hα : α < ω_ 2) :
+theorem lemma_4_7 (hma : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
+    (hCc : IsCountryman C) [DenselyOrdered C] {α : Ordinal.{u}} (hα : α < ω_ 2) :
     (∀ b, Lvl C α (DD C α b) ∧ Order.IsAronszajnLine (DD C α b) ∧ rank C (DD C α b) = α) ∧
       ¬ Nonempty (DD C α true ↪o DD C α false) ∧ ¬ Nonempty (DD C α false ↪o DD C α true) ∧
       (Equi (C ×ₗ DD C α true) (DD C α true) ∧ Equi (Cᵒᵈ ×ₗ DD C α false) (DD C α false)) ∧
@@ -130,7 +131,7 @@ theorem lemma_4_7 (hMin : MooreMinimality.{u})
       ∀ A : LinOrd.{u}, Lvl C α A →
         Equi A (DD C α true) ∨ Equi A (DD C α false) ∨
           ∀ b, Nonempty (A ↪o DD C α b) ∧ ¬ Nonempty (DD C α b ↪o A) := by
-  have hC := hypC_of_martinsAxiom hMin hma hCc
+  have hC := hypC_of_martinsAxiom hma hCc
   have hα' := card_le_aleph_one_iff_lt_omega2.mpr hα
   refine ⟨fun b ↦ ⟨DD_mem hC hα' b, DD_isAronszajnLine hC hα' b, DD_rank hC hα' b⟩,
     DD_incomparable hC hα' true, DD_incomparable hC hα' false,
@@ -142,20 +143,18 @@ theorem lemma_4_7 (hMin : MooreMinimality.{u})
 
 section Theorem48
 
-variable (hPFA : Forcing.ProperForcingAxiom.{u}) (hUniv : MooreUniversality.{u})
-  (hDich : MooreDichotomy.{u}) (hCc : IsCountryman C)
-include hPFA hDich hCc
+variable (hPFA : Forcing.ProperForcingAxiom.{u}) (hCc : IsCountryman C)
+include hPFA hCc
 
 /-- **The fragmented Aronszajn lines are bqo** under embeddability (`PFA`, relative to
 `HypC C`). -/
 theorem isBQO_isFragmented (hC : HypC C) :
     IsBQO (fun A B : {A : LinOrd.{u} // IsFragmented C A} ↦ Emb A.1 B.1) :=
-  IsBQO.of_reflect (fun A ↦ (⟨A.1, inH_of_isFragmented hPFA hDich hCc hC A.2⟩ : EmbQ (InH C)))
+  IsBQO.of_reflect (fun A ↦ (⟨A.1, inH_of_isFragmented hPFA hCc hC A.2⟩ : EmbQ (InH C)))
     (fun _ _ hAB ↦ hAB) (inH_bqo hC)
 
-include hUniv in
-/-- **[MR] Theorem 4.8, relative to `HypC C`**: under `PFA`, universality and the dichotomy,
-the Aronszajn lines (carriers in `Type u`) are bqo under embeddability. -/
+/-- **[MR] Theorem 4.8, relative to `HypC C`**: under `PFA`, the Aronszajn lines (carriers in
+`Type u`) are bqo under embeddability. -/
 theorem isBQO_aronszajnLine_of_hypC (hC : HypC C) :
     IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Emb A.1 B.1) := by
   classical
@@ -165,7 +164,7 @@ theorem isBQO_aronszajnLine_of_hypC (hC : HypC C) :
     intro A
     by_cases hη : Emb (MooreEta C) A.1
     · exact ⟨Sum.inl PUnit.unit, hη⟩
-    · exact ⟨Sum.inr ⟨A.1, inH_of_isFragmented hPFA hDich hCc hC ⟨A.2, hη⟩⟩, Equi.refl _⟩
+    · exact ⟨Sum.inr ⟨A.1, inH_of_isFragmented hPFA hCc hC ⟨A.2, hη⟩⟩, Equi.refl _⟩
   choose σ hσ using key
   refine IsBQO.of_reflect σ (fun A B hAB ↦ ?_)
     (IsBQO.sum (bqo_of_wellFoundedLT PUnit.{1}) (inH_bqo hC))
@@ -177,20 +176,19 @@ theorem isBQO_aronszajnLine_of_hypC (hC : HypC C) :
   intro hAB hA hB
   cases hAB with
   | inl _ =>
-    exact Emb.trans (theorem_1_4 hPFA hUniv hCc A.2) (hB : Emb (MooreEta C) B.1)
+    exact Emb.trans (theorem_1_4 hPFA hCc A.2) (hB : Emb (MooreEta C) B.1)
   | @inr X Y hXY =>
     have hXY' : Emb X.1 Y.1 := hXY
     exact (hA : Equi A.1 X.1).1.trans (hXY'.trans (hB : Equi B.1 Y.1).2)
 
-variable (hMin : MooreMinimality.{u}) [DenselyOrdered C]
-include hUniv hMin
+variable [DenselyOrdered C]
 
-/-- **[MR] Theorem 4.8** for a given densely ordered Countryman line `C` (`PFA` and the three
-cited hypotheses): the Aronszajn lines with carriers in `Type u` are bqo under embeddability, in
-the locally-constant-map form `PaperLib.Order.BQO.IsBQO`. -/
+/-- **[MR] Theorem 4.8** for a given densely ordered Countryman line `C` (`PFA`): the Aronszajn
+lines with carriers in `Type u` are bqo under embeddability, in the locally-constant-map form
+`PaperLib.Order.BQO.IsBQO`. -/
 theorem theorem_4_8_of_isCountryman :
     IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  isBQO_aronszajnLine_of_hypC hPFA hUniv hDich hCc (hypC_of_pfa hPFA hMin hCc)
+  isBQO_aronszajnLine_of_hypC hPFA hCc (hypC_of_pfa hPFA hCc)
 
 /-- **[MR] Theorem 4.8** for a given densely ordered Countryman line `C`, stated with
 `Descriptive.IsBetterQuasiOrder`. -/
@@ -200,32 +198,32 @@ theorem isBetterQuasiOrder_of_isCountryman :
   have : IsTrans {L : LinOrd.{u} // Order.IsAronszajnLine L}
       (fun A B ↦ Nonempty (A.1 ↪o B.1)) := ⟨fun _ _ _ ⟨f⟩ ⟨g⟩ ↦ ⟨f.trans g⟩⟩
   rw [← isBQO_iff_isBetterQuasiOrder]
-  exact theorem_4_8_of_isCountryman hPFA hUniv hDich hCc hMin
+  exact theorem_4_8_of_isCountryman hPFA hCc
 
 /-- **[MR] Theorem 1.2** for a given densely ordered Countryman line `C`: the Aronszajn lines
 are well-quasi-ordered by embeddability. -/
 theorem theorem_1_2_of_isCountryman :
     WellQuasiOrdered
       (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  (theorem_4_8_of_isCountryman hPFA hUniv hDich hCc hMin).wellQuasiOrdered
+  (theorem_4_8_of_isCountryman hPFA hCc).wellQuasiOrdered
 
 /-- **[MR] Theorem 1.2**, sequence form, for a given densely ordered Countryman line `C`: in
 every sequence of Aronszajn lines there are `i < j` with `A i ⪯ A j`. -/
 theorem theorem_1_2_seq_of_isCountryman (A : ℕ → Type u) [∀ n, LinearOrder (A n)]
     (hA : ∀ n, Order.IsAronszajnLine (A n)) : ∃ i j, i < j ∧ Nonempty (A i ↪o A j) :=
-  theorem_1_2_of_isCountryman hPFA hUniv hDich hCc hMin fun n ↦ ⟨LinOrd.of (A n), hA n⟩
+  theorem_1_2_of_isCountryman hPFA hCc fun n ↦ ⟨LinOrd.of (A n), hA n⟩
 
 /-- **[MR] Theorem 4.8 for the literal class `𝒜`** of [MR] §1 (countable orders included),
 for a given densely ordered Countryman line `C`. -/
 theorem theorem_4_8_literal_of_isCountryman :
     IsBQO (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  isBQO_literal_of_isBQO (theorem_4_8_of_isCountryman hPFA hUniv hDich hCc hMin)
+  isBQO_literal_of_isBQO (theorem_4_8_of_isCountryman hPFA hCc)
 
 /-- **[MR] Theorem 1.2 for the literal class `𝒜`** of [MR] §1, for a given densely ordered
 Countryman line `C`. -/
 theorem theorem_1_2_literal_of_isCountryman :
     WellQuasiOrdered (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) :=
-  (theorem_4_8_literal_of_isCountryman hPFA hUniv hDich hCc hMin).wellQuasiOrdered
+  (theorem_4_8_literal_of_isCountryman hPFA hCc).wellQuasiOrdered
 
 end Theorem48
 

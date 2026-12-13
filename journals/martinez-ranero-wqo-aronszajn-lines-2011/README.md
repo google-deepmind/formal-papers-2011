@@ -23,7 +23,9 @@ cited below as [MR].
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this `README.md` are an
   AI-generated mathematical formalization, written under human direction, adapted from the
   published article: statements and proofs were translated into Lean 4, some arguments were
-  repaired or replaced (see Formalization Notes). No endorsement by or affiliation with the
+  repaired or replaced (see Formalization Notes). The modules under `Univ/` prove results that
+  [MR] cites from J. T. Moore (and S. Todorčević); those proofs are not adapted from [MR] (see
+  "Proofs of Moore's results" below for their sources). No endorsement by or affiliation with the
   original author or copyright holder is implied.
 
 The Lean 4 code is licensed under Apache-2.0 (see [`LICENSE`](LICENSE)).
@@ -38,18 +40,18 @@ that every Aronszajn line into which Moore's universal line `η_C` does not embe
 level (Theorem 4.5), and puts `η_C` on top.
 
 This package formalizes that argument completely under the standard Lean axioms
-(`lake exe axioms` reports no PaperLib megatheorems), with **three explicit
-hypotheses** for the results of J. T. Moore that [MR] cites without proof:
+(`lake exe axioms` reports no PaperLib megatheorems), and it also **proves the three results of
+J. T. Moore that [MR] cites without proof**:
 
-| Hypothesis (`Hypotheses.lean`) | Statement (each includes its own forcing-axiom antecedent) | Source |
-| :--- | :--- | :--- |
-| `MooreMinimality` | `MA(ℵ₁)` ⇒ every Countryman line embeds into each of its uncountable suborders | Moore, Michigan Math. J. 55 (2007), Thm 1.6; [MR] Fact 3.10 |
-| `MooreUniversality` | `PFA` ⇒ for every Countryman `C`, every Aronszajn line embeds into `η_C` | Moore, Math. Res. Lett. 16 (2009), Thm 1.2; [MR] Thm 1.4 |
-| `MooreDichotomy` | `PFA` ⇒ every Aronszajn line `A` is bi-embeddable with `η_C`, or has a nonempty interval bi-embeddable with `C` or `C*` | Moore 2009, Prop. 6.1; [MR] Thm 3.12 |
+| Statement (`MooreStatements.lean`) | Content (each includes its own forcing-axiom antecedent) | Source | Proof |
+| :--- | :--- | :--- | :--- |
+| `MooreMinimality` | `MA(ℵ₁)` ⇒ every Countryman line embeds into each of its uncountable suborders | Moore, Michigan Math. J. 55 (2007), Thm 1.6; [MR] Fact 3.10 | `mooreMinimality` (`Facts.lean`, from `Univ/Minimality/`) |
+| `MooreUniversality` | `PFA` ⇒ for every Countryman `C`, every Aronszajn line embeds into `η_C` | Moore, Math. Res. Lett. 16 (2009), Thm 1.2; [MR] Thm 1.4 | `mooreUniversality` (`Moore.lean`, from `Univ/`) |
+| `MooreDichotomy` | `PFA` ⇒ every Aronszajn line `A` is bi-embeddable with `η_C`, or has a nonempty interval bi-embeddable with `C` or `C*` | Moore 2009, Prop. 6.1 (stated without proof); [MR] Thm 3.12 | `mooreDichotomy` (`Moore.lean`, from `Univ/Dichotomy/`) |
 
-The headline theorems take exactly `(hPFA : Forcing.ProperForcingAxiom.{u})
-(hMin : MooreMinimality.{u}) (hUniv : MooreUniversality.{u}) (hDich : MooreDichotomy.{u})`.
-The existence of a Countryman line (Shelah), which [MR] also cites, is **proved** here in ZFC.
+The headline theorems take exactly one hypothesis, `(hPFA : Forcing.ProperForcingAxiom.{u})`,
+and no theorem of the package takes any of the three statements as a hypothesis. The existence
+of a Countryman line (Shelah), which [MR] also cites, is **proved** here in ZFC.
 
 ## Module Structure
 
@@ -67,8 +69,12 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
   (`DenseCountrymanLine`).
 - `MooreLine.lean`: Moore's lines `ζ_C`, `η_C` (`MooreEta`); `C, C* ⪯ η_C`; `η_C` is an
   Aronszajn line; dependence on `C` only up to `≡` and reversal.
-- `Hypotheses.lean`: the three hypotheses and their direct consequences ([MR] Facts 3.10, 3.11,
-  Theorems 1.3, 1.4, 3.12).
+- `MooreStatements.lean`: the statements `MooreMinimality`, `MooreUniversality`,
+  `MooreDichotomy` of Moore's three results.
+- `Facts.lean`: `mooreMinimality` and [MR] Facts 3.10 and 3.11 (`MA(ℵ₁)`).
+- `Moore.lean`: `mooreUniversality`, `mooreDichotomy` and [MR] Theorems 1.3, 1.4 and 3.12
+  (`PFA`), with the facts about `η_C` and Countryman lines used in Section 4.
+- `Univ/`: the proofs of Moore's three results (see "Proofs of Moore's results" below).
 - `SumTools.lean`, `Hierarchy.lean`, `Setup.lean`: sum manipulations; the hierarchy `Lvl`
   (repaired Definition 4.4), [MR]'s literal `OrigLvl`, rank; the standing hypothesis `HypC C`.
 - `Lemma47Defs.lean`, `Lemma47.lean`: the lines `D^±_α` (`DD`) and [MR] Lemma 4.7.
@@ -82,6 +88,11 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
 - `Main.lean`: the headline theorems.
 - `Witnesses.lean`: non-vacuity witnesses.
 
+Import structure: `MooreStatements` ← `Univ/` ← `Facts` (minimality; imported by
+`Univ/Dichotomy/Interval.lean`) ← `Univ/Dichotomy/` ← `Moore` ← `Setup` ← Section 4 modules ←
+`Main`. `Facts` and `Moore` import `Univ/` privately, so the `Univ/` declarations do not leak
+into the Section 4 modules.
+
 ## Formalized Results
 
 | [MR] item | Lean declaration(s) |
@@ -90,12 +101,14 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
 | Theorem 4.8 (PFA): Aronszajn lines are bqo | `theorem_4_8`; literal class: `theorem_4_8_literal`; relative to a given `C`: `theorem_4_8_of_isCountryman` |
 | §1: Aronszajn line, literal class `𝒜` | `Order.IsAronszajnLine` (PaperLib), `IsLiteralA`, `isLiteralA_iff` |
 | §1: existence of Countryman lines (Shelah, cited) | `exists_isCountryman`, `isCountryman_countrymanLine`, `isCountryman_denseCountrymanLine` (proved) |
-| Theorem 1.3 (Moore's basis theorem for A-lines, PFA) | `theorem_1_3` (derived from `MooreDichotomy`) |
+| Moore's minimality theorem (MA(ℵ₁)), universality theorem and dichotomy (PFA), cited | `mooreMinimality`, `mooreUniversality`, `mooreDichotomy` (proved) |
+| Theorem 1.3 (Moore's basis theorem for A-lines, PFA) | `theorem_1_3` (derived from `mooreDichotomy`) |
 | Theorem 1.4 (Moore, PFA): `η_C` is universal | `theorem_1_4`, `MooreEta.isGreatest` |
 | Definition 3.7: `ℵ₁`-dense line | `IsAleph1Dense`, `IsAleph1Dense.denselyOrdered`, `MooreEta.isAleph1Dense` |
 | Fact 3.10 ([MR] cites Todorčević, *Walks*; MA): Countryman lines are minimal | `fact_3_10`, `fact_3_10_of_pfa`, `IsCountryman.equi_of_orderEmbedding` |
 | Fact 3.11 (MA): `C ≡ C × C` | `fact_3_11`, `fact_3_11_of_pfa` |
 | Theorem 3.12 (Moore, PFA): dichotomy | `theorem_3_12` |
+| p. 205: the form of the dichotomy used in §4 (no closed interval embeds into `C` or `C*` ⇒ `η_C ⪯ A`) | `Univ.Dichotomy.emb_of_cDense`, `Univ.Dichotomy.mixed_tfae` |
 | Definition of `η_C` (§1, after Theorem 1.4) | `MooreZeta`, `MooreEta`, `IsCountryman.isAronszajnLine_mooreEta` |
 | Definition 4.1: fragmented Aronszajn lines `𝒜_F` | `IsFragmented` |
 | Definition 4.4: the hierarchy `𝒜^α` | `Lvl` (repaired), `OrigLvl` (literal), `origLvl_lvl` |
@@ -107,38 +120,36 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
 
 ## Formalization Notes
 
-### Hypotheses and set-theoretic inputs
+### Moore's results and set-theoretic inputs
 
-1. **Three cited results are explicit hypotheses.** `MooreMinimality`, `MooreUniversality` and
-   `MooreDichotomy` are `Prop`-valued definitions whose bodies are the cited statements,
-   *including* their forcing-axiom antecedents, so each is a ZFC statement that Moore proved or
-   stated. They are hypotheses rather than axioms for two reasons. Repository rules allow
-   published theorems to be assumed only as `megatheorem`s in the shared library `PaperLib`, and
-   the maintainers declined these as standalone `PaperLib` additions. In addition,
-   `MooreDichotomy` (Moore 2009, Proposition 6.1) appears in that paper's concluding remarks
-   without proof, and as printed its first alternative reads "bi-embeddable with C" where `η_C`
-   is meant: the printed version is false, since `η_C` itself is an Aronszajn line that is not
-   bi-embeddable with `C` (`C* ⪯ η_C` but `C* ⋠ C`), every interval of `η_C` with at least two
-   points contains a copy of `η_C` (hence of both `C` and `C*`), and an interval bi-embeddable
-   with `C` or `C*` is uncountable. The hypothesis states the corrected version, which is what
-   [MR] Theorem 3.12 uses.
-   Each labelled result takes only the hypotheses its proof uses.
+1. **The three cited results of Moore are proved.** `MooreMinimality`, `MooreUniversality` and
+   `MooreDichotomy` (`MooreStatements.lean`) are `Prop`-valued definitions whose bodies are the
+   cited statements, *including* their forcing-axiom antecedents, so each is a ZFC statement.
+   They are proved as `mooreMinimality` (`Facts.lean`), `mooreUniversality` and `mooreDichotomy`
+   (`Moore.lean`) from the proofs in `Univ/` (see "Proofs of Moore's results" below), and no
+   theorem of the package assumes them. `MooreDichotomy` (Moore 2009, Proposition 6.1) appears
+   in that paper's concluding remarks without proof, and as printed its first alternative reads
+   "bi-embeddable with C" where `η_C` is meant: the printed version is false, since `η_C` itself
+   is an Aronszajn line that is not bi-embeddable with `C` (`C* ⪯ η_C` but `C* ⋠ C`), every
+   interval of `η_C` with at least two points contains a copy of `η_C` (hence of both `C` and
+   `C*`), and an interval bi-embeddable with `C` or `C*` is uncountable. The statement is the
+   corrected version, which is what [MR] Theorem 3.12 uses. Each labelled result takes only the
+   forcing axiom its proof uses (`MA(ℵ₁)` for Facts 3.10, 3.11 and Lemma 4.7, `PFA` otherwise).
 2. **Derived, not assumed.** [MR] Theorem 1.3 (Moore's basis theorem, for Aronszajn lines) is
-   derived from `MooreDichotomy` and `C ⪯ η_C`; "under PFA every Countryman line is
-   bi-embeddable with `C` or `C*`" is derived from it and minimality
+   derived from the dichotomy and `C ⪯ η_C` (`theorem_1_3`); "under PFA every Countryman line
+   is bi-embeddable with `C` or `C*`" is derived from it and minimality
    (`IsCountryman.equi_or_equi_orderDual`); PFA ⇒ MA(ℵ₁) is PaperLib's
-   `Forcing.ProperForcingAxiom.martinsAxiom_aleph_one`. Theorem 1.3 is a published theorem
-   (Moore 2006), but here it is obtained from `MooreDichotomy`, which Moore stated without proof;
-   deriving it this way avoids a fourth hypothesis.
+   `Forcing.ProperForcingAxiom.martinsAxiom_aleph_one`. (The proofs in `Univ/` also prove Moore's
+   basis theorem for Aronszajn lines directly, as `Univ.BasisN.basisN`.)
 3. **Countryman lines exist (proved).** [MR] cites Shelah for the existence of a Countryman
    line. `CountrymanExistence.lean` proves it in ZFC via a coherent finite-to-one sequence
    `e_α : α → ℕ` (`α < ω₁`, in the style of Todorčević), ordering the set `{e_α}`
    lexicographically; the Countryman property is proved directly by a finite-signature argument.
    The construction uses only finite-to-one (not injective) maps, and the line is the set of top
    nodes, not the whole tree.
-4. **What cannot be witnessed.** `PFA` is independent of ZFC, and the three hypotheses are
-   results Moore proved (or, for `MooreDichotomy`, stated without proof), whose proofs are not
-   formalized, so the headline binders cannot be instantiated inside Lean. `Witnesses.lean` shows in ZFC that everything else is non-vacuous:
+4. **What cannot be witnessed.** `PFA` is independent of ZFC, so the headline binder
+   `hPFA` cannot be instantiated inside Lean. `Witnesses.lean` shows in ZFC that everything else
+   is non-vacuous:
    Aronszajn lines exist (two of them incomparable), the literal class has countable and
    uncountable members, the structural binders `IsCountryman C` and `[DenselyOrdered C]` of
    Lemma 4.7 and Theorem 4.5 are jointly satisfiable (`denseCountrymanLine_binders`),
@@ -186,8 +197,8 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
     insufficient: clause (3) at `α = 0` asserts that every Countryman line is `≡ C` or `≡ C*`,
     which is consistently false under MA(ℵ₁) alone (Moore–Todorčević 2026, Polymeris 2026,
     correcting Moore 2009 Thm 1.1 and *Walks* 2.1.13) and holds under PFA
-    (`IsCountryman.equi_or_equi_orderDual`). For the repaired hierarchy, MA(ℵ₁) +
-    `MooreMinimality` suffice, as [MR] labels it, and that is what `lemma_4_7` proves.
+    (`IsCountryman.equi_or_equi_orderDual`). For the repaired hierarchy, MA(ℵ₁) suffices (through
+    `mooreMinimality`), as [MR] labels it, and that is what `lemma_4_7` proves.
     References: J. T. Moore and S. Todorčević, *Forcing axioms and the structure theory of
     Aronszajn trees*, arXiv:2610.05574 (2026), Thm 4.3(2) and Remark 4.4; L. Polymeris,
     *Countryman basis and club-isomorphisms under MA(ω₁)*, arXiv:2610.05582 (2026), Thm A.
@@ -226,3 +237,64 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
     e.g. `PaperLib.Order.isBetterQuasiOrder_labelled_sigmaScattered`, live in namespace
     `PaperLib.Order`, the supporting definitions such as the labelled orders `QLO` in namespace
     `PaperLib.Order.Laver`), not assumed.
+
+### Proofs of Moore's results (`Univ/`)
+
+The modules under `Univ/` (namespace `Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ`)
+prove Moore's three results from PaperLib's `Forcing.ProperForcingAxiom` and
+`Cardinal.MartinsAxiom`. They are new Lean proofs, not adapted from [MR]; where they follow
+published arguments, these are cited in the module docstrings (re-proved, not assumed):
+
+| Directory | Content |
+| :--- | :--- |
+| `Univ/Defs*.lean` | shared definitions: the `ω₁` API, strict accumulation points, trees of sequences, the interface propositions `EmbedOfH`, `BasisN`, `PhiProp`, `KLMVPhi`, `PhiPFA`; `DefsBridgeMR.lean` compares `Univ.IsAleph1Dense` with [MR] Definition 3.7 |
+| `Univ/Minimality/` | `mooreMinimality` (MA(ℵ₁)): ℵ₁-dense non-stationary suborders and an embedding theorem under MA(ℵ₁) |
+| `Univ/EmbedOfH/` | `embedOfH`: an Aronszajn line all of whose uncountable suborders contain a copy of an ℵ₁-dense non-stationary Countryman line `D` embeds into `D` (PFA) |
+| `Univ/KGate/` | `phiPFA`: the property `ϕ(F)` of [KLMV] from PFA, via a proper poset in the style of set mapping reflection [SMR] |
+| `Univ/CohTree/`, `Univ/ClubIso/` | a coherent Countryman tree (Todorčević's coherent sequences); club isomorphisms of Aronszajn trees and specialness under PFA (after [Kr22], [Kr17] and Baumgartner's incomparability lemma) |
+| `Univ/Moore2006/`, `Univ/Moore2006B/` | [10] Propositions 5.8–5.11 and Lemmas 5.21–5.34, with the uses of BPFA and of elementary submodels replaced by PFA and hull models |
+| `Univ/Carrier/` | hull models over `ZFSet` (Skolem closure under witness lists) and the transport of properness to `Type u`, used by `Univ/Moore2006B/` |
+| `Univ/BasisN/` | `BasisN`: Moore's basis theorem for Aronszajn lines (PFA) |
+| `Univ/Universality/`, `Univ/Main.lean` | the assembly `mooreUniversality_of` and `Univ.mooreUniversality` |
+| `Univ/Dichotomy/` | `Univ.mooreDichotomy`; `Corollaries.lean`: the form of the dichotomy used on [MR] p. 205 |
+
+**Moore's dichotomy.** Moore states Proposition 6.1 of [U] without proof. The proof in
+`Univ/Dichotomy/` is new; it is kernel-checked, but it has not been published as a paper proof.
+It splits on whether every uncountable interval of `A` contains copies of both `C` and `C*`. If
+so, a fusion argument along `ζ_C` embeds `η_C` into `A` (using [MR] Fact 3.11, so `MA(ℵ₁)`),
+and universality gives `A ≡ η_C`. If not, an uncountable interval omits `C*` (or `C`), and
+`embedOfH` with `BasisN` makes it bi-embeddable with `C` (or `C*`).
+
+**Labels in docstrings.** The docstrings in `Univ/` label proof steps by the part of the
+(unpublished) proof notes from which the formalization was planned: GF6 (the proof of
+universality as a whole and its assembly), G1a (club isomorphisms and specialness), G1b ([10]
+Propositions 5.8–5.11), G1c (the basis theorem `BasisN`), G2 (`embedOfH`), G3 ([10] Lemmas
+5.21–5.34 without BPFA), GB1b (the coherent Countryman tree) and K (the property `ϕ(F)` from
+PFA; "K-gate"). Section and step numbers after a label (e.g. "G3 24.5", "GF6 §3.12") refer to
+those notes; "blueprint" items (F1, U1, B9, …) are nodes of the formalization plan, "EL-n",
+"IO-n", "MM-n" and "BR-n" are items of its lists of elementarity facts, interface obligations,
+model-membership facts and bridges, and "Decision D-acc" / "erratum E-acc" record the choice
+of *strict* accumulation points (`Univ.acc`). These labels are bookkeeping only: every Lean
+statement is self-contained, and the notes are not needed to read or check the proofs.
+
+**References for `Univ/`.**
+
+- [10] J. T. Moore, *A five element basis for the uncountable linear orders*, Ann. of Math. (2)
+  163 (2006), 669–688, DOI: 10.4007/annals.2006.163.669.
+- [U] J. T. Moore, *A universal Aronszajn line*, Math. Res. Lett. 16 (2009), 121–131,
+  DOI: 10.4310/MRL.2009.v16.n1.a12.
+- J. T. Moore, *`ω₁` and `−ω₁` may be the only minimal uncountable linear orders*, Michigan
+  Math. J. 55 (2007), 437–457, DOI: 10.1307/mmj/1187647002.
+- [KLMV] B. König, P. Larson, J. T. Moore and B. Veličković, *Bounding the consistency strength
+  of a five element linear basis*, Israel J. Math. 164 (2008), 1–18,
+  DOI: 10.1007/s11856-008-0018-1.
+- [SMR] J. T. Moore, *Set mapping reflection*, J. Math. Log. 5 (2005), 87–97,
+  DOI: 10.1142/S0219061305000407.
+- [Kr22] J. Krueger, *Suslin tree preservation and club isomorphisms*, J. Symb. Log. 90 (2025),
+  298–309, DOI: 10.1017/jsl.2022.89.
+- [Kr17] J. Krueger, *Club isomorphisms on higher Aronszajn trees*, Ann. Pure Appl. Logic 169
+  (2018), 1044–1081, DOI: 10.1016/j.apal.2018.05.003.
+- [KM] J. Krueger and J. T. Moore, *A virtual five element basis for the uncountable linear
+  orders*, arXiv:2510.03581.
+- S. Todorčević, *Walks on Ordinals and Their Characteristics*, Progress in Mathematics 263,
+  Birkhäuser (2007), DOI: 10.1007/978-3-7643-8529-3.

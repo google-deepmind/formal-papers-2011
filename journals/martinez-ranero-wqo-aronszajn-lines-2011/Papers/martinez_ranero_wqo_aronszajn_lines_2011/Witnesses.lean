@@ -23,8 +23,8 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Main
 
 The headline theorems of `Main.lean` and the labelled results of [MR] quantify over Aronszajn
 lines, the literal class `IsLiteralA`, Countryman lines, fragmented lines and the hierarchy
-`Lvl`. This file shows, in ZFC (no forcing axiom and none of the three cited hypotheses), that
-none of these is empty and that the relevant dichotomies have both sides inhabited:
+`Lvl`. This file shows, in ZFC (no forcing axiom), that none of these is empty and that the
+relevant dichotomies have both sides inhabited:
 
 * there are Aronszajn lines (`nonempty_aronszajnLine`), including two incomparable ones
   (`exists_incomparable_aronszajnLines`), so the wqo of [MR] Theorem 1.2 is not about a class
@@ -40,10 +40,9 @@ none of these is empty and that the relevant dichotomies have both sides inhabit
   Aronszajn line (`MooreEta.isAleph1Dense`, `isAleph1Dense_mooreEta_denseCountrymanLine`); it
   is not a Countryman line (`MooreEta.not_isCountryman`).
 
-`PFA` and the three cited hypotheses `MooreMinimality`, `MooreUniversality` and
-`MooreDichotomy` are **not** witnessed: `PFA` is independent of ZFC, and the three hypotheses are
-results Moore proved (or, for `MooreDichotomy`, stated without proof), whose proofs are not
-formalized here.
+`PFA` is **not** witnessed: it is independent of ZFC. The three results of Moore that [MR]
+cites (`MooreMinimality`, `MooreUniversality`, `MooreDichotomy`) are not hypotheses of any
+theorem: they are proved in this package (`Facts.lean`, `Moore.lean`).
 
 ## Main declarations
 

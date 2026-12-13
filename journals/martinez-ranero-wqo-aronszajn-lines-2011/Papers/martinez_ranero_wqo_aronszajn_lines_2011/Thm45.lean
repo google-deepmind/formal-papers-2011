@@ -20,6 +20,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.InH
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47Defs
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LvlALine
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 
 /-!
 # [MR] Theorem 4.5, repaired: fragmented Aronszajn lines lie in `⋃_{α<ω₂} 𝒜^α`
@@ -168,14 +169,13 @@ private theorem inHS_of_hrel (hC : HypC C) (hA : Order.IsAronszajnLine A ∨ Cou
 
 end Rel
 
-/-- **[MR] Theorem 4.5 (repaired), main inclusion, relative form.** Under `HypC C` and Moore's
-dichotomy for `C` (given as the hypothesis `hdich`, the conclusion of [MR] Theorem 3.12 for this
-`C`), every line `A` that is an Aronszajn line or countable and satisfies `η_C ⋠ A` lies in
-some level `𝒜^α` with `α < ω₂`. See the module docstring for the proof. -/
-private theorem inH_of_isAronszajnLine_or_countable (hC : HypC C)
-    (hdich : ∀ (R : Type u) [LinearOrder R], Order.IsAronszajnLine R →
-      Equi R (MooreEta C) ∨ ∃ I : Set R, I.Nonempty ∧ I.OrdConnected ∧ (Equi I C ∨ Equi I Cᵒᵈ))
-    {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A ∨ Countable A)
+/-- **[MR] Theorem 4.5 (repaired), main inclusion** (`PFA`). Under `HypC C`, every line `A` that
+is an Aronszajn line or countable and satisfies `η_C ⋠ A` lies in some level `𝒜^α` with
+`α < ω₂`. Moore's dichotomy for `C` ([MR] Theorem 3.12, `theorem_3_12`) is used once. See the
+module docstring for the proof. -/
+private theorem inH_of_isAronszajnLine_or_countable (hPFA : Forcing.ProperForcingAxiom.{u})
+    (hCc : IsCountryman C) (hC : HypC C) {A : Type u} [LinearOrder A]
+    (hA : Order.IsAronszajnLine A ∨ Countable A)
     (hη : ¬ Emb (MooreEta C) A) : InH C (LinOrd.of A) := by
   classical
   let s : Setoid A := hSetoid hC
@@ -218,7 +218,7 @@ private theorem inH_of_isAronszajnLine_or_countable (hC : HypC C)
     have hRA : Order.IsAronszajnLine R :=
       (isAronszajnLine_or_countable_of_orderEmbedding hA (OrderEmbedding.subtype _)).resolve_right
         hR
-    rcases hdich R hRA with hE | ⟨I, -, hIc, hI⟩
+    rcases theorem_3_12 hPFA hCc hRA with hE | ⟨I, -, hIc, hI⟩
     · exact hη (hE.2.trans ⟨OrderEmbedding.subtype _⟩)
     have hIC : Emb I C ∨ Emb I Cᵒᵈ := hI.imp (·.1) (·.1)
     have hIunc : ¬ Countable I := by
@@ -258,18 +258,16 @@ variable {A : Type u} [LinearOrder A]
 
 /-- **[MR] Theorem 4.5 (`PFA`), `𝒜_F ⊆ ⋃_{α<ω₂} 𝒜^α`** (repaired hierarchy): under `HypC C`,
 every fragmented Aronszajn line lies in some level `𝒜^α` with `α < ω₂`. -/
-theorem inH_of_isFragmented (hPFA : Forcing.ProperForcingAxiom.{u})
-    (hDich : MooreDichotomy.{u}) (hCc : IsCountryman C) (hC : HypC C) (hF : IsFragmented C A) :
-    InH C (LinOrd.of A) :=
-  inH_of_isAronszajnLine_or_countable hC (fun _ _ hR ↦ theorem_3_12 hPFA hDich hCc hR)
-    (Or.inl hF.1) hF.2
+theorem inH_of_isFragmented (hPFA : Forcing.ProperForcingAxiom.{u}) (hCc : IsCountryman C)
+    (hC : HypC C) (hF : IsFragmented C A) : InH C (LinOrd.of A) :=
+  inH_of_isAronszajnLine_or_countable hPFA hCc hC (Or.inl hF.1) hF.2
 
 /-- **[MR] Theorem 4.5 (`PFA`), `⋃_{α<ω₂} 𝒜^α ∩ 𝒜 ⊆ 𝒜_F`**: an Aronszajn line in some level
 `𝒜^α`, `α < ω₂`, is fragmented. (If `η_C ⪯ A ∈ 𝒜^α`, then by universality
 `D^+_{α+1} ⪯ η_C ⪯ A`, so `rank D^+_{α+1} ≤ α`, contradicting `DD_rank`.) -/
 private theorem isFragmented_of_inH (hPFA : Forcing.ProperForcingAxiom.{u})
-    (hUniv : MooreUniversality.{u}) (hCc : IsCountryman C) (hC : HypC C)
-    (hA : Order.IsAronszajnLine A) (hH : InH C (LinOrd.of A)) : IsFragmented C A := by
+    (hCc : IsCountryman C) (hC : HypC C) (hA : Order.IsAronszajnLine A)
+    (hH : InH C (LinOrd.of A)) : IsFragmented C A := by
   refine ⟨hA, fun hη ↦ ?_⟩
   obtain ⟨α, hα, hl⟩ := hH
   have hα1 : (α + 1).card ≤ ℵ₁ := by
@@ -278,41 +276,37 @@ private theorem isFragmented_of_inH (hPFA : Forcing.ProperForcingAxiom.{u})
       _ = ℵ₁ := add_one_eq (aleph0_le_aleph 1)
   have hD := DD_isAronszajnLine hC hα1 true
   have h1 : Lvl C α (DD C (α + 1) true) :=
-    hl.of_emb (Emb.trans (theorem_1_4 hPFA hUniv hCc hD) hη)
+    hl.of_emb (Emb.trans (theorem_1_4 hPFA hCc hD) hη)
   have h2 := rank_le h1
   rw [DD_rank hC hα1 true] at h2
   exact absurd h2 (not_le.mpr (Order.lt_add_one_iff.mpr le_rfl))
 
 /-- **[MR] Theorem 4.5 (`PFA`)**, both inclusions, relative to `HypC C`: an Aronszajn line is
 fragmented iff it lies in some level `𝒜^α` (repaired hierarchy) with `α < ω₂`. -/
-theorem isFragmented_iff_inH (hPFA : Forcing.ProperForcingAxiom.{u})
-    (hUniv : MooreUniversality.{u}) (hDich : MooreDichotomy.{u}) (hCc : IsCountryman C)
+theorem isFragmented_iff_inH (hPFA : Forcing.ProperForcingAxiom.{u}) (hCc : IsCountryman C)
     (hC : HypC C) (hA : Order.IsAronszajnLine A) :
     IsFragmented C A ↔ InH C (LinOrd.of A) :=
-  ⟨inH_of_isFragmented hPFA hDich hCc hC, isFragmented_of_inH hPFA hUniv hCc hC hA⟩
+  ⟨inH_of_isFragmented hPFA hCc hC, isFragmented_of_inH hPFA hCc hC hA⟩
 
 /-- **[MR] Theorem 4.5** (`PFA`): `𝒜_F = ⋃_{ξ<ω₂} 𝒜^ξ` (restricted to Aronszajn lines), for the
 repaired hierarchy `Lvl` and a densely ordered Countryman line `C` ([MR] fixes an `ℵ₁`-dense
 one; only density is used). For an Aronszajn line `A`: `η_C ⋠ A` iff `A ∈ 𝒜^α` for some
 `α < ω₂`. -/
-theorem theorem_4_5 (hPFA : Forcing.ProperForcingAxiom.{u}) (hMin : MooreMinimality.{u})
-    (hUniv : MooreUniversality.{u}) (hDich : MooreDichotomy.{u}) (hCc : IsCountryman C)
+theorem theorem_4_5 (hPFA : Forcing.ProperForcingAxiom.{u}) (hCc : IsCountryman C)
     [DenselyOrdered C] (hA : Order.IsAronszajnLine A) :
     ¬ Nonempty (MooreEta C ↪o A) ↔ ∃ α : Ordinal.{u}, α < ω_ 2 ∧ Lvl C α (LinOrd.of A) := by
-  have hC := hypC_of_pfa hPFA hMin hCc
-  refine ((and_iff_right hA).symm.trans
-    (isFragmented_iff_inH hPFA hUniv hDich hCc hC hA)).trans ?_
+  have hC := hypC_of_pfa hPFA hCc
+  refine ((and_iff_right hA).symm.trans (isFragmented_iff_inH hPFA hCc hC hA)).trans ?_
   exact exists_congr fun α ↦ and_congr_left' card_le_aleph_one_iff_lt_omega2
 
 /-- [MR]'s **literal** hierarchy (Definition 4.4, `OrigLvl`), one inclusion of Theorem 4.5
 (`PFA`): an Aronszajn line in some literal level `𝒜^α`, `α < ω₂`, is fragmented. The other
 inclusion for the literal hierarchy is not formalized (see `origLvl_lvl`). -/
-theorem isFragmented_of_origLvl (hPFA : Forcing.ProperForcingAxiom.{u})
-    (hMin : MooreMinimality.{u}) (hUniv : MooreUniversality.{u}) (hDich : MooreDichotomy.{u})
-    (hCc : IsCountryman C) [DenselyOrdered C] (hA : Order.IsAronszajnLine A) {α : Ordinal.{u}}
-    (hα : α < ω_ 2) (hO : OrigLvl C α (LinOrd.of A)) : IsFragmented C A :=
-  isFragmented_of_inH hPFA hUniv hCc (hypC_of_pfa hPFA hMin hCc) hA
-    ⟨α, card_le_aleph_one_iff_lt_omega2.mpr hα, origLvl_lvl hPFA hMin hDich hCc hO⟩
+theorem isFragmented_of_origLvl (hPFA : Forcing.ProperForcingAxiom.{u}) (hCc : IsCountryman C)
+    [DenselyOrdered C] (hA : Order.IsAronszajnLine A) {α : Ordinal.{u}} (hα : α < ω_ 2)
+    (hO : OrigLvl C α (LinOrd.of A)) : IsFragmented C A :=
+  isFragmented_of_inH hPFA hCc (hypC_of_pfa hPFA hCc) hA
+    ⟨α, card_le_aleph_one_iff_lt_omega2.mpr hα, origLvl_lvl hPFA hCc hO⟩
 
 end PFA
 
