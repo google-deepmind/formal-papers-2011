@@ -22,17 +22,17 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.Carrier
 /-!
 # K-gate, part 2: the poset `ReflCond T F τ i` (K1; K §1.5, §3.3 items 1–3, 5)
 
-`ReflCond T F τ i` is PaperLib's `MrpCond` (MappingReflectionPoset.lean:618–641) with `SigmaR r`
+`ReflCond T F τ i` is PaperLib's `MrpCond` (`MappingReflectionPoset.lean`) with `SigmaR r`
 replaced by `Σ^i` (`SigmaK`), the carrier `Ω₃` replaced by `KX β`, and the three `step_grow` fields
 deleted (K §1.5). A condition is a countable, `⊆`-monotone (R1), continuous (R2) chain of countable
 subsets of `X`, constant above its top (R0), reflecting into `Σ^i` below every limit `≤ top` (R3).
 The order is end-extension.
 
 * `ReflCond`, its `Preorder` (`le_def`) and `Nonempty` instances.
-* `sing x` (`singletonCond`, l.651): top `0`, chain `≡ {x}`; `sing_injective`.
-* `ext p Z` (`oneStepExt`, l.722, without the growth singletons): top `succ p.top`, chain
+* `sing x` (`singletonCond`): top `0`, chain `≡ {x}`; `sing_injective`.
+* `ext p Z` (`oneStepExt`, without the growth singletons): top `succ p.top`, chain
   `p.ch` up to `p.top` and `p̂ ∪ Z` above; `ext_le`, `ext_top`, `ext_ch_of_le`, `ext_ch_of_lt`.
-* (EXT) `mem_ch_of_le_ext` (K §3.3 item 3; `mem_ext_chain_of_le_oneStep`, l.982) and
+* (EXT) `mem_ch_of_le_ext` (K §3.3 item 3; `mem_ext_chain_of_le_oneStep`) and
   `top_lt_of_le_ext`.
 -/
 
@@ -72,7 +72,7 @@ namespace ReflCond
 
 variable {T F τ i}
 
-/-- End-extension preorder (K §1.5; copy of `instPreorderMrpCond`, l.644): `q ≤ p` iff
+/-- End-extension preorder (K §1.5; copy of `instPreorderMrpCond`): `q ≤ p` iff
 `top_p ≤ top_q` and the chains agree on `[0, top_p]`. -/
 instance instPreorder : Preorder (ReflCond T F τ i) where
   le q p := p.top ≤ q.top ∧ ∀ ξ ≤ p.top, q.ch ξ = p.ch ξ
@@ -107,7 +107,7 @@ end ReflCond
 theorem not_isSuccLimit_of_le_bot {ξ : Omega1.{u}} (hξ : ξ ≤ ⊥) : ¬ Order.IsSuccLimit ξ :=
   fun hlim ↦ hlim.not_isMin (isMin_iff_eq_bot.mpr (le_bot_iff.mp hξ))
 
-/-- `sing(x)`: top `0` and chain `≡ {x}` (K §1.5; `singletonCond`, l.651). -/
+/-- `sing(x)`: top `0` and chain `≡ {x}` (K §1.5; `singletonCond`). -/
 noncomputable def sing (x : KX.{u} β) : ReflCond T F τ i where
   top := ⊥
   ch _ := CountableSubset.singleton x
@@ -128,7 +128,7 @@ variable {T F τ i}
 theorem mem_sing_ch (x : KX.{u} β) (ξ : Omega1.{u}) : x ∈ (sing T F τ i x).ch ξ :=
   CountableSubset.mem_singleton_iff.mpr rfl
 
-/-- `sing` is injective (compare `ch 0`; K §1.6, `sC` injective; template l.1075–1081). -/
+/-- `sing` is injective (compare `ch 0`; K §1.6, `sC` injective, as in the template). -/
 theorem sing_injective : Function.Injective (sing T F τ i : KX.{u} β → ReflCond T F τ i) := by
   intro x y h
   have hx : x ∈ (sing T F τ i y).ch ⊥ := h ▸ mem_sing_ch x ⊥
@@ -141,7 +141,7 @@ noncomputable instance ReflCond.instNonempty : Nonempty (ReflCond T F τ i) :=
 /-! ### `ext p Z` (K §1.5, §3.3 items 2–3) -/
 
 /-- `ext(p, Z)`: top `succ(top_p)`; `ch(ξ) := ch_p(ξ)` for `ξ ≤ top_p` and `p̂ ∪ Z` above
-(K §1.5; `oneStepExt`, l.722, without the growth singletons). -/
+(K §1.5; `oneStepExt`, without the growth singletons). -/
 noncomputable def ext (p : ReflCond T F τ i) (Z : CountableSubset (KX.{u} β)) :
     ReflCond T F τ i where
   top := Order.succ p.top
@@ -190,11 +190,11 @@ theorem ext_ch_of_lt (p : ReflCond T F τ i) (Z : CountableSubset (KX.{u} β)) {
   change (if ξ ≤ p.top then p.ch ξ else p.ch p.top ⊔ Z) = p.ch p.top ⊔ Z
   simp only [not_le.mpr hξ, ↓reduceIte]
 
-/-- `ext p Z ≤ p` (K §3.3 item 2; `oneStepExt_le`, l.795). -/
+/-- `ext p Z ≤ p` (K §3.3 item 2; `oneStepExt_le`). -/
 theorem ext_le (p : ReflCond T F τ i) (Z : CountableSubset (KX.{u} β)) : ext p Z ≤ p :=
   ⟨(Order.lt_succ p.top).le, fun _ hξ ↦ ext_ch_of_le p Z hξ⟩
 
-/-- The top set of `ext p Z` is `p̂ ∪ Z` (`extra_le_oneStepExt_chain`, l.805). -/
+/-- The top set of `ext p Z` is `p̂ ∪ Z` (`extra_le_oneStepExt_chain`). -/
 theorem ext_ch_top (p : ReflCond T F τ i) (Z : CountableSubset (KX.{u} β)) :
     (ext p Z).ch (ext p Z).top = p.ch p.top ⊔ Z :=
   ext_ch_of_lt p Z (Order.lt_succ p.top)
@@ -204,7 +204,7 @@ theorem top_lt_of_le_ext {p q : ReflCond T F τ i} {Z : CountableSubset (KX.{u} 
     (hq : q ≤ ext p Z) : p.top < q.top :=
   (Order.lt_succ p.top).trans_le hq.1
 
-/-- **(EXT)** (K §3.3 item 3; `mem_ext_chain_of_le_oneStep`, l.982): if `q ≤ ext(p, Z)`, `x ∈ Z`
+/-- **(EXT)** (K §3.3 item 3; `mem_ext_chain_of_le_oneStep`): if `q ≤ ext(p, Z)`, `x ∈ Z`
 and `ξ > top_p`, then `x ∈ ch_q(ξ)`. This is where (R1) is used. -/
 theorem mem_ch_of_le_ext {p q : ReflCond T F τ i} {Z : CountableSubset (KX.{u} β)}
     {x : KX.{u} β} {ξ : Omega1.{u}} (hq : q ≤ ext p Z) (hx : x ∈ Z) (hξ : p.top < ξ) :

@@ -23,13 +23,13 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.ReflPro
 # K-gate, part 6: Proposition K4 and Corollary K4′ (K §1.7, §3.8)
 
 * K4(a) `isDense_Dmem`: `D_mem(γ) := {p : o(γ) ∈ p̂}` is dense (`isDense_D_mem`,
-  PfaContinuumProof.lean:42).
+  `PfaContinuumProof.lean`).
 * **Lemma K4.1** (agreement) `ch_eq_of_compat`.
 * **Lemma K4.2** (counting) `exists_le_top`: a pairwise compatible set meeting every `D_mem(γ)` has
   unbounded tops. This replaces the density of `D_len` (no `V[G]`, no induction).
 * **Corollary K4′** `exists_reflecting_chain` (PFA): one PFA application to `𝒫_i` with the `ℵ₁`
   dense sets `D_mem(γ)` gives `N : ω₁ → [X]^{≤ω}` with (mono), (cover), (cont) and (refl)
-  (`exists_generic_chain`, PfaContinuumProof.lean:91–156, minus `step_grow`, with `hlen` from
+  (`exists_generic_chain`, `PfaContinuumProof.lean`, minus `step_grow`, with `hlen` from
   K4.2).
 -/
 
@@ -45,12 +45,12 @@ variable {β : Type} {T : Set (Node.{u} β)} {F : Set (Set (Node.{u} β))}
   {τ : Omega1.{u} → ℕ → Node.{u} β} {i : ℕ}
 
 variable (T F τ i) in
-/-- `D_mem(γ) := {p : o(γ) ∈ p̂}` (K §1.7 K4; `D_mem`, PfaContinuumProof.lean:36). -/
+/-- `D_mem(γ) := {p : o(γ) ∈ p̂}` (K §1.7 K4; `D_mem`, `PfaContinuumProof.lean`). -/
 def Dmem (γ : Omega1.{u}) : Set (ReflCond T F τ i) :=
   {p | (Sum.inl γ : KX.{u} β) ∈ p.ch p.top}
 
 /-- **K4(a)** (K §3.8): every `D_mem(γ)` is dense, via `ext(p, {o γ})`
-(`isDense_D_mem`, PfaContinuumProof.lean:42). -/
+(`isDense_D_mem`, `PfaContinuumProof.lean`). -/
 theorem isDense_Dmem (γ : Omega1.{u}) : IsDense (Dmem T F τ i γ) := by
   rw [isDense_iff]
   intro p
@@ -68,7 +68,7 @@ theorem ch_eq_of_compat {p q : ReflCond T F τ i} (h : Compat p q) {ξ : Omega1.
 
 /-- **Lemma K4.2** (counting; K §3.8). If `G ⊆ 𝒫_i` is pairwise compatible and meets every
 `D_mem(γ)`, then the tops of `G` are unbounded. Otherwise `o[ω₁]` would lie in the countable union
-`⋃_{ξ<ξ₀} C(ξ)`. This is the in-`V` version of [SMR] l.188–191. -/
+`⋃_{ξ<ξ₀} C(ξ)`. This is the in-`V` version of a step in the proof of [SMR] Theorem 3.1. -/
 theorem exists_le_top (G : Set (ReflCond T F τ i)) (hG : ∀ p ∈ G, ∀ q ∈ G, Compat p q)
     (hmeet : ∀ γ, ∃ p ∈ G, p ∈ Dmem T F τ i γ) : ∀ ξ, ∃ p ∈ G, ξ ≤ p.top := by
   by_contra hcon

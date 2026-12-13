@@ -47,8 +47,10 @@ embeddability, and the disjoint sum of two bqos is bqo (`PaperLib.Order.BQO.IsBQ
 
 [MR] fixes an `ℵ₁`-dense Countryman line (Definition 3.7, `IsAleph1Dense`). Only its density is
 used, so the results below assume `[DenselyOrdered C]`, which every `ℵ₁`-dense line satisfies
-(`IsAleph1Dense.denselyOrdered`). `IsAleph1Dense` is satisfiable in ZFC
-(`isAleph1Dense_mooreEta_denseCountrymanLine` in `Witnesses.lean`).
+(`IsAleph1Dense.denselyOrdered`). [MR]'s choice is available in ZFC: every Countryman line has an
+`ℵ₁`-dense Countryman suborder, so an `ℵ₁`-dense Countryman line exists
+(`exists_isCountryman_isAleph1Dense_subset`, `exists_isCountryman_isAleph1Dense` in
+`Witnesses.lean`). The headline theorems use `DenseCountrymanLine` (`CountrymanLine ×ₗ ℚ`).
 
 ## Main declarations
 
@@ -117,10 +119,10 @@ incomparable; moreover
 
 [MR] states the lemma under `MA(ℵ₁)`, and for the repaired hierarchy `Lvl` that is what is
 proved (`MA(ℵ₁)` enters through Moore's minimality theorem, `mooreMinimality`, via
-`hypC_of_martinsAxiom`). For the literal Definition 4.4, clause (3)
-at `α = 0` would need every Countryman line to be `≡ C` or `≡ C*`, which is consistently false
-under `MA(ℵ₁)` alone (Moore–Todorčević 2026, arXiv:2610.05574; Polymeris 2026,
-arXiv:2610.05582) and follows under `PFA`. -/
+`hypC_of_martinsAxiom`). For the literal Definition 4.4, clause (3) at `α = 0` would need every
+Countryman line to be `≡ C` or `≡ C*`. This follows under `PFA`; by two recent preprints
+(Moore–Todorčević 2026, arXiv:2610.05574; Polymeris 2026, arXiv:2610.05582) it is consistently
+false under `MA(ℵ₁)` alone. Nothing here depends on those preprints. -/
 theorem lemma_4_7 (hma : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
     (hCc : IsCountryman C) [DenselyOrdered C] {α : Ordinal.{u}} (hα : α < ω_ 2) :
     (∀ b, Lvl C α (DD C α b) ∧ Order.IsAronszajnLine (DD C α b) ∧ rank C (DD C α b) = α) ∧

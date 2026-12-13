@@ -20,19 +20,20 @@ module
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006.IdealP
 
 /-!
-# G1b Step 8 (appendix): Lemmas A, M, L, rejection, [10] Props 5.15–5.17
+# G1b Step 8 (appendix): Lemmas A, M, L, rejection, [M06] Props 5.15–5.17
 
 G1b Step 8, with a comparison of the two definitions of rejection.
 
 * `lemma_A`: `I ∈ I_P(T) ↔ I ∩ δ ∈ I_P(T)`; `idealP_congr`: membership only depends on `I ∩ δ`.
-* `lemma_M`: if `P′ ⊆ P` have the same `δ`, then `I_{P′}(T) ⊆ I_P(T)` (used in [10] Lemma 5.29,
+* `lemma_M`: if `P′ ⊆ P` have the same `δ`, then `I_{P′}(T) ⊆ I_P(T)` (used in [M06] Lemma 5.29,
   where the printed "`I_P(T) ⊆ I_P(T)`" lost a subscript).
 * `lemma_L`: under (C0), (C1), (C7), `Δ(Z,t) = Δ(Z ∩ T_{<δ}, t)` for `Z ∈ P`, `ht t = δ`. This is
-  the unstated step in the printed proof of [10] Lemma 5.21.
-* `kSet K X` = `K(X)` ([10] Def 5.13), `Rejects M K X` ([10] Def 5.14), `restrictSet X γ` = `X ↾ γ`.
-* `prop_5_15_restrict`, `prop_5_15_subset` ([10] Prop 5.15), `prop_5_16_restrict`,
-  `prop_5_16_outside` ([10] Prop 5.16; `X \ P` is `{t ∈ X | δ ≤ ht t}` by (C1)), `prop_5_17`
-  ([10] Prop 5.17, T-model form: finite `X ⊆ T_{<δ}` is not rejected).
+  the unstated step in the printed proof of [M06] Lemma 5.21.
+* `kSet K X` = `K(X)` ([M06] Def 5.13), `Rejects M K X` ([M06] Def 5.14),
+  `restrictSet X γ` = `X ↾ γ`.
+* `prop_5_15_restrict`, `prop_5_15_subset` ([M06] Prop 5.15), `prop_5_16_restrict`,
+  `prop_5_16_outside` ([M06] Prop 5.16; `X \ P` is `{t ∈ X | δ ≤ ht t}` by (C1)), `prop_5_17`
+  ([M06] Prop 5.17, T-model form: finite `X ⊆ T_{<δ}` is not rejected).
 * Comparison with [KLMV]: `kSetKLMV` ([KLMV] Def 1.2, which only takes `γ` below all heights),
   `RejectsKLMV` ([KLMV] Def 1.3) and `rejectsKLMV_iff`: the two notions of rejection agree for
   finite `X`. The proof needs Lemma A as well as 5.16.
@@ -67,7 +68,7 @@ theorem idealP_congr (M : TModel T c) {I J : Set Omega1.{u}}
   rw [lemma_A M, lemma_A M (I := J), h]
 
 /-- **Lemma M** (monotonicity; G1b Step 8): if `P′ ⊆ P` are T-models with `δ_{P′} = δ_P`, then
-`I_{P′}(T) ⊆ I_P(T)`. This is [10] Lemma 5.29's "`I_{P_ν}(T) ⊆ I_P(T)`" (printed with a lost
+`I_{P′}(T) ⊆ I_P(T)`. This is [M06] Lemma 5.29's "`I_{P_ν}(T) ⊆ I_P(T)`" (printed with a lost
 subscript). The two models may be T-models for different maps `c`. -/
 theorem lemma_M {c' : Node.{u} Bool → ℕ} {M' : TModel T c'} {M : TModel T c} (hδ : M'.δ = M.δ)
     (hsets : M'.sets ⊆ M.sets) : IdealP M' ⊆ IdealP M := by
@@ -112,10 +113,10 @@ theorem lemma_L (hT : IsLowerSet T) (M : TModel T c) {Z : Set (Node.{u} Bool)}
   exact ⟨s', ⟨hs', hs'δ⟩, Node.isTreeIncompatible_of_mem_diff hαs',
     Node.delta_eq_of_mem_diff hαs' hmin⟩
 
-/-! ### Rejection ([10] Defs 5.13, 5.14) -/
+/-! ### Rejection ([M06] Defs 5.13, 5.14) -/
 
-/-- **[10] Def 5.13** (G1b Step 8; G3 §1.1): `K(X) = {γ < ω₁ : ∀ t ∈ X, γ < ht t → t ↾ γ ∈ K}`.
-In [10], `K ⊆ T` is fixed and `X ⊆ T` is finite; the definition makes sense for all `K`, `X`. -/
+/-- **[M06] Def 5.13** (G1b Step 8; G3 §1.1): `K(X) = {γ < ω₁ : ∀ t ∈ X, γ < ht t → t ↾ γ ∈ K}`.
+In [M06], `K ⊆ T` is fixed and `X ⊆ T` is finite; the definition makes sense for all `K`, `X`. -/
 def kSet (K X : Set (Node.{u} Bool)) : Set Omega1.{u} :=
   {γ | ∀ t ∈ X, γ < t.len → t.trunc γ ∈ K}
 
@@ -123,7 +124,7 @@ theorem mem_kSet {K X : Set (Node.{u} Bool)} {γ : Omega1.{u}} :
     γ ∈ kSet K X ↔ ∀ t ∈ X, γ < t.len → t.trunc γ ∈ K :=
   Iff.rfl
 
-/-- **[10] Def 5.14**: `P` rejects `X` iff `K(X) ∈ I_P(T)`. -/
+/-- **[M06] Def 5.14**: `P` rejects `X` iff `K(X) ∈ I_P(T)`. -/
 def Rejects (M : TModel T c) (K X : Set (Node.{u} Bool)) : Prop :=
   kSet K X ∈ IdealP M
 
@@ -138,7 +139,7 @@ noncomputable def restrictSet (X : Set (Node.{u} Bool)) (γ : Omega1.{u}) : Set 
 theorem kSet_anti {K X X' : Set (Node.{u} Bool)} (h : X' ⊆ X) : kSet K X ⊆ kSet K X' :=
   fun _ hγ t ht hlt ↦ hγ t (h ht) hlt
 
-/-- `K(X) ⊆ K(X ↾ γ)` (proof of [10] Prop 5.15). -/
+/-- `K(X) ⊆ K(X ↾ γ)` (proof of [M06] Prop 5.15). -/
 theorem kSet_subset_kSet_restrictSet (K X : Set (Node.{u} Bool)) (γ : Omega1.{u}) :
     kSet K X ⊆ kSet K (restrictSet X γ) := by
   rintro γ' hγ' _ ⟨t, ht, rfl⟩ hlt
@@ -146,7 +147,7 @@ theorem kSet_subset_kSet_restrictSet (K X : Set (Node.{u} Bool)) (γ : Omega1.{u
   rw [Univ.Node.trunc_trunc, min_eq_right hlt.1.le]
   exact hγ' t ht hlt.2
 
-/-- `K(X) ∩ γ = K(X ↾ γ) ∩ γ` (proof of [10] Prop 5.16 (i)). -/
+/-- `K(X) ∩ γ = K(X ↾ γ) ∩ γ` (proof of [M06] Prop 5.16 (i)). -/
 theorem kSet_restrictSet_inter_Iio (K X : Set (Node.{u} Bool)) (γ : Omega1.{u}) :
     kSet K (restrictSet X γ) ∩ Iio γ = kSet K X ∩ Iio γ := by
   ext γ'
@@ -158,19 +159,19 @@ theorem kSet_restrictSet_inter_Iio (K X : Set (Node.{u} Bool)) (γ : Omega1.{u})
   have := hγ' (t.trunc γ) ⟨t, ht, rfl⟩ hlt'
   rwa [Univ.Node.trunc_trunc, min_eq_right (le_of_lt hγ'γ)] at this
 
-/-! ### [10] Props 5.15–5.17 -/
+/-! ### [M06] Props 5.15–5.17 -/
 
-/-- **[10] Prop 5.15**, restrictions: if `P` does not reject `X`, it does not reject `X ↾ γ`. -/
+/-- **[M06] Prop 5.15**, restrictions: if `P` does not reject `X`, it does not reject `X ↾ γ`. -/
 theorem prop_5_15_restrict (M : TModel T c) {K X : Set (Node.{u} Bool)} (γ : Omega1.{u})
     (h : ¬ Rejects M K X) : ¬ Rejects M K (restrictSet X γ) :=
   fun hr ↦ h (prop_5_10_subset M hr (kSet_subset_kSet_restrictSet K X γ))
 
-/-- **[10] Prop 5.15**, subsets: if `P` does not reject `X`, it does not reject any `X′ ⊆ X`. -/
+/-- **[M06] Prop 5.15**, subsets: if `P` does not reject `X`, it does not reject any `X′ ⊆ X`. -/
 theorem prop_5_15_subset (M : TModel T c) {K X X' : Set (Node.{u} Bool)} (hX' : X' ⊆ X)
     (h : ¬ Rejects M K X) : ¬ Rejects M K X' :=
   fun hr ↦ h (prop_5_10_subset M hr (kSet_anti hX'))
 
-/-- **[10] Prop 5.16 (i)**: `P` rejects `X` iff it rejects `X ↾ δ`. -/
+/-- **[M06] Prop 5.16 (i)**: `P` rejects `X` iff it rejects `X ↾ δ`. -/
 theorem prop_5_16_restrict (M : TModel T c) {K X : Set (Node.{u} Bool)} :
     Rejects M K X ↔ Rejects M K (restrictSet X M.δ) :=
   idealP_congr M (kSet_restrictSet_inter_Iio K X M.δ).symm
@@ -187,7 +188,7 @@ theorem exists_len_bound {X : Set (Node.{u} Bool)} (hX : X.Finite) {δ : Omega1.
       (fun t : Node.{u} Bool ↦ t.len) (hX.subset (sep_subset X _)) h
     exact ⟨t₀.len, ht₀.2, fun t ht htδ ↦ hmax t ⟨ht, htδ⟩⟩
 
-/-- **[10] Prop 5.16 (ii)**: for finite `X`, `P` rejects `X` iff it rejects `X \ P`, which is
+/-- **[M06] Prop 5.16 (ii)**: for finite `X`, `P` rejects `X` iff it rejects `X \ P`, which is
 `{t ∈ X | δ ≤ ht t}` by (C1). With `β` a bound below `δ` for the heights in `X ∩ P`,
 `K(X) ⊆ K(X \ P) ⊆ K(X) ∪ β`; then 5.10(a)–(c). -/
 theorem prop_5_16_outside (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T c)
@@ -207,7 +208,7 @@ theorem prop_5_16_outside (hT : IsStandingTree T) (hc : IsSpecializing T c) (M :
   · intro hr
     exact prop_5_10_subset M hr (kSet_anti fun t ht ↦ ht.1)
 
-/-- **[10] Prop 5.17** (T-model form, G1b Step 8): a finite `X ⊆ T_{<δ}` is not rejected. ([10]:
+/-- **[M06] Prop 5.17** (T-model form, G1b Step 8): a finite `X ⊆ T_{<δ}` is not rejected. ([M06]:
 "if `X ∈ P`, then `P` does not reject `X`"; a finite `X ∈ P` is a subset of `P`, so of `T_{<δ}`
 by (C1).) -/
 theorem prop_5_17 (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T c)
@@ -220,7 +221,7 @@ theorem prop_5_17 (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel 
   rw [Rejects, hempty, kSet_empty]
   exact prop_5_10_proper M
 
-/-! ### [KLMV] rejection agrees with [10] rejection -/
+/-! ### [KLMV] rejection agrees with [M06] rejection -/
 
 /-- **[KLMV] Def 1.2**: `K_KLMV(X)` is the set of `γ` below the heights of *all* elements of `X`
 with `t ↾ γ ∈ K` for all `t ∈ X`. So `K_KLMV(X) = K(X) ∩ min ht(X)`. -/
@@ -232,8 +233,8 @@ def kSetKLMV (K X : Set (Node.{u} Bool)) : Set Omega1.{u} :=
 def RejectsKLMV (M : TModel T c) (K X : Set (Node.{u} Bool)) : Prop :=
   kSetKLMV K {t ∈ X | M.δ ≤ t.len} ∈ IdealP M
 
-/-- **[KLMV] and [10] rejection agree** (G1b Step 8): for finite `X`, [KLMV] rejection (Def 1.3,
-with [KLMV]'s `K(X)` of Def 1.2) agrees with [10] rejection (Def 5.14). Every node of `X \ P` has
+/-- **[KLMV] and [M06] rejection agree** (G1b Step 8): for finite `X`, [KLMV] rejection (Def 1.3,
+with [KLMV]'s `K(X)` of Def 1.2) agrees with [M06] rejection (Def 5.14). Every node of `X \ P` has
 height `≥ δ`, so `K_KLMV(X \ P) ∩ δ = K(X \ P) ∩ δ`; then Lemma A and Prop 5.16. -/
 theorem rejectsKLMV_iff (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T c)
     {K X : Set (Node.{u} Bool)} (hX : X.Finite) : RejectsKLMV M K X ↔ Rejects M K X := by

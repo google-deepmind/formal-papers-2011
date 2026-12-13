@@ -147,16 +147,16 @@ theorem meet_eq_of_meet_le {u v t : Node.{u} β} (huv : IsTreeIncompatible u v)
 
 /-! ### Moore's `Y` (A.4 Steps 3–4) -/
 
-/-- **Moore's `Y`** (G1c §3 A.4 Step 3; [10] l.357): the meets `w ∈ ∧(Z)` such that no meet
-`u ∧ v ≤ w` of incomparable `u, v ∈ Z` lies in `K`. -/
+/-- **Moore's `Y`** (G1c §3 A.4 Step 3; [M06], proof of Lemma 5.20): the meets `w ∈ ∧(Z)` such
+that no meet `u ∧ v ≤ w` of incomparable `u, v ∈ Z` lies in `K`. -/
 def yMoore (K Z : Set (Node.{u} β)) : Set (Node.{u} β) :=
   {w | w ∈ meets Z ∧ ∀ u ∈ Z, ∀ v ∈ Z, IsTreeIncompatible u v → Node.meet u v ≤ w →
     Node.meet u v ∉ K}
 
 theorem yMoore_subset_meets (K Z : Set (Node.{u} β)) : yMoore K Z ⊆ meets Z := fun _ h ↦ h.1
 
-/-- **A.4 Step 4** ([10] l.357–367, checked): `∧(Y) ∩ K = ∅`. For `w₀ = u₀ ∧ v₀` and `w₁ = u₁ ∧ v₁`
-in `Y` with `w₀ ⊥ w₁`, (M2) gives `u₀ ⊥ v₁` and `u₀ ∧ v₁ = w₀ ∧ w₁ ≤ w₀`. -/
+/-- **A.4 Step 4** ([M06], proof of Lemma 5.20): `∧(Y) ∩ K = ∅`. For `w₀ = u₀ ∧ v₀` and
+`w₁ = u₁ ∧ v₁` in `Y` with `w₀ ⊥ w₁`, (M2) gives `u₀ ⊥ v₁` and `u₀ ∧ v₁ = w₀ ∧ w₁ ≤ w₀`. -/
 theorem disjoint_meets_yMoore (K Z : Set (Node.{u} β)) : Disjoint (meets (yMoore K Z)) K := by
   rw [Set.disjoint_left]
   rintro _ ⟨_, ⟨⟨u₀, hu₀, v₀, -, -, rfl⟩, hY₀⟩, _, ⟨⟨u₁, -, v₁, hv₁, -, rfl⟩, -⟩, hw, rfl⟩

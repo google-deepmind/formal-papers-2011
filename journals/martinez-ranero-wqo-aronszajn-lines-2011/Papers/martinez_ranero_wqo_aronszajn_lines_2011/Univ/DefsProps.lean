@@ -71,7 +71,7 @@ def PhiProp {β : Type} (T : Set (Node.{u} β)) (F : Set (Set (Node.{u} β))) : 
       (∃ ξ < t.len, t ∈ V ξ) ∨
         ∃ δt < t.len, ∀ ν ∈ E, δt < ν → ν < t.len → ∃ ξ < ν, t.trunc ν ∈ U ξ
 
-/-- **`KLMVPhi T F`**: [KLMV]'s `ϕ(F)` (l.201–206) read as (N1)–(N3) (GF6 §3.11.0, §5.1; K §3.9).
+/-- **`KLMVPhi T F`**: [KLMV]'s `ϕ(F)` (§2) read as (N1)–(N3) (GF6 §3.11.0, §5.1; K §3.9).
 There are a club `E` and `N : ω₁ → Set (Set (Node β))` with (N1) `N ν` countable and
 `⊆ F ∪ F^⊥` for `ν ∈ E`; (N2) `N ν = ⋃_{ξ ∈ E ∩ ν} N ξ` at strict accumulation points `ν ∈ acc E`
 (Decision D-acc); (N3) every `t ∈ T` with `len t = ν ∈ E` has its restrictions to the points of `E`

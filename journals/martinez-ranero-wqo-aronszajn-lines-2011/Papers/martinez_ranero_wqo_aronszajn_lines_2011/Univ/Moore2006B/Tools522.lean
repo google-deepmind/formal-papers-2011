@@ -91,7 +91,7 @@ variable {T : Set (Node.{u} Bool)} {c : Node.{u} Bool → ℕ} {K : Set (Node.{u
   {X X' : Set (Node.{u} Bool)}
 
 /-- **G3 R2** for T-models: if `(X \ P) ↾ δ_P = (X′ \ P) ↾ δ_P` or `X ↾ δ_P = X′ ↾ δ_P`, then `P`
-rejects `X` iff it rejects `X′` ([10] 5.16 twice). Here `X \ P = {t ∈ X : δ_P ≤ ht t}` (C1). -/
+rejects `X` iff it rejects `X′` ([M06] 5.16 twice). Here `X \ P = {t ∈ X : δ_P ≤ ht t}` (C1). -/
 theorem rejects_iff_of_transfer (hT : IsStandingTree T) (hc : IsSpecializing T c)
     (M : TModel T c) (hX : X.Finite) (hX' : X'.Finite)
     (h : restrictSet {t ∈ X | M.δ ≤ t.len} M.δ = restrictSet {t ∈ X' | M.δ ≤ t.len} M.δ ∨

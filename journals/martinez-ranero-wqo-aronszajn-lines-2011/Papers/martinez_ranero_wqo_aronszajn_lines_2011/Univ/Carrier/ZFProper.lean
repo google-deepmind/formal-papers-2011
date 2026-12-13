@@ -23,7 +23,7 @@ public import PaperLib.SetTheory.IteratedProperForcing.AlphaProper.ForcingModel
 /-!
 # Carrier B4-Z, part 2: ZFSet-coded posets under PFA
 
-This file checks the pipeline
+This file connects ZFSet-coded posets with `ProperForcingAxiom.{u}`:
 
   ZFSet-coded poset `(pSet, leSet)` → `ZFSet.IsZFProper.isProper` (bridge (c′),
   `ForcingModel.lean`) → `Shrink` to `Type u` → `ProperForcingAxiom.{u}`.
@@ -32,11 +32,9 @@ This file checks the pipeline
   elements inject into the members of the ZFSet `pSet` (Mathlib `ZFSet.small_coe`).
 * `isProper_shrink_forcingCond`: `IsZFProper pSet leSet` gives `IsProper` for the `Type u` copy
   `Shrink.{u} (ForcingCond pSet leSet)`.
-* `exists_generic_mem_of_isZFProper`, `exists_generic_of_isZFProper`: **the smoke test.** Under
+* `exists_generic_mem_of_isZFProper`, `exists_generic_of_isZFProper`: under
   `ProperForcingAxiom.{u}`, every `IsZFProper` ZFSet preorder admits generic filters for families
   of at most `ℵ₁` dense (or dense-below-`p₀`) sets.
-* `smokeTest_trivial`, `smokeTest_discreteTwo`: the pipeline instantiated at PaperLib's two
-  concrete proper ZFSet posets.
 -/
 
 @[expose] public section
@@ -60,8 +58,8 @@ theorem isProper_shrink_forcingCond {pSet leSet : ZFSet.{u}} [Fact (IsZFPreorder
   have := hP.isProper
   isProper_shrink
 
-/-- **Smoke test, pointed form.** A ZFSet-coded proper preorder admits, under
-`ProperForcingAxiom.{u}`, a filter through `p₀` meeting `ℵ₁` sets dense below `p₀`. -/
+/-- **PFA for ZFSet-coded proper preorders, pointed form.** A ZFSet-coded proper preorder admits,
+under `ProperForcingAxiom.{u}`, a filter through `p₀` meeting `ℵ₁` sets dense below `p₀`. -/
 theorem exists_generic_mem_of_isZFProper (hpfa : ProperForcingAxiom.{u})
     {pSet leSet : ZFSet.{u}} [Fact (IsZFPreorder pSet leSet)] (hP : IsZFProper pSet leSet)
     (p₀ : ForcingCond pSet leSet) (𝒟 : Set (Set (ForcingCond pSet leSet)))
@@ -70,8 +68,8 @@ theorem exists_generic_mem_of_isZFProper (hpfa : ProperForcingAxiom.{u})
   have := hP.isProper
   exists_generic_mem_of_small hpfa p₀ 𝒟 hdense hcard
 
-/-- **Smoke test, plain form.** `ProperForcingAxiom.{u}` holds for nonempty
-ZFSet-coded proper preorders, whose condition types live in `Type (u+1)`. -/
+/-- **PFA for ZFSet-coded proper preorders, plain form.** `ProperForcingAxiom.{u}` holds for
+nonempty ZFSet-coded proper preorders, whose condition types live in `Type (u+1)`. -/
 theorem exists_generic_of_isZFProper (hpfa : ProperForcingAxiom.{u})
     {pSet leSet : ZFSet.{u}} [Fact (IsZFPreorder pSet leSet)] (hP : IsZFProper pSet leSet)
     [Nonempty (ForcingCond pSet leSet)] (𝒟 : Set (Set (ForcingCond pSet leSet)))
@@ -79,28 +77,5 @@ theorem exists_generic_of_isZFProper (hpfa : ProperForcingAxiom.{u})
     ∃ G : Order.PFilter (ForcingCond pSet leSet), G.IsGeneric 𝒟 :=
   have := hP.isProper
   exists_generic_of_small hpfa 𝒟 hdense hcard
-
-/-- The pipeline at PaperLib's trivial proper ZFSet poset `({∅}, {pair ∅ ∅})`. -/
-theorem smokeTest_trivial (hpfa : ProperForcingAxiom.{u})
-    (𝒟 : Set (Set (@ForcingCond.{u} {∅} {pair ∅ ∅}))) :
-    letI : Fact (IsZFPreorder ({∅} : ZFSet.{u}) {pair ∅ ∅}) := ⟨isZFPreorder_trivial⟩
-    (∀ D ∈ 𝒟, IsDense D) → #𝒟 ≤ aleph 1 →
-      ∃ G : Order.PFilter (@ForcingCond.{u} {∅} {pair ∅ ∅}), G.IsGeneric 𝒟 := by
-  let _ : Fact (IsZFPreorder ({∅} : ZFSet.{u}) {pair ∅ ∅}) := ⟨isZFPreorder_trivial⟩
-  have : Nonempty (@ForcingCond.{u} {∅} {pair ∅ ∅}) := ⟨⟨∅, mem_singleton.mpr rfl⟩⟩
-  exact exists_generic_of_isZFProper hpfa isZFProper_trivial 𝒟
-
-/-- The pipeline at PaperLib's top-free two-element discrete proper ZFSet poset. -/
-theorem smokeTest_discreteTwo (hpfa : ProperForcingAxiom.{u})
-    (𝒟 : Set (Set (@ForcingCond.{u} discreteTwoPoset discreteTwoLe))) :
-    letI : Fact (IsZFPreorder discreteTwoPoset.{u} discreteTwoLe.{u}) :=
-      ⟨isZFPreorder_discreteTwo⟩
-    (∀ D ∈ 𝒟, IsDense D) → #𝒟 ≤ aleph 1 →
-      ∃ G : Order.PFilter (@ForcingCond.{u} discreteTwoPoset discreteTwoLe), G.IsGeneric 𝒟 := by
-  let _ : Fact (IsZFPreorder discreteTwoPoset.{u} discreteTwoLe.{u}) :=
-    ⟨isZFPreorder_discreteTwo⟩
-  have : Nonempty (@ForcingCond.{u} discreteTwoPoset discreteTwoLe) :=
-    ⟨⟨∅, mem_insert_iff.mpr (.inl rfl)⟩⟩
-  exact exists_generic_of_isZFProper hpfa isZFProper_discreteTwo 𝒟
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier

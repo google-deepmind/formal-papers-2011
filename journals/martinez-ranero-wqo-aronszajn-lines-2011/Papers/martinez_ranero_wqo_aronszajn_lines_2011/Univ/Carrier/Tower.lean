@@ -47,9 +47,8 @@ for one hypothesis `tw : Tower`.
 * Observation 5.2.1: `Tower.exists_addTop`, `Tower.exists_le_ncard`.
 * Corollary C: `Tower.isProper_of_isCanonicallyProper`,
   `Tower.exists_generic_mem_of_isCanonicallyProper`.
-* Smoke test: `Tower.ofTWit`, the tower whose `E0`-list is G1b's `tWit T c` with one constant. Its
-  `E0` members and side models are `TClosed`, hence T-models (`Moore2006.TModel`)
-  (`Tower.tClosed_of_mem_E0_ofTWit`, `Tower.tClosed_of_mem_SM_ofTWit`).
+* `Tower.aleph_two_le_theta2`, `Tower.aleph_two_le_lam`: `ℵ₂ ≤ θ₂ ≤ λ`, for the lists of
+  `Tower.ofLists` at the levels `θ₂` and `λ`.
 -/
 
 @[expose] public section
@@ -525,7 +524,7 @@ theorem clubAbove_setCode_mem_of_code_mem (hM' : Closed tw.L₂.h (M' : Set ZFSe
 
 /-- **G3 Observation 5.2.1, first step, at the tower.** If `X_p` passes at `M̂′ ∩ H(θ₁)` for every
 model `M̂′` of the level `θ₂` with `⌜p⌝ ∈ M̂′` (in G3: `E_{X_p} ∈ 𝓔 ∩ N̂` by
-`Tower.clubAbove_setCode_mem_of_code_mem`, and no `P ∈ E_{X_p}` rejects `X_p` by [10] 5.17), some
+`Tower.clubAbove_setCode_mem_of_code_mem`, and no `P ∈ E_{X_p}` rejects `X_p` by [M06] 5.17), some
 `q ≤ p` has `X_q = X_p` and one more side model. -/
 theorem exists_addTop (p : SCond β tw.SM adm passes)
     (hpass : ∀ M : ZFSet.{u}, tw.L₂.IsModel M → p.code ∈ M → passes p.X (M ∩ H_ theta1)) :
@@ -567,55 +566,15 @@ theorem exists_generic_mem_of_isCanonicallyProper (hpfa : Forcing.ProperForcingA
 
 end Cond
 
-/-! ### Smoke test: a tower with G1b's T-witness list -/
+/-! ### Cardinal comparisons between the levels -/
 
-section TWit
-
-variable {T : Set (Node.{u} Bool)} (c : Node.{u} Bool → ℕ) (hT : ∀ α, (level T α).Countable)
-  {x : ZFSet.{u}} (hx : x ∈ H_ (aleph 2))
-
+/-- `ℵ₂ ≤ θ₂`. -/
 theorem aleph_two_le_theta2 : aleph 2 ≤ (theta2 : Cardinal.{u}) :=
   aleph_two_lt_theta1.le.trans theta1_le_theta2
 
+/-- `ℵ₂ ≤ λ`. -/
 theorem aleph_two_le_lam : aleph 2 ≤ (lam : Cardinal.{u}) :=
   aleph_two_le_theta2.trans theta2_le_lam
-
-/-- **Smoke test for `Tower.ofLists`** (G3 §5.1; G1c IO-4: "G1b's `w0`–`w7` are in the
-`E0`-list"): the tower whose `E0`-list is G1b's T-witness list `tWit T c` with one constant
-`x ∈ H(ℵ₂)` (G3: a code of `T`, `K`, `W⃗`), for a tree `T` with countable levels. -/
-noncomputable def ofTWit : Tower.{u} :=
-  ofLists (tWit T c ⊔ skConst x) (skConst x) (skConst x)
-    (closed_sup.mpr ⟨closed_tWit_hereditarilyLt hT isRegular_aleph_two le_rfl,
-      closed_skConst.mpr hx⟩)
-    (closed_sup.mpr ⟨closed_tWit_hereditarilyLt hT isRegular_theta2 aleph_two_le_theta2,
-      closed_skConst.mpr (hereditarilyLt_mono aleph_two_le_theta2 hx)⟩)
-    (closed_sup.mpr ⟨closed_tWit_hereditarilyLt hT isRegular_lam aleph_two_le_lam,
-      closed_skConst.mpr (hereditarilyLt_mono aleph_two_le_lam hx)⟩)
-    (closed_skConst.mpr (hereditarilyLt_mono aleph_two_le_theta2 hx))
-    (closed_skConst.mpr (hereditarilyLt_mono aleph_two_le_lam hx))
-    (closed_skConst.mpr (hereditarilyLt_mono aleph_two_le_lam hx))
-
-theorem tWit_le_ofTWit_L₀ : tWit T c ≤ (ofTWit c hT hx).L₀.h :=
-  le_sup_left.trans le_sup_right
-
-/-- In `Tower.ofTWit`, the members of `E0` have G1b's closure properties, so they are T-models
-(G1b Lemma 0, `TClosed.toTModel`). -/
-theorem tClosed_of_mem_E0_ofTWit {P : ZFSet.{u}} (hP : P ∈ (ofTWit c hT hx).E0) :
-    TClosed T c (P : Set ZFSet.{u}) :=
-  ((ofTWit c hT hx).mem_E0.mp hP).closed.tClosed (tWit_le_ofTWit_L₀ c hT hx)
-
-/-- In `Tower.ofTWit`, side models are T-models (G3 Z4(b); G1c IO-2). -/
-theorem tClosed_of_mem_SM_ofTWit {N : ZFSet.{u}} (hN : N ∈ (ofTWit c hT hx).SM) :
-    TClosed T c (N : Set ZFSet.{u}) :=
-  ((ofTWit c hT hx).mem_SM.mp hN).tClosed
-    ((tWit_le_ofTWit_L₀ c hT hx).trans (ofTWit c hT hx).le₀₂) hT isRegular_theta1
-    aleph_two_lt_theta1.le
-
-/-- In `Tower.ofTWit`, the constant `x` lies in every member of `𝔐`. -/
-theorem mem_of_isModel_ofTWit {M : ZFSet.{u}} (hM : (ofTWit c hT hx).Llam.IsModel M) : x ∈ M :=
-  closed_skConst.mp (hM.closed.anti (le_sup_right.trans le_sup_right))
-
-end TWit
 
 end Tower
 

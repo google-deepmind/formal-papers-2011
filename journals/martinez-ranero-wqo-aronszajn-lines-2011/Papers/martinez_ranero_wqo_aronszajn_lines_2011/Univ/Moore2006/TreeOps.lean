@@ -22,7 +22,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.DefsSanity
 /-!
 # G1b Step 1: the tree facts (T1)–(T7)
 
-Facts about `diff`, `Δ`, the meet `⊓` and the flips `σ_ξ` used by the proofs of [10] Props
+Facts about `diff`, `Δ`, the meet `⊓` and the flips `σ_ξ` used by the proofs of [M06] Props
 5.8–5.11 (G1b Step 1). All statements are about arbitrary nodes;
 no tree hypothesis is needed except where a set `T` appears.
 

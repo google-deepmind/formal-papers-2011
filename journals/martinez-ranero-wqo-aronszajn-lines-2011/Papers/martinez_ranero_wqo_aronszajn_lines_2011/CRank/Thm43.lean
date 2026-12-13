@@ -37,10 +37,11 @@ this process must stop for some ordinal less than `ω₂`.").
 
 **Not formalized.** The paper's proof goes on to assert that "the condensation of an A-line is
 itself an A-line" and draws consequences for `A_α` at the C-rank. This is not part of the statement
-of Theorem 4.3 and is not formalized here: under the reading where a condensation may have
-uncountably many classes it fails for countable partitions (README.md, note 15). Later
-uses of the C-rank ([MR] Theorem 4.5) are not formalized here either; the package proves a
-repaired Theorem 4.5 by a different route (`Thm45.lean`).
+of Theorem 4.3 and is not formalized here: with Aronszajn lines read as uncountable (README.md,
+notes 6 and 15), it fails when the condensation has only countably many classes (for example for
+`A = C`, whose first condensation has a single class). Later uses of the C-rank ([MR]
+Theorem 4.5) are not formalized here either; the package proves a repaired Theorem 4.5 by a
+different route (`Thm45.lean`).
 
 ## Main declarations
 

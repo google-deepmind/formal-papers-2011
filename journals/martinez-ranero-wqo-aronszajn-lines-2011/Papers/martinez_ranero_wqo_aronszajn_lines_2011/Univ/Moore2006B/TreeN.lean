@@ -177,9 +177,9 @@ section RZ
 
 variable {T K : Set (Node.{u} Bool)} {n : ℕ}
 
-/-- **`R_Z`** ([KLMV] Def 2.5, l.270; G3 §2 K5 row): the downward closure in `T^[n]` of the
+/-- **`R_Z`** ([KLMV] Def 2.5; G3 §2 K5 row): the downward closure in `T^[n]` of the
 `σ′ ∈ T^[n]` for which some `t ∈ ↓Z` of height `len σ′` has `Δ(Z,t) ∩ K(σ′) = ∅`. Here `K(σ′)` is
-`K` of the set of columns of `σ′` ([10] Def 5.13). -/
+`K` of the set of columns of `σ′` ([M06] Def 5.13). -/
 def RZ (T K : Set (Node.{u} Bool)) (n : ℕ) (Z : Set (Node.{u} Bool)) :
     Set (Node.{u} (Fin n → Bool)) :=
   {σ ∈ TN T n | ∃ σ' ∈ TN T n, σ ≤ σ' ∧ ∃ t ∈ lowerClosure Z, t.len = σ'.len ∧

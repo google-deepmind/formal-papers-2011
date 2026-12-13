@@ -88,7 +88,7 @@ open Set
 /-- A sequence `e : W → W → ℕ` (where `e α` is read as a map on `Iio α`) is **coherent and
 finite-to-one** if every `e α` takes each value only finitely often below `α`, and for `β ≤ α`
 the maps `e β` and `e α` differ at only finitely many points below `β`. -/
-def IsCoherentFiniteToOne {W : Type u} [LinearOrder W] (e : W → W → ℕ) : Prop :=
+@[expose] def IsCoherentFiniteToOne {W : Type u} [LinearOrder W] (e : W → W → ℕ) : Prop :=
   (∀ α n, {ξ | ξ < α ∧ e α ξ ≤ n}.Finite) ∧
     ∀ β α, β ≤ α → {ξ | ξ < β ∧ e β ξ ≠ e α ξ}.Finite
 

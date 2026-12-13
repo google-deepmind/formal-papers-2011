@@ -37,7 +37,7 @@ K §1.1.
 * `IsSubtree` (uncountable; GF6 §1.1, erratum 8), `perp`, `cl` (nonzero limits only; GF6 §1.1).
 * `toLexSet` with its `LinearOrder` and basic API (blueprint F4d), `orientedFamily` (blueprint U1).
 * `IsLevelEnum` and its existence for A-trees (K0, K §1.3).
-* The meet layer of [10] §5 (G1b §1.2, §5.2; GB1b §1.1; G1c §1.1; G3 §1.1): `Node.diff`,
+* The meet layer of [M06] §5 (G1b §1.2, §5.2; GB1b §1.1; G1c §1.1; G3 §1.1): `Node.diff`,
   `Node.delta`, `Node.meet`, `Node.flip`, `meets` (`∧(X)`), `deltaSet` (`Δ(Z,t)`),
   `IsStandingTree` ((H1)–(H4)).
 -/
@@ -403,15 +403,15 @@ theorem IsATree.exists_isLevelEnum {T : Set (Node.{u} β)} (hT : IsATree T) :
   · have : t ∈ range (f t.len) := hf t.len ▸ (⟨ht, rfl⟩ : t ∈ level T t.len)
     exact this
 
-/-! ### The meet layer of [10] §5 (G1b §1.2, §5.2; GB1b §1.1; G1c §1.1; G3 §1.1) -/
+/-! ### The meet layer of [M06] §5 (G1b §1.2, §5.2; GB1b §1.1; G1c §1.1; G3 §1.1) -/
 
 namespace Node
 
-/-- `diff(s,t) = {ξ < min(len s, len t) : s(ξ) ≠ t(ξ)}` ([10] Def 5.2; G1b §5.2, GB1b §1.1). -/
+/-- `diff(s,t) = {ξ < min(len s, len t) : s(ξ) ≠ t(ξ)}` ([M06] Def 5.2; G1b §5.2, GB1b §1.1). -/
 def diff (s t : Node.{u} β) : Set Omega1.{u} :=
   {ξ | ∃ (hs : ξ < s.len) (ht : ξ < t.len), s.val ⟨ξ, hs⟩ ≠ t.val ⟨ξ, ht⟩}
 
-/-- `Δ(s,t) = min diff(s,t)` ([10] Def 5.4; G1b §5.2). Junk value (`⊥`) when `s`, `t` are
+/-- `Δ(s,t) = min diff(s,t)` ([M06] Def 5.4; G1b §5.2). Junk value (`⊥`) when `s`, `t` are
 comparable: always pair it with `IsTreeIncompatible s t`. -/
 noncomputable def delta (s t : Node.{u} β) : Omega1.{u} :=
   sInf (diff s t)
@@ -428,15 +428,15 @@ noncomputable def flip (ξ : Omega1.{u}) (s : Node.{u} Bool) : Node.{u} Bool :=
 
 end Node
 
-/-- `∧(X) = {s ∧ t : s, t ∈ X incomparable}` ([10] Def 5.6; G1c §1.1, G3 §1.1). -/
+/-- `∧(X) = {s ∧ t : s, t ∈ X incomparable}` ([M06] Def 5.6; G1c §1.1, G3 §1.1). -/
 def meets (X : Set (Node.{u} β)) : Set (Node.{u} β) :=
   {m | ∃ s ∈ X, ∃ t ∈ X, IsTreeIncompatible s t ∧ Node.meet s t = m}
 
-/-- `Δ(Z,t) = {Δ(s,t) : s ∈ Z, s ⊥ t}` ([10] Def 5.4; G1b §5.2, G3 §1.1). -/
+/-- `Δ(Z,t) = {Δ(s,t) : s ∈ Z, s ⊥ t}` ([M06] Def 5.4; G1b §5.2, G3 §1.1). -/
 def deltaSet (Z : Set (Node.{u} β)) (t : Node.{u} β) : Set Omega1.{u} :=
   {α | ∃ s ∈ Z, IsTreeIncompatible s t ∧ Node.delta s t = α}
 
-/-- The standing hypotheses (H1)–(H4) of [10] §5 (G1b §1.1, §5.2; GB1b §1.1): an A-tree
+/-- The standing hypotheses (H1)–(H4) of [M06] §5 (G1b §1.1, §5.2; GB1b §1.1): an A-tree
 `T ⊆ 2^{<ω₁}` that is coherent and closed under (finitely many) flips. (H5), special, is
 `IsSpecialTree T`. -/
 structure IsStandingTree (T : Set (Node.{u} Bool)) : Prop where

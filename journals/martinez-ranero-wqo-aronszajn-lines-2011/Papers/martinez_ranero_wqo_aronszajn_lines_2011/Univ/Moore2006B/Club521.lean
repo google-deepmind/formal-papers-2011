@@ -51,7 +51,7 @@ theorem exists_mem_setCode_mem_of_isClubE (hT : ∀ α, (level T α).Countable) 
     ((Set.countable_singleton (setCode Z)).mono fun z hz ↦ ZFSet.mem_singleton.mp hz)
   exact ⟨P, hPE, hZP (ZFSet.mem_singleton.mpr rfl)⟩
 
-/-- **[10] Lemma 5.21** (ZFC; G3 §1.4, proof §3.2) for a club `E ∈ 𝓔`. Let `T` satisfy
+/-- **[M06] Lemma 5.21** (ZFC; G3 §1.4, proof §3.2) for a club `E ∈ 𝓔`. Let `T` satisfy
 (H1)–(H4) and let `X : ω₁ → Fin n → T` be pairwise disjoint tuples (arbitrary enumerations). If
 no element of `E` rejects any `X_ξ`, then there are `ξ ≠ η` such that `X_ξ(j) ⊥ X_η(j)` and
 `X_ξ(j) ∧ X_η(j) ∈ K` for every `j < n`. This is the form applied in G3 22.12 and 31.8. -/

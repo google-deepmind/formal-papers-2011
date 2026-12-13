@@ -132,7 +132,7 @@ theorem isATree_cohTree : IsATree (cohTree.{u}) where
   countable_of_isChain := fun _ hCT hC ↦ countable_of_isChain_cohTree hCT hC
 
 /-- **Theorem 1, (H1)–(H4)** (GB1b §1.5): `cohTree` satisfies the standing hypotheses (H1)–(H4)
-of [10] §5 (G1b §1.1): an Aronszajn tree in `2^{<ω₁}`, coherent and closed under finite changes. -/
+of [M06] §5 (G1b §1.1): an Aronszajn tree in `2^{<ω₁}`, coherent and closed under finite changes. -/
 theorem isStandingTree_cohTree : IsStandingTree (cohTree.{u}) where
   aTree := isATree_cohTree
   coherent := fun _ hs _ ht ↦ coherent_cohTree hs ht

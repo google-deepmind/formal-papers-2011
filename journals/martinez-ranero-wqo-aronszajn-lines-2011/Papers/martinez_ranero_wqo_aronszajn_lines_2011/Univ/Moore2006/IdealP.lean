@@ -20,18 +20,18 @@ module
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006.TreeOps
 
 /-!
-# G1b Steps 2–6: T-models, the ideal `I_P(T)` and [10] Props 5.8–5.11
+# G1b Steps 2–6: T-models, the ideal `I_P(T)` and [M06] Props 5.8–5.11
 
-Here [10] is Moore, *A five element basis for the uncountable linear orders*, Ann. of Math. 163
+Here [M06] is Moore, *A five element basis for the uncountable linear orders*, Ann. of Math. 163
 (2006), §5.
 
-* `TModel T c`: the **T-model** of G1b §1.4 (Lean form §5.2). It is what [10] 5.8–5.17 use of a
+* `TModel T c`: the **T-model** of G1b §1.4 (Lean form §5.2). It is what [M06] 5.8–5.17 use of a
   countable `P ≺ H(ℵ₂)` with `T ∈ P`: `δ = P ∩ ω₁`, `sets` = the sets of nodes lying in `P`, and the
   axioms (C0), (C2)–(C7). Axiom (C1), "the nodes of `P` are exactly the nodes of `T` of height
   `< δ`", is built in: every node-level statement is phrased with `len < δ`. G1b Lemma 0 (every
   such `P` is a T-model) is `THull.toTModel` (`Univ/Moore2006/Hull.lean`) modulo the elementarity
   facts (E1)–(E3), which are provided by the carrier (`Univ/Carrier/`).
-* `IdealP M`: `I_P(T)` ([10] Def 5.7), read for a T-model; `mem_IdealP_iff'`: by 5.11 the
+* `IdealP M`: `I_P(T)` ([M06] Def 5.7), read for a T-model; `mem_IdealP_iff'`: by 5.11 the
   uncountability clause of Def 5.7 is automatic.
 * `prop_5_11` (Step 2), `prop_5_8` (Step 3), `key_meet_spec` (Step 4, the **Key Lemma**),
   `prop_5_9` (Step 5), `prop_5_10_subset`, `prop_5_10_bounded`, `prop_5_10_union`,
@@ -108,7 +108,7 @@ theorem bot_lt_δ (M : TModel T c) : ⊥ < M.δ :=
 
 end TModel
 
-/-- `I_P(T)` ([10] Def 5.7, read for a T-model; G1b §1.4, §5.2): the `I ⊆ ω₁` for which some
+/-- `I_P(T)` ([M06] Def 5.7, read for a T-model; G1b §1.4, §5.2): the `I ⊆ ω₁` for which some
 uncountable `Z ⊆ T` in `P` and some `t ∈ ↓Z` of height `δ` have `Δ(Z,t) ∩ I = ∅`. Such a pair
 `(Z,t)` is a *witness* for `I`. -/
 def IdealP {T : Set (Node.{u} Bool)} {c : Node.{u} Bool → ℕ} (M : TModel T c) :
@@ -122,7 +122,7 @@ variable {T : Set (Node.{u} Bool)} {c : Node.{u} Bool → ℕ}
 
 /-! ### Step 2: Prop 5.11 -/
 
-/-- **[10] Prop 5.11** (G1b Step 2): if `Z ⊆ T` lies in `P` and some `t` of height `δ` lies in
+/-- **[M06] Prop 5.11** (G1b Step 2): if `Z ⊆ T` lies in `P` and some `t` of height `δ` lies in
 `↓Z`, then `Z` is uncountable. Uses (C6) only. -/
 theorem prop_5_11 (M : TModel T c) {Z : Set (Node.{u} Bool)} {t : Node.{u} Bool}
     (hZ : Z ∈ M.sets) (hZT : Z ⊆ T) (ht : t.len = M.δ) (htZ : t ∈ lowerClosure Z) :
@@ -133,13 +133,13 @@ theorem prop_5_11 (M : TModel T c) {Z : Set (Node.{u} Bool)} {t : Node.{u} Bool}
   have hδs : M.δ ≤ s.len := ht ▸ Univ.Node.len_le_of_le hts
   exact absurd ((hγ.trans_le hδs).trans (hbound s hs)) (lt_irrefl _)
 
-/-- The definition of `I_P(T)` ([10] Def 5.7), unfolded. -/
+/-- The definition of `I_P(T)` ([M06] Def 5.7), unfolded. -/
 theorem mem_IdealP_iff (M : TModel T c) {I : Set Omega1.{u}} :
     I ∈ IdealP M ↔ ∃ Z ∈ M.sets, Z ⊆ T ∧ ¬ Z.Countable ∧
       ∃ t ∈ T, t.len = M.δ ∧ t ∈ lowerClosure Z ∧ Disjoint (deltaSet Z t) I :=
   Iff.rfl
 
-/-- By Prop 5.11 the uncountability clause of [10] Def 5.7 is automatic (G1b §1.3): `I ∈ I_P(T)`
+/-- By Prop 5.11 the uncountability clause of [M06] Def 5.7 is automatic (G1b §1.3): `I ∈ I_P(T)`
 iff some `Z ⊆ T` in `P` and some `t ∈ ↓Z` of height `δ` have `Δ(Z,t) ∩ I = ∅`. -/
 theorem mem_IdealP_iff' (M : TModel T c) {I : Set Omega1.{u}} :
     I ∈ IdealP M ↔ ∃ Z ∈ M.sets, Z ⊆ T ∧
@@ -150,7 +150,7 @@ theorem mem_IdealP_iff' (M : TModel T c) {I : Set Omega1.{u}} :
 
 /-! ### Step 3: Prop 5.8 -/
 
-/-- The induction behind **[10] Prop 5.8** (G1b Step 3): flipping the finitely many coordinates of
+/-- The induction behind **[M06] Prop 5.8** (G1b Step 3): flipping the finitely many coordinates of
 `F = diff(t₁,t)` one at a time ((C3), (H4)) moves a witness at `t₁` to one at `t`, with the same
 `Δ`-set. This realises `σ_F` without a separate finite-flip operator (G1b §5.6). -/
 theorem exists_flip_transfer (hT : IsStandingTree T) (M : TModel T c) {t : Node.{u} Bool}
@@ -175,7 +175,7 @@ theorem exists_flip_transfer (hT : IsStandingTree T) (M : TModel T c) {t : Node.
       (Node.flip_mem_lowerClosure ht₁Z) hlen hdiff'
     exact ⟨Z, hZ, hZT, htZ, hΔ.trans (deltaSet_image_flip a Z₁ t₁)⟩
 
-/-- **[10] Prop 5.8** (G1b Step 3): if `I ∈ I_P(T)` and `t ∈ T` has height `δ`, then some `Z ⊆ T`
+/-- **[M06] Prop 5.8** (G1b Step 3): if `I ∈ I_P(T)` and `t ∈ T` has height `δ`, then some `Z ⊆ T`
 in `P` has `t ∈ ↓Z` and `Δ(Z,t) ∩ I = ∅`. Uses (H1), (H3), (H4) and (C3); `Z` is uncountable by
 `prop_5_11`. -/
 theorem prop_5_8 (hT : IsStandingTree T) (M : TModel T c) {I : Set Omega1.{u}}
@@ -231,7 +231,7 @@ theorem key_meet_spec (hT : IsLowerSet T) (hc : IsSpecializing T c) {s b t w : N
 
 /-! ### Step 5: Prop 5.9 -/
 
-/-- **[10] Prop 5.9** (G1b Step 5): if `I ∈ I_P(T)`, `Z₀ ⊆ T` lies in `P` and `t ∈ ↓Z₀` has height
+/-- **[M06] Prop 5.9** (G1b Step 5): if `I ∈ I_P(T)`, `Z₀ ⊆ T` lies in `P` and `t ∈ ↓Z₀` has height
 `δ`, then some `Z ⊆ Z₀` in `P` has `t ∈ ↓Z` and `Δ(Z,t) ∩ I = ∅`. The set is
 `Z = M_c(Z₀, Z₁, c(s₀ ⊓ s₁))`, where `Z₁` comes from Prop 5.8; the Key Lemma gives
 `Δ(Z,t) ⊆ Δ(Z₁,t)`. Uses (H1), (H3)–(H5), (C3) and (C4). -/
@@ -255,13 +255,13 @@ theorem prop_5_9 (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T
 
 /-! ### Step 6: Prop 5.10 -/
 
-/-- **[10] Prop 5.10(a)** (G1b Step 6): `I_P(T)` is closed under subsets. -/
+/-- **[M06] Prop 5.10(a)** (G1b Step 6): `I_P(T)` is closed under subsets. -/
 theorem prop_5_10_subset (M : TModel T c) {I J : Set Omega1.{u}} (hI : I ∈ IdealP M)
     (hJ : J ⊆ I) : J ∈ IdealP M := by
   obtain ⟨Z, hZ, hZT, hunc, t, htT, ht, htZ, hdisj⟩ := hI
   exact ⟨Z, hZ, hZT, hunc, t, htT, ht, htZ, hdisj.mono_right hJ⟩
 
-/-- **[10] Prop 5.10(b)** (G1b Step 6): if `I ∩ δ ⊆ β` for some `β < δ`, then `I ∈ I_P(T)`. The
+/-- **[M06] Prop 5.10(b)** (G1b Step 6): if `I ∩ δ ⊆ β` for some `β < δ`, then `I ∈ I_P(T)`. The
 witness is `(cone(t ↾ β), t)` for any `t ∈ T_δ`, so `Δ(Z,t) ⊆ [β,δ)`. Uses (H1), (H2), (C2) and
 (C6). -/
 theorem prop_5_10_bounded (hT : IsATree T) (M : TModel T c) {I : Set Omega1.{u}}
@@ -292,8 +292,8 @@ theorem prop_5_10_bounded (hT : IsATree T) (M : TModel T c) {I : Set Omega1.{u}}
 theorem empty_mem_idealP (hT : IsATree T) (M : TModel T c) : (∅ : Set Omega1.{u}) ∈ IdealP M :=
   prop_5_10_bounded hT M M.bot_lt_δ fun _ h ↦ h.elim
 
-/-- **[10] Prop 5.10(c)** (G1b Step 6): `I_P(T)` is closed under finite (binary) unions. This is the
-clause [KLMV] calls non-trivial; it reduces to Prop 5.9 with `Z₀ := Z₁`, `t := t₁`. -/
+/-- **[M06] Prop 5.10(c)** (G1b Step 6): `I_P(T)` is closed under finite (binary) unions. This is
+the clause [KLMV] calls non-trivial; it reduces to Prop 5.9 with `Z₀ := Z₁`, `t := t₁`. -/
 theorem prop_5_10_union (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T c)
     {I J : Set Omega1.{u}} (hI : I ∈ IdealP M) (hJ : J ∈ IdealP M) : I ∪ J ∈ IdealP M := by
   obtain ⟨Z₁, hZ₁, hZ₁T, -, t₁, ht₁T, ht₁, ht₁Z, hdisj⟩ := hI
@@ -302,7 +302,7 @@ theorem prop_5_10_union (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : T
   refine ⟨Z, hZ, hZT, prop_5_11 M hZ hZT ht₁ ht₁Z', t₁, ht₁T, ht₁, ht₁Z', ?_⟩
   exact Set.disjoint_union_right.mpr ⟨hdisj.mono_left (deltaSet_mono hZZ₁ t₁), hdisjJ⟩
 
-/-- **[10] Prop 5.10(d)** (G1b Step 6): `ω₁ ∉ I_P(T)`. Uses (H1) and (C5). -/
+/-- **[M06] Prop 5.10(d)** (G1b Step 6): `ω₁ ∉ I_P(T)`. Uses (H1) and (C5). -/
 theorem prop_5_10_proper (M : TModel T c) : (univ : Set Omega1.{u}) ∉ IdealP M := by
   rintro ⟨Z, hZ, hZT, hunc, t, -, ht, -, hdisj⟩
   obtain ⟨v, ⟨sv, hsv, hvs⟩, w, ⟨sw, hsw, hws⟩, hvw, hlen, hlt⟩ := M.split Z hZ hZT hunc
@@ -317,7 +317,7 @@ theorem prop_5_10_proper (M : TModel T c) : (univ : Set Omega1.{u}) ∉ IdealP M
   · exact key w sw hsw hws hlen.symm fun h ↦ hvw (hv.trans h.symm)
   · exact key v sv hsv hvs rfl hv
 
-/-- **[10] Prop 5.10(c)**, all finite unions ("closure under all finite unions follows by
+/-- **[M06] Prop 5.10(c)**, all finite unions ("closure under all finite unions follows by
 induction", G1b Step 6(c)). -/
 theorem prop_5_10_biUnion (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T c)
     {ι : Type*} (s : Finset ι) (f : ι → Set Omega1.{u}) (hf : ∀ i ∈ s, f i ∈ IdealP M) :
@@ -340,7 +340,7 @@ theorem isIdeal_idealP (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TM
   Directed := fun I hI J hJ ↦
     ⟨I ∪ J, prop_5_10_union hT hc M hI hJ, subset_union_left, subset_union_right⟩
 
-/-- **[10] Prop 5.10** (G1b Step 6, all clauses): `I_P(T)` is a proper ideal on `ω₁` which contains
+/-- **[M06] Prop 5.10** (G1b Step 6, all clauses): `I_P(T)` is a proper ideal on `ω₁` which contains
 every `I` with `I ∩ P` bounded in `ω₁ ∩ P = δ`. -/
 theorem prop_5_10 (hT : IsStandingTree T) (hc : IsSpecializing T c) (M : TModel T c) :
     Order.IsIdeal (IdealP M) ∧ (univ : Set Omega1.{u}) ∉ IdealP M ∧

@@ -29,7 +29,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.Carrier
 * **Lemma K2.2** `lemma36`: if `M` satisfies (M-a) `c(S_H) ∈ M`, (M-b) `c(S) ∈ M ∧ α < bd(S) →
   o(α) ∈ M` and (M-c) `o(α) ∈ M ∧ s ∈ T_α → c(Wit_H(s)) ∈ M`, then `Perp(M)` or some `A ∈ F` has
   `c(A) ∈ M`, `H(A) < gap(M)` and `t_M ↾ H(A) ∈ A`. The three elementarity steps of [KLMV]
-  (l.371–385) are replaced by (M-a)–(M-c).
+  (proof of Lemma 3.6) are replaced by (M-a)–(M-c).
 * **Corollary K2.3** `lemma36_image`: the image form with `H := gap ∘ Q`.
 -/
 
@@ -101,7 +101,7 @@ theorem isLowerSet_sTree (hT : IsLowerSet T) (H : Set (Node.{u} β) → Omega1.{
   · rwa [← Node.trunc_eq_trunc_of_le hs's hlt.le]
 
 /-- K2.2 Step 2 (K §3.5): if `S_H` is uncountable, then `S_H ∈ F^⊥`. Here the bound `H(V)` replaces
-[KLMV]'s elementarity step l.380–385. -/
+[KLMV]'s elementarity step (proof of Lemma 3.6). -/
 theorem sTree_mem_perp (hT : IsATree T) (hFl : ∀ A ∈ F, IsLowerSet A)
     (H : Set (Node.{u} β) → Omega1.{u}) (hS : ¬ (sTree T F H).Countable) :
     sTree T F H ∈ perp T F := by

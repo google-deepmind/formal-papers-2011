@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "martinez-ranero-wqo-aronszajn-lines-2011"
-  description: "Lean 4 formalization of \"Well-quasi-ordering Aronszajn lines\" (C. Martinez-Ranero, Fund. Math. 213 (2011), doi:10.4064/fm213-3-1): under PFA, the class of Aronszajn lines is well-quasi-ordered (Theorem 1.2) and better-quasi-ordered (Theorem 4.8) by embeddability, together with the hierarchy of fragmented Aronszajn lines (Definition 4.4, Lemma 4.7, Theorem 4.5) and the C-rank (Definition 4.2, Theorem 4.3). There are no conditional hypotheses: the only set-theoretic hypotheses are the forcing axioms PFA and MA(aleph_1), as antecedents. The results the paper cites without proof are proved in the package: the existence of a Countryman line (in ZFC), J. T. Moore's minimality theorem for Countryman lines (MA(aleph_1)), Moore's basis theorem for Aronszajn lines and his universality theorem for eta_C (PFA), and Moore's dichotomy (PFA), which Moore stated without proof and for which the package gives a new proof."
+  description: "Lean 4 formalization of \"Well-quasi-ordering Aronszajn lines\" (C. Martinez-Ranero, Fund. Math. 213 (2011), doi:10.4064/fm213-3-1): under PFA, the class of Aronszajn lines is well-quasi-ordered (Theorem 1.2) and better-quasi-ordered (Theorem 4.8) by embeddability, together with the hierarchy of fragmented Aronszajn lines (Definition 4.4, Lemma 4.7, Theorem 4.5) and the C-rank (Definition 4.2, Theorem 4.3). There are no conditional hypotheses: the only set-theoretic hypotheses are the forcing axioms PFA and MA(aleph_1), as antecedents. The cited results that the argument uses are proved in the package: the existence of a Countryman line (in ZFC, also an aleph_1-dense one), J. T. Moore's minimality theorem for Countryman lines (MA(aleph_1)), Moore's basis theorem for Aronszajn lines and his universality theorem for eta_C (PFA), and Moore's dichotomy (PFA), which Moore stated without proof and for which the package gives a new proof."
   authors:
     - "Farzan Ahmed Hossain"
   license: "Apache-2.0"
@@ -25,7 +25,7 @@ sources:
     doi: "10.4064/fm213-3-1"
     venue: "Fundamenta Mathematicae"
     language: "en"
-    note: "The IMPAN article page states \"Free download under CC-BY license\" without naming a version; the PDF carries the notice \"(c) Instytut Matematyczny PAN, 2011\". CC BY 4.0 is the version confirmed for this package."
+    note: "The IMPAN article page states \"Free download under CC-BY license\" without naming a version, and the PDF carries the notice \"(c) Instytut Matematyczny PAN, 2011\"; this package uses CC BY 4.0."
   - title: "omega_1 and -omega_1 may be the only minimal uncountable linear orders"
     authors:
       - "Justin Tatch Moore"
@@ -225,7 +225,7 @@ automation:
   notes: "The modules under Univ/ (Moore's minimality, universality and dichotomy and their prerequisites) and CRank/ were first developed, by the same process, in the subproject MooreUniversality of the author's repository https://github.com/FarzanAhmedHossain/aronszajn-lines-lean (Apache-2.0) and then ported into this package."
 
 status:
-  scope: "Theorems 1.2 and 4.8 (wqo and bqo of Aronszajn lines under PFA, also for the paper's literal class), Theorems 1.3, 1.4 and 3.12 (PFA), Facts 3.10 and 3.11 (MA(aleph_1)), Definition 4.2 and Theorem 4.3 (C-rank), Lemma 4.7 (MA(aleph_1)) and Theorem 4.5 (PFA) for a repaired Definition 4.4, and the ZFC existence of Countryman lines. No conditional hypotheses: the only hypotheses are the forcing axioms (PFA; MA(aleph_1) for Facts 3.10, 3.11 and Lemma 4.7). Moore's minimality, basis, universality and dichotomy theorems, which the paper cites without proof, are proved in Univ/ (the dichotomy by a new proof). Facts 3.3, 3.6, 3.9 and Theorem 1.1 are not formalized (not needed)."
+  scope: "Theorems 1.2 and 4.8 (wqo and bqo of Aronszajn lines under PFA, also for the paper's literal class), Theorems 1.3, 1.4 and 3.12 (PFA), Facts 3.10 and 3.11 (MA(aleph_1)), Definition 4.2 and Theorem 4.3 (C-rank), Lemma 4.7 (MA(aleph_1)) and Theorem 4.5 (PFA) for a repaired Definition 4.4, and the ZFC existence of Countryman lines (also aleph_1-dense ones, so the paper's standing assumption on C is satisfiable). No conditional hypotheses: the only hypotheses are the forcing axioms (PFA; MA(aleph_1) for Facts 3.10, 3.11 and Lemma 4.7). Moore's minimality, basis, universality and dichotomy theorems, which the paper cites without proof, are proved in Univ/ (the dichotomy by a new proof). Facts 3.3, 3.6, 3.9 and Theorem 1.1 are not formalized (not needed)."
   axioms:
     - propext
     - Classical.choice
@@ -295,6 +295,9 @@ status:
       sorry_count: 0
     - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.exists_isCountryman"
       file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CountrymanExistence.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.exists_isCountryman_isAleph1Dense"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Witnesses.lean"
       sorry_count: 0
 
 review:

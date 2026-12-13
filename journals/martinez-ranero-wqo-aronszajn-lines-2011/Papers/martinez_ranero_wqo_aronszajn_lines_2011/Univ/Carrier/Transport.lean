@@ -30,7 +30,7 @@ transports properness and PFA along `Shrink`:
 
 * `isDenseEmbedding_orderIso`, `isProper_iff_of_orderIso`: every order isomorphism is a PaperLib
   dense embedding, so properness is invariant under order isomorphisms across universes
-  (`Forcing.IsDenseEmbedding.isProper_iff`, `ProperPoset.lean:912`).
+  (`Forcing.IsDenseEmbedding.isProper_iff`, `ProperPoset.lean`).
 * `isProper_shrink_iff`, `isProper_shrink`: `IsProper (Shrink.{u} P) ↔ IsProper P`.
 * `pfilterComap`: the preimage of a filter along an order isomorphism.
 * `exists_generic_mem_of_small`, `exists_generic_of_small`: **PFA.{u} applies to every `u`-small

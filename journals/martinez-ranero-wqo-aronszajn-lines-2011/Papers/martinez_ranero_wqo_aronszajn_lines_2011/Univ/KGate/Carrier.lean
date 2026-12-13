@@ -97,7 +97,7 @@ def Perp (M : CountableSubset (KX.{u} β)) : Prop :=
   ∃ S ∈ perp T F, (Sum.inr S : KX.{u} β) ∈ M ∧ τ (gap M) i ∈ S
 
 /-- `Σ^i(M) := {P : Perp(M) ∨ ∃ A ∈ F, c(A) ∈ P ∧ t_M ↾ gap(P) ∈ A}` (K §1.4), the carrier form of
-[KLMV]'s `Σ^i_F` (l.390–399): no domain restriction and no escape clause. -/
+[KLMV]'s `Σ^i_F` (proof of Theorem 3.7): no domain restriction and no escape clause. -/
 def SigmaK (M : CountableSubset (KX.{u} β)) : Set (CountableSubset (KX.{u} β)) :=
   {P | Perp T F τ i M ∨ ∃ A ∈ F, (Sum.inr A : KX.{u} β) ∈ P ∧ (τ (gap M) i).trunc (gap P) ∈ A}
 

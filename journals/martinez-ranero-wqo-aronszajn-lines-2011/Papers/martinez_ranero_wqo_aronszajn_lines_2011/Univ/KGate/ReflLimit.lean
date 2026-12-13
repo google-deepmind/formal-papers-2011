@@ -23,8 +23,8 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.ReflCon
 # K-gate, part 3: the limit condition `lim((p_n), M)` (K §1.5, §3.3 item 4)
 
 Copied (re-proved) from the private PaperLib template code of MappingReflectionPoset.lean
-(`limitTop`, l.822; `exists_lt_top_of_lt_limitTop`, l.837; `chain_antitone_eq`, l.845;
-`limitCond`, l.853; `limitCond_le`, l.962), without the `step_grow` fields.
+(`limitTop`, `exists_lt_top_of_lt_limitTop`, `chain_antitone_eq`, `limitCond`, `limitCond_le`),
+without the `step_grow` fields.
 
 For a sequence of conditions `p_n` and `M ∈ [X]^{≤ω}` with
 * (L0) `p_{n+1} ≤ p_n` and `top_{p_n} < top_{p_{n+1}}`,
@@ -52,7 +52,7 @@ theorem limitTop_nonempty (p : ℕ → ReflCond T F τ i) :
   obtain ⟨B, hB⟩ := Omega1.exists_gt_of_countable (countable_range fun n ↦ (p n).top)
   exact ⟨B, fun n ↦ (hB _ ⟨n, rfl⟩).le⟩
 
-/-- `δ*`: the least upper bound of the tops (`limitTop`, l.822). -/
+/-- `δ*`: the least upper bound of the tops (`limitTop`). -/
 noncomputable def limitTop (p : ℕ → ReflCond T F τ i) : Omega1.{u} :=
   sInf {x : Omega1.{u} | ∀ n, (p n).top ≤ x}
 
@@ -63,7 +63,7 @@ theorem lt_limitTop (p : ℕ → ReflCond T F τ i) (hinc : ∀ n, (p n).top < (
     (n : ℕ) : (p n).top < limitTop p :=
   (hinc n).trans_le (le_limitTop p (n + 1))
 
-/-- Cofinality of the tops below `δ*` (`exists_lt_top_of_lt_limitTop`, l.837). -/
+/-- Cofinality of the tops below `δ*` (`exists_lt_top_of_lt_limitTop`). -/
 theorem exists_lt_top_of_lt_limitTop (p : ℕ → ReflCond T F τ i) {ξ : Omega1.{u}}
     (hξ : ξ < limitTop p) : ∃ n, ξ < (p n).top := by
   by_contra hnot
@@ -77,7 +77,7 @@ theorem limitTop_le_of_forall (p : ℕ → ReflCond T F τ i) {ξ : Omega1.{u}}
   obtain ⟨n, hn⟩ := exists_lt_top_of_lt_limitTop p (not_le.mp hlt)
   exact h ⟨n, hn.le⟩
 
-/-- (L0) iterated (`chain_antitone_eq`, l.845). -/
+/-- (L0) iterated (`chain_antitone_eq`). -/
 theorem chain_antitone {p : ℕ → ReflCond T F τ i} (hdec : ∀ n, p (n + 1) ≤ p n) {m n : ℕ}
     (hmn : m ≤ n) : p n ≤ p m := by
   induction hmn with
@@ -111,7 +111,7 @@ theorem limCh_of_le {p : ℕ → ReflCond T F τ i} (hinc : ∀ n, (p n).top < (
     limCh p M ξ = M :=
   limCh_of_not M fun ⟨n, hn⟩ ↦ (hξ.trans hn).not_gt (lt_limitTop p hinc n)
 
-/-- **The limit condition** `lim((p_n), M)` (K §1.5, §3.3 item 4; `limitCond`, l.853). Under
+/-- **The limit condition** `lim((p_n), M)` (K §1.5, §3.3 item 4; `limitCond`). Under
 (L0)–(L2) it is a condition with top `δ*` and `M` at `δ*`. -/
 noncomputable def lim (p : ℕ → ReflCond T F τ i) (hdec : ∀ n, p (n + 1) ≤ p n)
     (hinc : ∀ n, (p n).top < (p (n + 1)).top) (M : CountableSubset (KX.{u} β))
@@ -191,7 +191,7 @@ variable (p : ℕ → ReflCond T F τ i) (hdec : ∀ n, p (n + 1) ≤ p n)
 theorem lim_top : (lim p hdec hinc M hM hrefl).top = limitTop p :=
   rfl
 
-/-- **`q* ≤ p_n` for every `n`** (K §3.3 item 4; `limitCond_le`, l.962). -/
+/-- **`q* ≤ p_n` for every `n`** (K §3.3 item 4; `limitCond_le`). -/
 theorem lim_le (n : ℕ) : lim p hdec hinc M hM hrefl ≤ p n :=
   ⟨le_limitTop p n, fun _ hξ ↦ limCh_eq hdec M hξ⟩
 

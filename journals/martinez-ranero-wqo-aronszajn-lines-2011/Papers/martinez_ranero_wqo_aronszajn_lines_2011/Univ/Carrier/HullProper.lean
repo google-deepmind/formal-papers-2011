@@ -30,12 +30,14 @@ that is `(M, pSet, leSet)`-generic in the sense of PaperLib's `ZFSet.IsZFGeneric
 dense open `D ∈ M`, `D ∩ M` is predense below `q`).
 
 * `isProper_of_club_generic`, `isProper_of_closed_generic`: the bridge. The proof is PaperLib's
-  `ZFSet.IsZFProper.isProper` (ForcingModel.lean:657) with the club of elementary submodels of
+  `ZFSet.IsZFProper.isProper` (`ForcingModel.lean`) with the club of elementary submodels of
   `H_λ` replaced by an arbitrary club of countable sets of ZFSets. The hull models over `I ⊕ P` of
   BR-3 (closed under `i ↦ ⌜D i⌝`) are built inside the proof.
 * `exists_generic_mem_of_closed_generic`, `exists_generic_of_closed_generic`: the same hypothesis
   under `ProperForcingAxiom.{u}` gives generic filters (through the `Shrink` transport of
   `Univ/Carrier/Transport.lean`), as used by G3 22.10 and G1c Part A.
+* `isProper_of_countable`, `exists_generic_of_countable`: an example of the bridge (ZFSet
+  preorders with countably many conditions are proper).
 
 No size hypothesis on `pSet` is needed (contrast `IsZFProper`, which quantifies over every large
 enough regular `λ`; G3 §5.2 levels `θ₂`, `λ` need not be large enough in that sense).
@@ -50,7 +52,7 @@ namespace Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier
 open Cardinal Forcing ZFSet Set.CountableSubset
 
 /-- Lists in the image of `map φ Z` lift to lists in `Z`. Re-proved from the private PaperLib lemma
-`exists_list_map_eq_of_forall_mem_map_aux` (ForcingModel.lean:640). -/
+`exists_list_map_eq_of_forall_mem_map_aux` (`ForcingModel.lean`). -/
 theorem exists_list_map_eq_of_forall_mem_map {α β : Type*} {φ : α → β}
     {Z : Set.CountableSubset α} :
     ∀ l : List β, (∀ x ∈ l, x ∈ map φ Z) → ∃ w : List α, (∀ a ∈ w, a ∈ Z) ∧ w.map φ = l
@@ -65,7 +67,7 @@ variable {pSet leSet : ZFSet.{u}} [Fact (IsZFPreorder pSet leSet)]
 
 /-- **Cor. C on the ZFSet carrier (G3 §3.3; BR-3).** If for club many countable `Y ⊆ ZFSet` every
 `p ∈ pSet ∩ Y` has a `(Y, pSet, leSet)`-generic extension, then `ForcingCond pSet leSet` is proper.
-Adapted from PaperLib `ZFSet.IsZFProper.isProper` (ForcingModel.lean:657). -/
+Adapted from PaperLib `ZFSet.IsZFProper.isProper` (`ForcingModel.lean`). -/
 theorem isProper_of_club_generic {𝒞 : Set (Set.CountableSubset ZFSet.{u})} (h𝒞 : IsClub 𝒞)
     (hgen : ∀ Y ∈ 𝒞, ∀ p ∈ pSet, p ∈ Y →
       ∃ q, pair q p ∈ leSet ∧ IsZFGenericCond pSet leSet (code Y) q) :
@@ -192,9 +194,9 @@ theorem exists_generic_mem_of_trace_generic (hpfa : ProperForcingAxiom.{u}) (h :
   have := isProper_of_trace_generic h hS hPS hDS hgen
   exists_generic_mem_of_small hpfa p₀ 𝒟 hdense hcard
 
-/-- **Smoke test of the bridge.** A ZFSet preorder with countably many conditions is proper: every
-countable `M` closed under `skConst pSet ⊔ skElems` contains every condition (G3 Z4(a)), so every
-condition is `(M, pSet, leSet)`-generic. -/
+/-- **Example of the bridge: countable preorders are proper.** A ZFSet preorder with countably
+many conditions is proper: every countable `M` closed under `skConst pSet ⊔ skElems` contains every
+condition (G3 Z4(a)), so every condition is `(M, pSet, leSet)`-generic. -/
 theorem isProper_of_countable (hc : (pSet : Set ZFSet.{u}).Countable) :
     Forcing.IsProper (ForcingCond pSet leSet) := by
   refine isProper_of_closed_generic (skConst pSet ⊔ skElems) fun M _ hM p hp _ ↦ ?_
@@ -206,7 +208,7 @@ theorem isProper_of_countable (hc : (pSet : Set ZFSet.{u}).Countable) :
   exact ⟨d, ZFSet.mem_inter.mpr ⟨hdD, hPM (hD.1 hdD)⟩, hD.1 hdD, d, hD.1 hdD, hdr,
     hrefl d (hD.1 hdD)⟩
 
-/-- **Smoke test, PFA through the hull bridge.** Under `ProperForcingAxiom.{u}`, a nonempty ZFSet
+/-- **Example: PFA through the hull bridge.** Under `ProperForcingAxiom.{u}`, a nonempty ZFSet
 preorder with countably many conditions has filters meeting `ℵ₁` dense sets. -/
 theorem exists_generic_of_countable (hpfa : ProperForcingAxiom.{u})
     (hc : (pSet : Set ZFSet.{u}).Countable) [Nonempty (ForcingCond pSet leSet)]

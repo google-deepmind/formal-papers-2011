@@ -39,12 +39,16 @@ Aronszajn lines from `C`- and `C*`-indexed sums, shows each level is bqo (Lemma 
 that every Aronszajn line into which Moore's universal line `η_C` does not embed lies in some
 level (Theorem 4.5), and puts `η_C` on top.
 
-This package formalizes that argument completely under the standard Lean axioms. It also
-**proves the results that [MR] cites without proof**: the existence of a Countryman line
-(Shelah; proved here in ZFC), Moore's minimality theorem for Countryman lines (`MA(ℵ₁)`), Moore's
-universality theorem for `η_C` (`PFA`) together with the prerequisites from Moore's five-element
-basis paper, and Moore's dichotomy (`PFA`), for which the package gives a new proof. The
-headline theorems take exactly one hypothesis, `(hPFA : Forcing.ProperForcingAxiom.{u})`.
+This package formalizes that argument under the standard Lean axioms, with the repairs listed in
+the Formalization Notes (in particular a repaired Definition 4.4, notes 10–13, and a proof of
+Theorem 4.5 by a single condensation, note 15). It also **proves the cited results that the
+argument uses**: the existence of a Countryman line (Shelah; proved here in ZFC), Moore's
+minimality theorem for Countryman lines (`MA(ℵ₁)`), Moore's universality theorem for `η_C`
+(`PFA`) together with the prerequisites from Moore's five-element basis paper, and Moore's
+dichotomy (`PFA`), for which the package gives a new proof. Background results that the argument
+does not use (Baumgartner's Theorem 1.1, Facts 3.3, 3.6 and 3.9, the Abraham–Shelah results) are
+not formalized (notes 14 and 19). The headline theorems take exactly one hypothesis,
+`(hPFA : Forcing.ProperForcingAxiom.{u})`.
 
 ## Conditional Hypotheses
 
@@ -137,16 +141,20 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
 - `Thm45.lean`: fragmented lines (Definition 4.1) and [MR] Theorem 4.5.
 - `BQOTools.lean`, `LevelBQO.lean`: a rank lemma for bqo; each level and their union are bqo.
 - `LiteralClass.lean`: the literal class `𝒜` of [MR] §1 (`IsLiteralA`) and transfer of bqo to it.
-- `Theorem48.lean`: `IsAleph1Dense` (Definition 3.7), [MR] Lemma 4.7 as stated, and Theorem 4.8
-  relative to a given densely ordered Countryman line.
+- `Theorem48.lean`: `IsAleph1Dense` (Definition 3.7), [MR] Lemma 4.7 for the repaired hierarchy
+  (`MA(ℵ₁)`, densely ordered `C`; notes 10 and 13), and Theorem 4.8 relative to a given densely
+  ordered Countryman line.
 - `Main.lean`: the headline theorems.
-- `Witnesses.lean`: non-vacuity witnesses.
+- `Witnesses.lean`: non-vacuity witnesses (ZFC), including an `ℵ₁`-dense Countryman line.
 
 Import structure: `MooreStatements` ← `Univ/` ← `Facts` (minimality; imported by
 `Univ/Dichotomy/Interval.lean`) ← `Univ/Dichotomy/` ← `Moore` ← `Setup` ← Section 4 modules ←
 `Main`. `Facts` and `Moore` import `Univ/` privately, so the `Univ/` declarations do not leak
-into the Section 4 modules. `CRank/` builds on `SumTools` and `Thm45` (for `IsFragmented`) and is
-not imported by any other module.
+into the Section 4 modules. `Univ/CohTree/Seq.lean` imports `CountrymanExistence` (for
+Todorčević's sequence `cohSeq`). `CRank/` builds on `SumTools` and `Thm45` (for `IsFragmented`)
+and is not imported by any other module. Two further leaves, not imported by any module, sit above
+`Univ/`: `Univ/DefsBridgeMR.lean` (it imports `Theorem48`) and `Witnesses.lean` (it imports `Main`
+and, privately, `Univ/DefsBridgeMR.lean` and `Univ/Minimality/NonStationary.lean`).
 
 ## Formalized Results
 
@@ -159,7 +167,7 @@ not imported by any other module.
 | §1: Moore's theorems cited by [MR] | statements `MooreMinimality`, `MooreUniversality`, `MooreDichotomy`; proofs `mooreMinimality`, `mooreUniversality`, `mooreDichotomy` |
 | Theorem 1.3 (PFA, Moore's basis theorem for A-lines) | `theorem_1_3` (from `theorem_3_12`; also proved directly as `Univ.BasisN.basisN`) |
 | Theorem 1.4 (PFA, Moore): `η_C` is universal | `theorem_1_4`, `MooreEta.isGreatest`, `MooreEta.equi_of_orderEmbedding` |
-| Definition 3.7: `ℵ₁`-dense line | `IsAleph1Dense`, `IsAleph1Dense.denselyOrdered`, `MooreEta.isAleph1Dense` |
+| Definition 3.7: `ℵ₁`-dense line | `IsAleph1Dense`, `IsAleph1Dense.denselyOrdered`, `MooreEta.isAleph1Dense`; an `ℵ₁`-dense Countryman line exists: `exists_isCountryman_isAleph1Dense` |
 | Fact 3.10 (MA(ℵ₁)): Countryman lines are minimal | `fact_3_10`, `fact_3_10_of_pfa`, `IsCountryman.equi_of_orderEmbedding` |
 | Fact 3.11 (MA(ℵ₁)): `C ≡ C × C` | `fact_3_11`, `fact_3_11_of_pfa` |
 | Theorem 3.12 (PFA, Moore): the dichotomy | `theorem_3_12` |
@@ -173,7 +181,7 @@ not imported by any other module.
 | Lemma 4.7 (MA(ℵ₁)) | `lemma_4_7`; parts: `lemma47_one`, `lemma47_two`, `lemma47_three`, `DD_incomparable`, `DD_rank`, `DD_isAronszajnLine` |
 | Theorem 4.5 (PFA): `𝒜_F = ⋃_{α<ω₂} 𝒜^α` | `theorem_4_5`, `isFragmented_iff_inH`, `inH_of_isFragmented`; literal hierarchy, one inclusion: `isFragmented_of_origLvl` |
 | §4: each level, and their union, is bqo | `lvl_bqo`, `inH_bqo`, `isBQO_isFragmented` |
-| Non-vacuity witnesses | `nonempty_aronszajnLine`, `exists_incomparable_aronszajnLines`, `isLiteralA_denseCountrymanLine`, `isLiteralA_rat`, `denseCountrymanLine_binders`, `isAronszajnLine_mooreEta_denseCountrymanLine`, `isFragmented_self`, `not_isFragmented_mooreEta`, `lvl_zero_self`, `isAleph1Dense_mooreEta_denseCountrymanLine` |
+| Non-vacuity witnesses | `nonempty_aronszajnLine`, `exists_incomparable_aronszajnLines`, `isLiteralA_denseCountrymanLine`, `isLiteralA_rat`, `denseCountrymanLine_binders`, `isAronszajnLine_mooreEta_denseCountrymanLine`, `isFragmented_self`, `not_isFragmented_mooreEta`, `lvl_zero_self`, `isAleph1Dense_mooreEta_denseCountrymanLine`, `exists_isCountryman_isAleph1Dense_subset`, `exists_isCountryman_isAleph1Dense` |
 
 ## The Moore development (`Univ/`)
 
@@ -189,11 +197,11 @@ results are re-proved, not assumed); where the proof is new, this is said below.
 | `Minimality/` | `mooreMinimality` (`Main.lean`), `exists_aleph1Dense_nonStationary` (`NonStationary.lean`), `embed_of_countryman` (`MA.lean`) | minimality of Countryman lines under `MA(ℵ₁)`; every Aronszajn line has an ℵ₁-dense non-stationary suborder | along [U] §3 (Thm 3.1 via Lemma 3.10), under `MA(ℵ₁)`; [U] Fact 2.3, stated there without proof, is proved |
 | `EmbedOfH/` | `embedOfH` (`Main.lean`) | PFA: an Aronszajn line all of whose uncountable suborders contain a copy of an ℵ₁-dense non-stationary Countryman line `D` embeds into `D` | the conclusion towards which [U] §3 is directed; proved by a different route: PFA is applied once to a single poset of finite maps with finite sets of ordinals as side conditions (in the style of Abraham–Shelah), not via a σ-closed forcing |
 | `KGate/` | `phiPFA` (`PhiPFA.lean`), `KGate.klmvPhi_of_pfa`, `KGate.phiProp_of_klmvPhi` | [U] Thm 4.2 in the form `PhiProp`: [KLMV]'s property `ϕ(F)` from PFA, via reflection posets in the style of set mapping reflection [SMR] | re-proof along [KLMV] and [SMR] |
-| `CohTree/` | `isCountryman_cohTree` (`Countryman.lean`) | a coherent Countryman tree built from Todorčević's coherent finite-to-one sequence | Todorčević [Walks] |
+| `CohTree/` | `isCountryman_cohTree` (`Countryman.lean`) | a coherent Countryman tree built from Todorčević's coherent finite-to-one sequence (`cohSeq` of `CountrymanExistence.lean`) | Todorčević [Walks] |
 | `ClubIso/` | `ClubIso.exists_clubIso` (`Main.lean`), `ClubIso.isSpecialTree_of_pfa` (`Special.lean`) | club isomorphisms of pruned Aronszajn trees under PFA; Aronszajn trees are special | after [Kr22], [Kr17] and Baumgartner's incomparability lemma |
-| `Moore2006/`, `Moore2006B/` | `Moore2006B.theorem_B7_G3` (`B7.lean`) | [10] Propositions 5.8–5.11 and 5.15–5.17 and the results 5.21–5.34 | formalization of [10] §5, with the uses of BPFA and of elementary submodels replaced by PFA and hull models (primed labels such as "Theorem 5.22′" mark the modified forms) |
+| `Moore2006/`, `Moore2006B/` | `Moore2006B.theorem_B7_G3` (`B7.lean`) | [M06] Propositions 5.8–5.11 and 5.15–5.17 and the results 5.21–5.34 | formalization of [M06] §5, with the uses of BPFA and of elementary submodels replaced by PFA and hull models (primed labels such as "Theorem 5.22′" mark the modified forms) |
 | `Carrier/` | (infrastructure) | hull models over `ZFSet` (Skolem closure under witness lists), the levels `H(ℵ₂) ⊆ H(θ₁) ⊆ H(θ₂) ⊆ H(λ)`, transport of properness and of PFA to posets in `Type u` | Lean infrastructure for `Moore2006B/` |
-| `BasisN/` | `BasisN.basisN` (`Main.lean`) | Moore's basis theorem restricted to Aronszajn lines: under PFA every Aronszajn line contains a copy of `C` or of `C*` | follows the proof in [10] §5 |
+| `BasisN/` | `BasisN.basisN` (`Main.lean`) | Moore's basis theorem restricted to Aronszajn lines: under PFA every Aronszajn line contains a copy of `C` or of `C*` | follows the proof in [M06] §5 |
 | `Universality/`, `Main.lean` | `mooreUniversality_of` (`Universality/Main.lean`), `mooreUniversality` (`Main.lean`) | [U] Lemma 4.4 (`Universality/Oriented.lean`), [U] Thm 4.3 from two instances of Thm 4.2 (`Universality/PerpCover.lean`), and the embedding of an Aronszajn line into `η_C` | formalization of the proof of [U] Thm 1.2 (§§4–5) |
 | `Dichotomy/` | `mooreDichotomy` (`Main.lean`), `Dichotomy.emb_of_mixed` (`Mixed.lean`), `Dichotomy.equi_of_isEmpty_orderDual`, `Dichotomy.exists_interval_equi` (`Main.lean`), `Dichotomy.emb_of_cDense`, `Dichotomy.mixed_tfae` (`Corollaries.lean`) | Moore's dichotomy and the form used on [MR] p. 205 | **new proof** (Moore states [U] Prop. 6.1 without proof) |
 
@@ -223,8 +231,8 @@ proof.
 
 **Labels in docstrings.** The docstrings in `Univ/` label proof steps by the part of the
 (unpublished) proof notes from which the formalization was planned: GF6 (the proof of
-universality as a whole and its assembly), G1a (club isomorphisms and specialness), G1b ([10]
-Propositions 5.8–5.11), G1c (the basis theorem `BasisN`), G2 (`embedOfH`), G3 ([10] Lemmas
+universality as a whole and its assembly), G1a (club isomorphisms and specialness), G1b ([M06]
+Propositions 5.8–5.11), G1c (the basis theorem `BasisN`), G2 (`embedOfH`), G3 ([M06] Lemmas
 5.21–5.34 without BPFA), GB1b (the coherent Countryman tree) and K (the property `ϕ(F)` from
 PFA; "K-gate"). Section and step numbers after a label (e.g. "G3 24.5", "GF6 §3.12") refer to
 those notes; "blueprint" items (F1, U1, B9, …) are nodes of the formalization plan, "EL-n",
@@ -235,7 +243,7 @@ statement is self-contained, and the notes are not needed to read or check the p
 
 **References for `Univ/`.**
 
-- [10] J. T. Moore, *A five element basis for the uncountable linear orders*, Ann. of Math. (2)
+- [M06] J. T. Moore, *A five element basis for the uncountable linear orders*, Ann. of Math. (2)
   163 (2006), 669–688, DOI: 10.4007/annals.2006.163.669.
 - [U] J. T. Moore, *A universal Aronszajn line*, Math. Res. Lett. 16 (2009), 121–131,
   DOI: 10.4310/MRL.2009.v16.n1.a12.
@@ -253,7 +261,7 @@ statement is self-contained, and the notes are not needed to read or check the p
 - [Kr17] J. Krueger, *Club isomorphisms on higher Aronszajn trees*, Ann. Pure Appl. Logic 169
   (2018), 1044–1081, DOI: 10.1016/j.apal.2018.05.003.
 - [KM] J. Krueger and J. T. Moore, *A virtual five element basis for the uncountable linear
-  orders*, arXiv:2510.03581.
+  orders*, arXiv:2510.03581 (preprint).
 - [Walks] S. Todorčević, *Walks on Ordinals and Their Characteristics*, Progress in Mathematics
   263, Birkhäuser (2007), DOI: 10.1007/978-3-7643-8529-3.
 
@@ -287,8 +295,10 @@ statement is self-contained, and the notes are not needed to read or check the p
    class has countable and uncountable members, the structural binders `IsCountryman C` and
    `[DenselyOrdered C]` of Lemma 4.7 and Theorem 4.5 are jointly satisfiable
    (`denseCountrymanLine_binders`), `η_C` is a non-fragmented Aronszajn line and `C` is a
-   fragmented one in level 0, and `η_C` is `ℵ₁`-dense
-   (`isAleph1Dense_mooreEta_denseCountrymanLine`).
+   fragmented one in level 0, `η_C` is `ℵ₁`-dense (`isAleph1Dense_mooreEta_denseCountrymanLine`),
+   and [MR]'s standing assumption is satisfiable: every Countryman line has an `ℵ₁`-dense
+   Countryman suborder (`exists_isCountryman_isAleph1Dense_subset`), so an `ℵ₁`-dense Countryman
+   line exists (`exists_isCountryman_isAleph1Dense`).
 5. **The formal forcing axioms.** `Forcing.ProperForcingAxiom.{u}` (PaperLib) says: for every
    nonempty proper preorder in `Type u` and every family of at most `ℵ₁` dense sets there is a
    filter meeting all of them, where properness is defined combinatorially (master conditions for
@@ -333,20 +343,23 @@ statement is self-contained, and the notes are not needed to read or check the p
     `⪯`; the strict form is proved.
 13. **Lemma 4.7: the MA(ℵ₁) label is corrected, and only density of `C` is used.** [MR] states
     Lemma 4.7 under MA(ℵ₁) for an `ℵ₁`-dense `C`. For the literal Definition 4.4 that label is
-    insufficient: clause (3) at `α = 0` asserts that every Countryman line is `≡ C` or `≡ C*`,
-    which is consistently false under MA(ℵ₁) alone (Moore–Todorčević 2026, Polymeris 2026,
-    correcting Moore 2009 Thm 1.1 and *Walks* 2.1.13) and holds under PFA
-    (`IsCountryman.equi_or_equi_orderDual`). For the repaired hierarchy, MA(ℵ₁) suffices (through
-    `mooreMinimality`), as [MR] labels it, and that is what `lemma_4_7` proves.
-    References: J. T. Moore and S. Todorčević, *Forcing axioms and the structure theory of
-    Aronszajn trees*, arXiv:2610.05574 (2026), Thm 4.3(2) and Remark 4.4; L. Polymeris,
-    *Countryman basis and club-isomorphisms under MA(ω₁)*, arXiv:2610.05582 (2026), Thm A.
+    insufficient: clause (3) at `α = 0` asserts that every Countryman line is `≡ C` or `≡ C*`.
+    This holds under PFA (`IsCountryman.equi_or_equi_orderDual`); by two recent preprints it is
+    consistently false under MA(ℵ₁) alone: J. T. Moore and S. Todorčević, *Forcing axioms and the
+    structure theory of Aronszajn trees*, arXiv:2610.05574 (2026), Thm 4.3(2) and Remark 4.4;
+    L. Polymeris, *Countryman basis and club-isomorphisms under MA(ω₁)*, arXiv:2610.05582 (2026),
+    Thm A. These preprints present this as a correction of Moore 2009, Thm 1.1 and *Walks*
+    Cor. 2.1.13. Nothing in the package depends on them: they only explain why the MA(ℵ₁) label
+    is discussed here. For the repaired hierarchy, MA(ℵ₁) suffices (through `mooreMinimality`), as
+    [MR] labels it, and that is what `lemma_4_7` proves.
     `lemma_4_7` and `theorem_4_5` assume `[DenselyOrdered C]`, which every `ℵ₁`-dense line
     satisfies (`IsAleph1Dense.denselyOrdered`); the headline uses `DenseCountrymanLine`
-    (`CountrymanLine ×ₗ ℚ`). `IsAleph1Dense` is witnessed in ZFC by `η_C`
-    (`isAleph1Dense_mooreEta_denseCountrymanLine`), which is not Countryman
-    (`MooreEta.not_isCountryman`). "Every Countryman line has an `ℵ₁`-dense Countryman suborder"
-    is not formalized and nothing needs it.
+    (`CountrymanLine ×ₗ ℚ`). [MR]'s standing assumption, an `ℵ₁`-dense Countryman line, is
+    satisfiable in ZFC: every Countryman line has an `ℵ₁`-dense Countryman suborder
+    (`exists_isCountryman_isAleph1Dense_subset`, from [U] Fact 2.3,
+    `Univ.exists_aleph1Dense_nonStationary`), so one exists (`exists_isCountryman_isAleph1Dense`).
+    `η_C` is a further `ℵ₁`-dense line (`isAleph1Dense_mooreEta_denseCountrymanLine`), which is
+    not Countryman (`MooreEta.not_isCountryman`).
 14. **Facts 3.10 and 3.11** are stated for every Countryman line, not only the fixed `C`.
     **Fact 3.9 is not needed**: Fact 3.11 is proved from minimality and the fact that `C ×ₗ C`
     is Countryman; the uses of Fact 3.9 and of dense partitions in §4 are replaced by
@@ -368,11 +381,15 @@ statement is self-contained, and the notes are not needed to read or check the p
     `A_i ∈ {C, C*}`), the iterated condensations `CRank.stage` / `CRank.c` (by transfinite
     recursion, unions at limits) and the quotients `CRank.Aα`; Theorem 4.3
     (`CRank.theorem_4_3`, `CRank.cRank_lt_omega2_of_isFragmented`) is proved in ZFC from
-    `#A ≤ ℵ₁`, as in [MR]. The further claims in [MR]'s proof of Theorem 4.3 (that the
-    condensation of an A-line is an A-line, and the consequences drawn for `A_α` at the C-rank)
-    are not part of its statement and are not formalized. The two developments are independent:
-    nothing else in the package uses the C-rank, and the single condensation `HRel` is not
-    compared with the stages `CRank.stage`.
+    `#A ≤ ℵ₁`, as in [MR]. Two choices are documented in the code: `[x, y]` is the unordered
+    interval `Set.uIcc x y`, so `CRank.condRel` is symmetric by definition (for `x ≤ y` it is
+    [MR]'s `[x, y]`); and `condRel`, `stage` and `c` are defined for every nonempty `C` and every
+    linear order `A`, Theorem 4.3 being the case of the general `CRank.exists_c_stable`
+    (`#A ≤ ℵ₁`) for fragmented Aronszajn lines. The further claims in [MR]'s proof of
+    Theorem 4.3 (that the condensation of an A-line is an A-line, and the consequences drawn for
+    `A_α` at the C-rank) are not part of its statement and are not formalized. The two
+    developments are independent: nothing else in the package uses the C-rank, and the single
+    condensation `HRel` is not compared with the stages `CRank.stage`.
 16. **Facts used without proof in [MR] are proved**: `#A = ℵ₁` for Aronszajn lines
     (`IsAronszajnLine.mk_eq_aleph_one`) and regularity of `ℵ₂` (made explicit in `InH.sigma`).
 17. **Galvin–Prikry replaced.** The bqo arguments use `IsBQO.sum`, `isBQO_of_finite` and a rank

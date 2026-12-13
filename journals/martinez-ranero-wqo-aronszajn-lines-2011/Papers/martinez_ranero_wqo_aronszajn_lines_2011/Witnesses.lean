@@ -17,6 +17,8 @@ module
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.CountrymanExistence
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.DefsBridgeMR
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.NonStationary
 
 /-!
 # Non-vacuity witnesses (ZFC)
@@ -38,7 +40,11 @@ relevant dichotomies have both sides inhabited:
   (`isFragmented_self`, `lvl_zero_self`); so both sides of [MR] Theorem 4.5 are inhabited;
 * [MR] Definition 3.7 (`IsAleph1Dense`) is satisfiable: `η_C` is `ℵ₁`-dense whenever `C` is an
   Aronszajn line (`MooreEta.isAleph1Dense`, `isAleph1Dense_mooreEta_denseCountrymanLine`); it
-  is not a Countryman line (`MooreEta.not_isCountryman`).
+  is not a Countryman line (`MooreEta.not_isCountryman`);
+* [MR]'s standing assumption, an `ℵ₁`-dense Countryman line, is satisfiable: every Countryman
+  line has an `ℵ₁`-dense Countryman suborder (`exists_isCountryman_isAleph1Dense_subset`, from
+  Moore's Fact 2.3, `Univ.exists_aleph1Dense_nonStationary`), so such a line exists
+  (`exists_isCountryman_isAleph1Dense`).
 
 `PFA` is **not** witnessed: it is independent of ZFC. The three results of Moore that [MR]
 cites (`MooreMinimality`, `MooreUniversality`, `MooreDichotomy`) are not hypotheses of any
@@ -55,6 +61,7 @@ All names are in the namespace `Papers.martinez_ranero_wqo_aronszajn_lines_2011`
 - `isFragmented_self`, `lvl_zero_self`
 - `MooreEta.isAleph1Dense`, `isAleph1Dense_mooreEta_denseCountrymanLine`,
   `MooreEta.not_isCountryman`
+- `exists_isCountryman_isAleph1Dense_subset`, `exists_isCountryman_isAleph1Dense`
 
 ## References
 
@@ -226,10 +233,32 @@ end MooreEta
 
 /-- [MR] Definition 3.7 is satisfiable in ZFC: `η_C` for `C = DenseCountrymanLine` is an
 `ℵ₁`-dense line. It is an Aronszajn line but not a Countryman line
-(`MooreEta.not_isCountryman`); an `ℵ₁`-dense *Countryman* line, as fixed in [MR], is not
-constructed here (only density of `C` is used, see `Theorem48.lean`). -/
+(`MooreEta.not_isCountryman`); an `ℵ₁`-dense *Countryman* line, as fixed in [MR], is given by
+`exists_isCountryman_isAleph1Dense` below. -/
 theorem isAleph1Dense_mooreEta_denseCountrymanLine :
     IsAleph1Dense (MooreEta DenseCountrymanLine.{u}) :=
   MooreEta.isAleph1Dense isCountryman_denseCountrymanLine.isAronszajnLine
+
+/-! ### An `ℵ₁`-dense Countryman line -/
+
+/-- Every Countryman line `C` has an `ℵ₁`-dense ([MR] Definition 3.7) Countryman suborder (ZFC).
+By Moore's Fact 2.3 (`Univ.exists_aleph1Dense_nonStationary`), `C` has an uncountable subset `S`
+in which every interval `(a, b)` with `a < b` in `S ∪ {−∞, +∞}` is uncountable; `S` is a
+Countryman line, so `#S = ℵ₁`, and for lines of cardinality `ℵ₁` this is Definition 3.7
+(`Univ.isAleph1Dense_iff_mr`). -/
+theorem exists_isCountryman_isAleph1Dense_subset {C : Type u} [LinearOrder C]
+    (hC : IsCountryman C) : ∃ S : Set C, IsCountryman S ∧ IsAleph1Dense S := by
+  obtain ⟨S, hSc, hSd, -⟩ := Univ.exists_aleph1Dense_nonStationary hC.isAronszajnLine
+  have hS : IsCountryman S := hC.subtype S hSc
+  exact ⟨S, hS, (Univ.isAleph1Dense_iff_mr
+    (IsAronszajnLine.mk_eq_aleph_one hS.isAronszajnLine)).mp hSd⟩
+
+/-- **[MR]'s standing assumption is satisfiable in ZFC**: there is an `ℵ₁`-dense Countryman line
+(an `ℵ₁`-dense suborder of `DenseCountrymanLine`). -/
+theorem exists_isCountryman_isAleph1Dense :
+    ∃ (C : Type u) (_ : LinearOrder C), IsCountryman C ∧ IsAleph1Dense C := by
+  obtain ⟨S, hS, hd⟩ :=
+    exists_isCountryman_isAleph1Dense_subset isCountryman_denseCountrymanLine.{u}
+  exact ⟨S, inferInstance, hS, hd⟩
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011

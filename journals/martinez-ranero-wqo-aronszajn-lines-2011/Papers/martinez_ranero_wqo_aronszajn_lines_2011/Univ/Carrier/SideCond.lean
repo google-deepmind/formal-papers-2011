@@ -177,7 +177,7 @@ end Code
 
 /-! ### Restriction (G3 P1) and adding a model (G3 Cor. C) -/
 
-/-- **Heredity** of `adm` and `passes` in `X` (G3 R1, from [10] 5.15: if `X′ ⊆ X` and `X` passes at
+/-- **Heredity** of `adm` and `passes` in `X` (G3 R1, from [M06] 5.15: if `X′ ⊆ X` and `X` passes at
 `N`, then `X′` passes at `N`; `X ⊆ T` and `∧(X) ⊆ K` are hereditary). -/
 structure Hered (adm : Set (Node.{u} β) → Prop) (passes : Set (Node.{u} β) → ZFSet.{u} → Prop) :
     Prop where
@@ -366,7 +366,7 @@ Hypotheses, for the countable `h`-closed `M ⊆ S` (`h ≥ basic`):
 * side models are elements of `H(κ)`, and every subset of `H(κ)` is an element of `S` (G3:
   `κ = θ₁`, `S = H(λ)`; Z4(e));
 * `N_M := M ∩ H(κ)` is a side model (G3 §1.3, `inter_mem_sideModels`);
-* if `p ∈ M`, then `X_p` passes at `N_M` (G3 Cor. C step 3: by `E_{X_p} ∈ N_M` and [10] 5.17);
+* if `p ∈ M`, then `X_p` passes at `N_M` (G3 Cor. C step 3: by `E_{X_p} ∈ N_M` and [M06] 5.17);
 * canonical properness.
 
 Then for `p ∈ M` the condition `q = (X_p, N_p ∪ {N_M})` is below `p` (G3 Z4(f)) and

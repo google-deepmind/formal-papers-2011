@@ -220,7 +220,7 @@ theorem restrictSet_restrictSet (X : Set (Node.{u} Bool)) {γ γ' : Omega1.{u}} 
 
 /-- **G3 U.1** for T-models: if `δ_P ≤ δ` and every node of `X` of height `< δ` has height
 `< δ_P` (i.e. `X_0 ⊆ P`, by (C1)), then `P` rejects `X` iff it rejects `Y = (X \ X_0) ↾ δ`:
-`X \ P = X \ X_0` and `(X \ P) ↾ δ_P = Y ↾ δ_P`, and [10] 5.16 applies. -/
+`X \ P = X \ X_0` and `(X \ P) ↾ δ_P = Y ↾ δ_P`, and [M06] 5.16 applies. -/
 theorem rejects_iff_rejects_yOf (hT : IsStandingTree T) (hc : IsSpecializing T c)
     (M : TModel T c) (hX : X.Finite) (hMδ : M.δ ≤ δ) (hlow : ∀ t ∈ X, t.len < δ → t.len < M.δ) :
     Rejects M K X ↔ Rejects M K (yOf X δ) := by
@@ -480,7 +480,7 @@ theorem passes_iff_passCrit (hA : Adequate tw T c K W) (hT : IsStandingTree T)
         exists_club_not_rej_of_not_case1 hA hT hc hX hXT hN he (hcrit m e he)
       exact ⟨E, hE, hEN, h⟩
 
-/-- **Lemma U (a)** (G3 §1.4; [10] Key Lemma 5.29 at `N`): for `N ∈ SM` and finite `X ⊆ T` there is
+/-- **Lemma U (a)** (G3 §1.4; [M06] Key Lemma 5.29 at `N`): for `N ∈ SM` and finite `X ⊆ T` there is
 `E_X ∈ 𝓔 ∩ N` such that either every `P ∈ E_X ∩ N` rejects `X`, or no `P ∈ E_X ∩ N` rejects
 `X` (U.2, U.4, U.5). -/
 theorem lemmaU_a (hA : Adequate tw T c K W) (hT : IsStandingTree T) (hc : IsSpecializing T c)

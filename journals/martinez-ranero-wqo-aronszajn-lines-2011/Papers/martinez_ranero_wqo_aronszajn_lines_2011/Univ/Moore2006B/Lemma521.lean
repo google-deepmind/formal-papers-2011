@@ -22,7 +22,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006.Rej
 /-!
 # Lemma 5.21 (ZFC; G3 §3.2)
 
-[10] (arXiv revision, l.373–401), as verified and completed in G3 §3.2.
+[M06] Lemma 5.21 and its proof, as verified and completed in G3 §3.2.
 
 **Statement (G3 §1.4).** Let `E ∈ 𝓔` and `n < ω`. Let `⟨X_ξ : ξ < ω₁⟩` be pairwise disjoint
 `n`-element subsets of `T`, none rejected by any element of `E`, with *arbitrary* enumerations
@@ -47,7 +47,7 @@ ledger EL-5) is replaced by property (C7) of T-models (`TModel.above`; G1b appen
 
 * `countable_setOf_exists_len_lt`, `exists_isClub_le_len`: Step 1.
 * `exists_stationary_uniform`: Step 2 (Fodor and countable pigeonhole).
-* `lemma_5_21`: [10] Lemma 5.21 (Steps 3–6).
+* `lemma_5_21`: [M06] Lemma 5.21 (Steps 3–6).
 -/
 
 @[expose] public section
@@ -202,7 +202,7 @@ end Steps
 
 variable {T : Set (Node.{u} Bool)} {c : Node.{u} Bool → ℕ}
 
-/-- **[10] Lemma 5.21** (ZFC; G3 §1.4, proof G3 §3.2), T-model form. Let `T` satisfy (H1)–(H4),
+/-- **[M06] Lemma 5.21** (ZFC; G3 §1.4, proof G3 §3.2), T-model form. Let `T` satisfy (H1)–(H4),
 let `X : ω₁ → Fin n → T` be pairwise disjoint tuples (arbitrary enumerations), and let `Ps` be a
 family of T-models such that every uncountable `Z ⊆ T` lies in a member of `Ps` (for instance the
 T-models of the elements of a club `E ∈ 𝓔`). If no `M ∈ Ps` rejects any `X_ξ`, then there are

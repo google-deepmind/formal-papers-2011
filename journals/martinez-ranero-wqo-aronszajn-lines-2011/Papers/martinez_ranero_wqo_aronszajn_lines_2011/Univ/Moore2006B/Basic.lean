@@ -30,7 +30,7 @@ every use of elementarity in G3 is closure under a listed function (G3 §5.2). E
 read as T-models (`TClosed.toTModel`, G1b Lemma 0) once G1b's witness list `tWit T c`
 is in the `ℵ₂`-list.
 
-* `Rej T c K X P`: `P` rejects `X` ([10] Def 5.14), through the T-model of `P`.
+* `Rej T c K X P`: `P` rejects `X` ([M06] Def 5.14), through the T-model of `P`.
 * `Passes tw T c K X N`: `X` passes at `N` (G3 §1.2): some `E ∈ 𝓔 ∩ N` has no element in `N`
   that rejects `X`. `Passes.mono` is G3 R1.
 * `PK tw T c K` (`∂(K)`) and `PHK tw T c K` (`∂H(K)`): G3 Def 5.18′ as instances of the carrier's
@@ -55,7 +55,7 @@ section Rej
 
 variable (T : Set (Node.{u} Bool)) (c : Node.{u} Bool → ℕ) (K : Set (Node.{u} Bool))
 
-/-- **`P` rejects `X`** ([10] Def 5.14; G3 §1.1): `K(X) ∈ I_P(T)`, where `P` is read as a T-model
+/-- **`P` rejects `X`** ([M06] Def 5.14; G3 §1.1): `K(X) ∈ I_P(T)`, where `P` is read as a T-model
 (G1b Lemma 0, `TClosed.toTModel`). This requires `T` to be an A-tree and `P` to be countable with
 G1b's closure properties; otherwise `Rej` is false. -/
 def Rej (X : Set (Node.{u} Bool)) (P : ZFSet.{u}) : Prop :=
@@ -69,7 +69,7 @@ theorem rej_iff (hT : IsATree T) {P : ZFSet.{u}} (hP : TClosed T c (P : Set ZFSe
     Rej T c K X P ↔ Rejects (hP.toTModel hT hPc) K X :=
   ⟨fun ⟨_, _, _, h⟩ ↦ h, fun h ↦ ⟨hT, hP, hPc, h⟩⟩
 
-/-- **[10] Prop 5.15** for `Rej`: rejecting a subset means rejecting the set. -/
+/-- **[M06] Prop 5.15** for `Rej`: rejecting a subset means rejecting the set. -/
 theorem Rej.mono {X X' : Set (Node.{u} Bool)} {P : ZFSet.{u}} (hX' : X' ⊆ X)
     (h : Rej T c K X' P) : Rej T c K X P := by
   obtain ⟨hT, hP, hPc, hr⟩ := h
@@ -77,7 +77,7 @@ theorem Rej.mono {X X' : Set (Node.{u} Bool)} {P : ZFSet.{u}} (hX' : X' ⊆ X)
   by_contra hn
   exact prop_5_15_subset _ hX' hn hr
 
-/-- **[10] Prop 5.10 (d)**: nobody rejects `∅` (G3 U.2). -/
+/-- **[M06] Prop 5.10 (d)**: nobody rejects `∅` (G3 U.2). -/
 theorem not_rej_empty (P : ZFSet.{u}) : ¬ Rej T c K ∅ P := by
   rintro ⟨hT, hP, hPc, hr⟩
   rw [Rejects, kSet_empty] at hr
@@ -99,7 +99,7 @@ def Passes (X : Set (Node.{u} Bool)) (N : ZFSet.{u}) : Prop :=
 
 variable {tw T c K}
 
-/-- **G3 R1** (heredity, from [10] 5.15): if `X′ ⊆ X` and `X` passes at `N`, so does `X′`. -/
+/-- **G3 R1** (heredity, from [M06] 5.15): if `X′ ⊆ X` and `X` passes at `N`, so does `X′`. -/
 theorem Passes.mono {X X' : Set (Node.{u} Bool)} (hX' : X' ⊆ X) {N : ZFSet.{u}}
     (h : Passes tw T c K X N) : Passes tw T c K X' N := by
   obtain ⟨E, hE, hEN, hrej⟩ := h
@@ -211,7 +211,7 @@ section Step3
 variable {tw : Tower.{u}} {T : Set (Node.{u} Bool)} {c : Node.{u} Bool → ℕ}
   {K : Set (Node.{u} Bool)}
 
-/-- **G3 §3.3 step 3** ([10] 5.17 with `E_X`): if `X ⊆ T` is finite and `⌜X⌝ ∈ N ∈ SM`, then `X`
+/-- **G3 §3.3 step 3** ([M06] 5.17 with `E_X`): if `X ⊆ T` is finite and `⌜X⌝ ∈ N ∈ SM`, then `X`
 passes at `N`, witnessed by `E_X = {P ∈ E0 : X ∈ P} ∈ 𝓔 ∩ N`. -/
 theorem passes_of_setCode_mem (hT : IsStandingTree T) (hc : IsSpecializing T c)
     (hW : tWit T c ≤ tw.L₀.h) {X : Set (Node.{u} Bool)} (hX : X.Finite) (hXT : X ⊆ T)
@@ -244,7 +244,7 @@ abbrev PK : Type (u + 1) :=
   SCond Bool tw.SM (fun X ↦ X ⊆ T) (Passes tw T c K)
 
 /-- **`∂H(K)`** (G3 Def 5.18′): the conditions of `∂(K)` with `X_p ∈ H(K)`, i.e. `∧(X_p) ⊆ K`
-([10] Def 5.12), with the induced order. -/
+([M06] Def 5.12), with the induced order. -/
 abbrev PHK : Type (u + 1) :=
   SCond Bool tw.SM (fun X ↦ X ⊆ T ∧ meets X ⊆ K) (Passes tw T c K)
 

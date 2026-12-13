@@ -31,9 +31,11 @@ import Mathlib.SetTheory.Cardinal.Regular
 ## Contents
 
 * `Omega1.countable_Iio`, `Omega1.countable_Iic`, `Omega1.exists_gt_of_countable`,
-  `Omega1.cof_eq`, `Omega1.cof_ne_aleph0`: the basic facts listed in GF6 §1.1 and K §1.1. They are
-  re-proved here because the PaperLib versions live in modules that are private or not built
-  (`MappingReflectionPoset`, `UlamMatrix`, `ClubFilter`).
+  `Omega1.cof_eq`, `Omega1.cof_ne_aleph0`: the basic facts listed in GF6 §1.1 and K §1.1, with
+  short proofs. PaperLib states some of them for the same type in modules that this file does not
+  import: `Forcing.MappingReflection.exists_gt_of_countable_Ω₁` in `MappingReflectionPoset`
+  (which in turn imports `ClubFilter` and `UlamMatrix`) and
+  `Order.cof_aleph_one_ord_toType_ne_aleph0` in `ClubFilter`.
 * Scoped instances (active inside `namespace Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ`
   or after `open Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ`): `Nonempty`, `Uncountable`,
   `NoMaxOrder`, `IsRegularCardinalOrder` and a `ConditionallyCompleteLinearOrderBot` on `Omega1`.
@@ -84,8 +86,8 @@ theorem nonempty : Nonempty Omega1.{u} := by
   exact not_countable_omega1 (by rw [not_nonempty_iff] at h; infer_instance)
 
 /-- Every countable subset of `ω₁` has a strict upper bound. This is PaperLib's
-`exists_gt_of_countable_Ω₁` (MappingReflectionPoset.lean:169), re-proved here because that module
-is not built and pulls in `UlamMatrix`. -/
+`Forcing.MappingReflection.exists_gt_of_countable_Ω₁` (`MappingReflectionPoset.lean`), re-proved
+here so as not to import that module (and with it `ClubFilter` and `UlamMatrix`). -/
 theorem exists_gt_of_countable {S : Set Omega1.{u}} (hS : S.Countable) :
     ∃ x, ∀ s ∈ S, s < x := by
   have hc : (⋃ s ∈ S, Iic s).Countable := hS.biUnion fun s _ ↦ countable_Iic s
@@ -120,8 +122,9 @@ theorem cof_ne_aleph0 : Order.cof Omega1.{u} ≠ ℵ₀ := by
   rw [cof_eq]
   exact aleph0_lt_aleph_one.ne'
 
-/-- `ω₁` is a regular cardinal order. Re-proved (PaperLib's instance, in `ClubFilter.lean`, is
-private); the proof is that of PaperLib `Cardinal.isRegularCardinalOrder_ord_toType`. -/
+/-- `ω₁` is a regular cardinal order. Re-proved: PaperLib's lemma for `ℵ₁` in `ClubFilter.lean` is
+private, and the general `Cardinal.isRegularCardinalOrder_ord_toType` (same proof) is in
+`GeneralizedBaire/Combinatorics.lean`, which this file does not import. -/
 theorem isRegularCardinalOrder : IsRegularCardinalOrder Omega1.{u} :=
   ⟨by rw [Ordinal.type_toType, Ordinal.cof_toType, isRegular_aleph_one.cof_ord]⟩
 

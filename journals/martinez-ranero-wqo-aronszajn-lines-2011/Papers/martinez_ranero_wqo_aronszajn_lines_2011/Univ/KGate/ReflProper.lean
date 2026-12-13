@@ -23,7 +23,7 @@ public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.Lemma36
 /-!
 # K-gate, part 5: Proposition K3 (strong master conditions) and Corollary K3′ (K §3.7)
 
-Transcription of PaperLib's `exists_club_strong_master` (MappingReflectionPoset.lean:999) for
+Transcription of PaperLib's `exists_club_strong_master` (`MappingReflectionPoset.lean`) for
 `ReflCond T F τ i`, with the Skolem list of K §3.7 Step 1 / §5.3.
 
 * Step 0 (choices in `V`): for a choice `e p a ∈ D_a` below `p` (`extCond`), `kstep e p a m x =
@@ -115,7 +115,7 @@ end Skolem
 
 /-! ### Step 1: the Skolem list (K §3.7 Step 1, §5.3) -/
 
-/-- C2's unary map (`g2`, template l.1025): `gTop(π r) := sC[r̂]` and `gTop(ι a) := ∅`. -/
+/-- C2's unary map (`g2` in the template): `gTop(π r) := sC[r̂]` and `gTop(ι a) := ∅`. -/
 noncomputable def gTop : I ⊕ ReflCond T F τ i → CountableSubset (I ⊕ ReflCond T F τ i)
   | Sum.inl _ => ⊥
   | Sum.inr r => ⟨sC T F τ i '' (r.ch r.top : Set (KX.{u} β)), (r.ch r.top).countable_coe.image _⟩
@@ -156,7 +156,7 @@ noncomputable def kClub (e : ReflCond T F τ i → I → ReflCond T F τ i)
   Set.Ici (CountableSubset.singleton (sC T F τ i (Sum.inl ⊥))) ∩ {W | ∀ z ∈ W, gTop z ≤ W} ∩
     {W | ∀ z ∈ W, gHt z ≤ W} ∩ skolemClosedSet (hS e) ∩ skolemClosedSet (hWS e hlev)
 
-/-- `𝒞` is a club (four applications of `IsClub.inter`, as the template, l.1066–1068). -/
+/-- `𝒞` is a club (four applications of `IsClub.inter`, as in the template). -/
 theorem isClub_kClub (e : ReflCond T F τ i → I → ReflCond T F τ i)
     (hlev : ∀ α, (level T α).Countable) : CountableSubset.IsClub (kClub e hlev) :=
   ((((isClub_Ici _).inter (isClub_forall_mem _)).inter (isClub_forall_mem _)).inter
@@ -173,7 +173,7 @@ variable {e : ReflCond T F τ i → I → ReflCond T F τ i} {hlev : ∀ α, (le
 theorem inl_bot_mem_trace (hW : W ∈ kClub e hlev) : (Sum.inl ⊥ : KX.{u} β) ∈ trace W :=
   mem_trace.mpr (singleton_le_iff.mp (mem_Ici.mp hW.1.1.1.1))
 
-/-- (W1): `π(p) ∈ W → p̂ ⊆ M_W`, by C2 (`hmem_M_of_W`, l.1082). -/
+/-- (W1): `π(p) ∈ W → p̂ ⊆ M_W`, by C2 (`hmem_M_of_W`). -/
 theorem top_le_trace (hW : W ∈ kClub e hlev) {p : ReflCond T F τ i}
     (hp : (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W) : p.ch p.top ≤ trace W :=
   fun x hx ↦ hW.1.1.1.2 (Sum.inr p) hp ⟨x, hx, rfl⟩
@@ -216,7 +216,7 @@ end Closure
 
 /-! ### Step 3: one fusion step (the Claim; K §3.7 Step 3) -/
 
-/-- **The Claim of K3 Step 3** (the template's `hstep`, l.1118). For `W ∈ 𝒞`, `π(p) ∈ W`,
+/-- **The Claim of K3 Step 3** (the template's `hstep`). For `W ∈ 𝒞`, `π(p) ∈ W`,
 `ι(a) ∈ W` and `m ∈ M_W` there is `q` with `π(q) ∈ W`, `q ≤ p`, `top_p < top_q`, `q ∈ D_a`,
 `m ∈ q̂` and `ch_q(ξ) ∈ Σ^i(M_W)` for every `ξ ∈ (top_p, top_q]`. In the case `¬Perp(M_W)` the
 witness of K2.3 for `Q_y` is put into the extension, and `P' ⊆ q̂ = Q_y(A)` uses (R1). -/
@@ -276,7 +276,7 @@ theorem exists_club_strong_master_refl (hT : IsATree T) (hFl : ∀ A ∈ F, IsLo
         p.top < q.top ∧ q ∈ D (enumI n).1 ∧ (enumM n).1 ∈ q.ch q.top ∧
         ∀ ξ, p.top < ξ → ξ ≤ q.top → q.ch ξ ∈ SigmaK T F τ i (trace W) :=
     fun n p hp ↦ exists_step hT hFl hτ he_le he_mem hW hp (enumI n).2 (enumM n).2
-  -- Step 4: the fusion sequence (`stepFn`, l.1223).
+  -- Step 4: the fusion sequence (`stepFn`).
   let stepFn : ℕ → {p : ReflCond T F τ i // (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W} →
       {p : ReflCond T F τ i // (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W} := fun n acc ↦
     ⟨(hstep n acc.1 acc.2).choose, (hstep n acc.1 acc.2).choose_spec.1⟩
@@ -295,7 +295,7 @@ theorem exists_club_strong_master_refl (hT : IsATree T) (hFl : ∀ A ∈ F, IsLo
   have hrefl_seq : ∀ n ξ, (pseq n).top < ξ → ξ ≤ (pseq (n + 1)).top →
       (pseq (n + 1)).ch ξ ∈ SigmaK T F τ i (trace W) := fun n ↦ by
     rw [hspec]; exact (hstep n (seq n).1 (seq n).2).choose_spec.2.2.2.2.2
-  -- (L1): `M_W = ⋃ₙ p̂ₙ` (`hM_union`, l.1238).
+  -- (L1): `M_W = ⋃ₙ p̂ₙ` (`hM_union`).
   have hM_union : ((trace W : CountableSubset (KX.{u} β)) : Set (KX.{u} β)) =
       ⋃ n, ((pseq n).ch (pseq n).top : Set (KX.{u} β)) := by
     ext x
@@ -306,7 +306,7 @@ theorem exists_club_strong_master_refl (hT : IsATree T) (hFl : ∀ A ∈ F, IsLo
       exact ⟨n + 1, by simpa [hn] using hmemM n⟩
     · rintro ⟨n, hx⟩
       exact top_le_trace hW (seq n).2 hx
-  -- Step 5: the master condition `q* := lim((p_n), M_W)` (`q_lim`, l.1247).
+  -- Step 5: the master condition `q* := lim((p_n), M_W)` (`q_lim`).
   let q_lim := lim pseq hdec hinc (trace W) hM_union hrefl_seq
   refine ⟨q_lim, lim_le pseq hdec hinc (trace W) hM_union hrefl_seq 0, fun a haW ↦ ?_⟩
   obtain ⟨n, hn⟩ := henumI ⟨a, haW⟩
@@ -314,7 +314,7 @@ theorem exists_club_strong_master_refl (hT : IsATree T) (hFl : ∀ A ∈ F, IsLo
   exact ⟨pseq (n + 1), heq ▸ hmemD n, (seq (n + 1)).2,
     lim_le pseq hdec hinc (trace W) hM_union hrefl_seq (n + 1)⟩
 
-/-- **Corollary K3′** (K §3.7 Step 6; `isProper_mrpCond`, l.1255): `𝒫_i` is proper. The hypothesis
+/-- **Corollary K3′** (K §3.7 Step 6; `isProper_mrpCond`): `𝒫_i` is proper. The hypothesis
 `IsLowerSet (D a)` of `IsProper` is not used. -/
 theorem isProper_reflCond (hT : IsATree T) (hFl : ∀ A ∈ F, IsLowerSet A)
     (hτ : IsLevelEnum T τ) : IsProper (ReflCond T F τ i) := by
