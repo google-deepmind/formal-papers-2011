@@ -18,7 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Club
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Delta
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Delta
 
 /-!
 # Lemmas M1 and M0 (GF6 §3.4, §3.5)

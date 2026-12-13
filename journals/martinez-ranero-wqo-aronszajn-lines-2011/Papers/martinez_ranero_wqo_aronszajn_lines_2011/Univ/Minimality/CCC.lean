@@ -18,9 +18,9 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.RespPoset
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.ChainClub
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Branch
-public import PaperLib.SetTheory.Cardinal.PartitionCalculus
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.ChainClub
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Branch
+import PaperLib.SetTheory.Cardinal.PartitionCalculus
 
 /-!
 # Prop CCC (GF6 §3.6.2): the poset `Q` is ccc

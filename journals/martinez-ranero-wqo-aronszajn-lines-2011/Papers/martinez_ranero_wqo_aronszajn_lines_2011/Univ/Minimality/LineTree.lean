@@ -18,8 +18,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Club
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Branch
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.TreeLex
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Branch
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.TreeLex
 
 /-!
 # Lemma F3 (Fact 2.2 corrected; GF6 §3.2): the tree `T_A` of an Aronszajn line

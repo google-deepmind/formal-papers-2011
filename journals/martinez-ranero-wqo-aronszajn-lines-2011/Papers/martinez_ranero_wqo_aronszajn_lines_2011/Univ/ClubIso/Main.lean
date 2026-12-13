@@ -17,8 +17,9 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Generic
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Special
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Generic
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Proper
 
 /-!
 # G1a Theorem A, Lemma 11 and Lemma 12

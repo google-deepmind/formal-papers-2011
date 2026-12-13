@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Extend
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Proper
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Closure
 
 /-!

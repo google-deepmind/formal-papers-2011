@@ -18,7 +18,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Closure
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.TreeLex
 
 /-!
 # Theorem U2 (Moore Lemma 4.4; GF6 §3.9) with its two (H) derivations

@@ -16,8 +16,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.SumTools
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Data.Rat.Encodable
+import Mathlib.Order.CountableDenseLinearOrder
+import Mathlib.Data.Rat.Encodable
 
 /-!
 # [MR] §4: the condensation relation `x ∼ y`

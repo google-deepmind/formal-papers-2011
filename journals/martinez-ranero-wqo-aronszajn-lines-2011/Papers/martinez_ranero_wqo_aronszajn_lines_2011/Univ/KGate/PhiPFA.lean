@@ -17,8 +17,8 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.ReadOff
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.PhiTranslate
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.ReadOff
 
 /-!
 # K-gate, part 9: `phiPFA : PhiPFA` (K §3.10.1; GF6 §3.11.0, §5.1)

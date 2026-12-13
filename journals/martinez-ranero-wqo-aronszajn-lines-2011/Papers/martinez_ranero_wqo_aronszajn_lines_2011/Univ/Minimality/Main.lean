@@ -17,10 +17,8 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.MA
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.NonStationary
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.TreeLex
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.MA
 
 /-!
 # Theorem M8 (GF6 §3.8): `MooreMinimality`

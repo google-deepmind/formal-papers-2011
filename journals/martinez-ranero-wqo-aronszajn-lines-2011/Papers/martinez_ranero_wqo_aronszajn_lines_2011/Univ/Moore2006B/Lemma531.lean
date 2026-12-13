@@ -18,6 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Lemma531Ccc
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Club521
 
 /-!
 # Lemma 5.31′ (G3 §3.6)

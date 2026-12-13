@@ -19,6 +19,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Dichotomy.Mixed
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Main
 
 /-!
 # Moore's dichotomy (Moore 2009, Proposition 6.1; [MR] Theorem 3.12)

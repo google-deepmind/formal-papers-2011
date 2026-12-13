@@ -18,6 +18,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.LemmaW
+public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006.Rejection
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Lemma521
 
 /-!
 # G1c Part A, the tree combinatorics (§3 A.1, A.4 Steps 2–5)

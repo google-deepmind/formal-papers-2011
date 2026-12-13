@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Dense
-public import PaperLib.SetTheory.BanachBiorthogonalConsistency.MartinsAxiom
 
 /-!
 # The poset `Q` of GF6 §3.6.1

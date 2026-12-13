@@ -15,9 +15,8 @@ module
    endorsement by the original author or copyright holder is implied. See README.md.
 -/
 
-public import Mathlib.Order.Category.LinOrd
-public import Mathlib.SetTheory.Ordinal.Basic
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Countryman
+public import Mathlib.Order.Defs.LinearOrder
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.SumTools
 
 /-!

@@ -19,18 +19,12 @@ module
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.LemmaW
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.PartE
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Main
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Seq
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Pos
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Basic
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Aronszajn
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Key
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.TypeChain
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Block
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Psi
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Countryman
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Club
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Aronszajn
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Countryman
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Club
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
 
 /-!
 # G1c Part D: Theorem N = (N_T)

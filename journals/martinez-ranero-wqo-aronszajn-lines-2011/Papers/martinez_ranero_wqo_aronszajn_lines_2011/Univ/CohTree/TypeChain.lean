@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Key
-public import Mathlib.Data.Set.Card
 
 /-!
 # The Type-Chain Theorem (GB1b Step 8, Theorem 3; L8)

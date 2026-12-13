@@ -18,7 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Clique
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Amalgamation
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Amalgamation
 
 /-!
 # G2 E10: properness of `P` (G2 §3.6.3–§3.6.4)

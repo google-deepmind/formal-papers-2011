@@ -18,7 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.CCC
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Countryman
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.ChainClub
 
 /-!
 # Theorem S3-MA (GF6 §3.6): `MA_ℵ₁` embeds a Countryman line into its ℵ₁-dense non-stationary

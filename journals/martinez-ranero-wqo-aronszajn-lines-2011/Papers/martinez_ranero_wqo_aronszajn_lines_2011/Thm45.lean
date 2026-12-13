@@ -17,7 +17,6 @@ module
 
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.InH
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47Defs
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LvlALine
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore

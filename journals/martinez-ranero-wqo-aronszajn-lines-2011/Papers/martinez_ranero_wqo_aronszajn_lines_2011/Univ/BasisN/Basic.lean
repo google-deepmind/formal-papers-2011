@@ -17,8 +17,8 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Lemma521
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.TreeLex
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Lemma521
 
 /-!
 # G1c §1.1–§1.2 and Part C set-up: meets, `⌊·⌋_E`, `BIN_E`, club isomorphisms

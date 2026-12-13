@@ -18,11 +18,9 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Poset
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Baumgartner
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.HStar
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Order.Zorn
-public import Mathlib.Data.Set.Pairwise.Lattice
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Baumgartner
 
 /-!
 # G2 E9: the Clique Lemma (G2 §3.6.2)

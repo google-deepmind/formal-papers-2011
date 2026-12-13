@@ -18,7 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.ThinCCC
-public import PaperLib.SetTheory.IteratedProperForcing.ProperForcingAxiom
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Basic
 
 /-!
 # G1c Part B: Lemma B2 and Theorem Th (`BIN_E`-thinning)

@@ -18,6 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Delta
+import Mathlib.Data.Rat.Encodable
 
 /-!
 # Theorem F6 (Fact 2.3; GF6 §3.1): ℵ₁-dense non-stationary suborders of Aronszajn lines

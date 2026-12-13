@@ -17,11 +17,11 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Main
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Main
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.Main
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.KGate.PhiPFA
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.Main
 
 /-!
 # Moore's universality theorem (GF6 §5.1)

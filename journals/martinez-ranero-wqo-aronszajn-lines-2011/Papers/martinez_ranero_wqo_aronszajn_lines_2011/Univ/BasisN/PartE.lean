@@ -17,9 +17,8 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Countryman
-public import PaperLib.SetTheory.IteratedProperForcing.Semiproper
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
 
 /-!
 # G1c Part E: `BasisN` from `(N_T)` and minimality (Theorem 12; blueprint B12)

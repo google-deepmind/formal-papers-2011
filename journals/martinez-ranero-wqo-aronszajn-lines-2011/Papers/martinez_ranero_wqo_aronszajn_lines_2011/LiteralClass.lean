@@ -16,9 +16,9 @@ module
 -/
 
 
-public import Mathlib.Order.Category.LinOrd
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.SumTools
 public import PaperLib.Order.LinearOrder.Laver.Theorem
+public import Mathlib.Order.Defs.LinearOrder
 
 /-!
 # The literal class `𝒜` of [MR] Section 1

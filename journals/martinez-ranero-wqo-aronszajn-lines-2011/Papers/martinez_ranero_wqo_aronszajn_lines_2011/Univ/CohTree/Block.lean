@@ -19,7 +19,6 @@ module
 
 public import Mathlib.Order.PiLex
 public import Mathlib.Data.Set.Countable
-public import Mathlib.Data.Fintype.Pi
 
 /-!
 # The block line `V` and the weight `π` (GB1b Step 6; L6)

@@ -17,9 +17,11 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Oriented
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.PerpCover
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Order
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Oriented
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.PerpCover
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.MA
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
 
 /-!
 # Construction U4 and Corollary U6 (GF6 §3.12, §5.1)

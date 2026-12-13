@@ -17,8 +17,8 @@ module
    S. Todorcevic; these proofs are not adapted from [MR] (see README.md for their sources).
 -/
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.ClubOps
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.SideCond
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.ClubOps
 
 /-!
 # Carrier B4-Z, part 18: a model on top

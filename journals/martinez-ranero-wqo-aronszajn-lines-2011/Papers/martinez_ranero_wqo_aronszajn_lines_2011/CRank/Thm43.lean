@@ -16,7 +16,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.CRank.Stages
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Hierarchy
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Thm45
 
 /-!

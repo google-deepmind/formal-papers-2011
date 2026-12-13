@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Amalgam
-public import PaperLib.SetTheory.IteratedProperForcing.ProperForcingAxiom
 
 /-!
 # G1a Lemma 7: `P(S, T, C₀)` is proper

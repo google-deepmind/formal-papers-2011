@@ -18,8 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Delta
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import Mathlib.Order.Filter.Finite
 
 /-!
 # G2 E3: L6 and L7 (G2 §3.1)

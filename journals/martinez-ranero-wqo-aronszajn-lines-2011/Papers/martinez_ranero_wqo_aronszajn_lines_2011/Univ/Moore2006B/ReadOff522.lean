@@ -18,6 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Setup522
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Club521
 
 /-!
 # Lemma B for `D*` and the read-off (G3 22.6, 22.11, 22.12)

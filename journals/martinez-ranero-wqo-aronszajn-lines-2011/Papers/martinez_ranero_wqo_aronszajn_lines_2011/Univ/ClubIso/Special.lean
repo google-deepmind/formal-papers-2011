@@ -18,9 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Baumgartner
-public import PaperLib.SetTheory.Cardinal.PartitionCalculus
-public import PaperLib.SetTheory.BanachBiorthogonalConsistency.MartinsAxiom
-public import PaperLib.SetTheory.IteratedProperForcing.Semiproper
+import PaperLib.SetTheory.Cardinal.PartitionCalculus
 
 /-!
 # G1a Theorem B: every Aronszajn tree is special (`MA_ℵ₁`, hence PFA)

@@ -18,9 +18,9 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.PartE
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.TheoremN
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.Thin
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.PartA2
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.TheoremN
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.PartA2
 
 /-!
 # G1c: `BasisN` (Theorem 12; blueprint B10–B12)

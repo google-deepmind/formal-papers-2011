@@ -18,8 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Delta
-public import Mathlib.Order.Filter.Cocardinal
-public import Mathlib.Order.Filter.Ultrafilter.Basic
+import Mathlib.Order.Filter.Cocardinal
 
 /-!
 # No cofinal branches and the Baumgartner-type lemma (G2 L6, L7)

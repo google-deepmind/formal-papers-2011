@@ -18,6 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.NonStationary
+import Mathlib.Data.Rat.Encodable
 
 /-!
 # Lemma F4c (GF6 §3.3) and (LX1), (LX2) (GF6 §1.1): lexicographic orders of A-trees

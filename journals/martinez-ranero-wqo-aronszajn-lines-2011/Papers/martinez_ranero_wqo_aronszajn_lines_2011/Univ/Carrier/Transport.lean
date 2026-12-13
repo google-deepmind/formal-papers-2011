@@ -18,7 +18,6 @@ module
 -/
 
 public import PaperLib.SetTheory.IteratedProperForcing.ProperForcingAxiom
-public import Mathlib.Order.Shrink
 
 /-!
 # Carrier B4-Z, part 1: transport of properness and of PFA along `Shrink`

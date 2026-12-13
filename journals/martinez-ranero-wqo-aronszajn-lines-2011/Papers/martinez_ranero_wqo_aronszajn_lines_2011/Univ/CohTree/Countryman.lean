@@ -18,7 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Psi
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.TypeChain
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.TypeChain
 
 /-!
 # Theorem 2 and Corollary 4 (GB1b Steps 9, 10; L9)

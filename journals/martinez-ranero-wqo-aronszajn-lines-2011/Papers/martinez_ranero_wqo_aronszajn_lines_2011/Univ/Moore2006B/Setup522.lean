@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Claim523
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Club521
 
 /-!
 # Setup of Theorem 5.22′ (G3 22.3–22.8)

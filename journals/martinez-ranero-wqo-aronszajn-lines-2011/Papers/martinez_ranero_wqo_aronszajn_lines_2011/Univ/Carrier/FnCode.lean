@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.Finite
-public import Mathlib.Logic.Encodable.Pi
 
 /-!
 # Carrier B4-Z, part 15: codes of functions and of `W⃗`

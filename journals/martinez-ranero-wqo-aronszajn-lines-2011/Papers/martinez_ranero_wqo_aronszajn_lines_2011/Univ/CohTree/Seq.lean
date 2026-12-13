@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.DefsSanity
-public import Mathlib.Order.PartialSups
 
 /-!
 # Todorčević's coherent finite-to-one sequence (GB1b §2, D1; L1)

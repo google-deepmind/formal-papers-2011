@@ -20,6 +20,7 @@ module
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.TopModel
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.Witness
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.FnCode
+public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.ClubOps
 
 /-!
 # Carrier B4-Z, part 20: levels and their models

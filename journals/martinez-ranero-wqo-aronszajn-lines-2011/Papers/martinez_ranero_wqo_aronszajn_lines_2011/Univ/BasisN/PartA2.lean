@@ -20,7 +20,7 @@ module
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.PartA1
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.B7
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.CohTree.Countryman
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Special
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Special
 
 /-!
 # G1c Part A: Theorem R, `RelCAT(T)` from B7 (§3 A.0–A.4)

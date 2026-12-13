@@ -18,10 +18,10 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.Basic
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Baumgartner
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.CCC
-public import PaperLib.SetTheory.Cardinal.PartitionCalculus
-public import PaperLib.SetTheory.Forcing.ChainCondition
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.ClubIso.Baumgartner
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.CCC
+import PaperLib.SetTheory.Cardinal.PartitionCalculus
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Lemma521
 
 /-!
 # G1c Part B, Lemma B1: the poset `P_Z` has the ccc

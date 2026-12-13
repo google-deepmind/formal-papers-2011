@@ -18,7 +18,6 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006.TreeOps
-public import Mathlib.Order.Ideal
 
 /-!
 # G1b Steps 2–6: T-models, the ideal `I_P(T)` and [10] Props 5.8–5.11

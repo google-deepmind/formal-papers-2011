@@ -19,8 +19,7 @@ module
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.SumTools
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Regular
+import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
 # Shared definitions, part 1: `ω₁`, closure points, strict accumulation points, `nextE`

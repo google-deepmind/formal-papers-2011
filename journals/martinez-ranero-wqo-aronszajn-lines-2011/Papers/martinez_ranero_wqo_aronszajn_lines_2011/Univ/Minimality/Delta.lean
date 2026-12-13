@@ -18,8 +18,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.DefsSanity
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Algebra.Order.Group.Indicator
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.Order.Group.Indicator
 
 /-!
 # The `Δ` calculus on Aronszajn lines (G2 §3.1, L1–L4)

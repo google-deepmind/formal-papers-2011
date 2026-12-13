@@ -20,6 +20,7 @@ module
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Main
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Facts
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Universality.Oriented
 
 /-!
 # Moore's dichotomy, part 1: admissible points, room-making, pointed intervals

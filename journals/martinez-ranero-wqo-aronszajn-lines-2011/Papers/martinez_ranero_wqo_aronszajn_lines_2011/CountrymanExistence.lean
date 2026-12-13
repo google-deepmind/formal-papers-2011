@@ -18,7 +18,6 @@ module
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Countryman
 public import Mathlib.Order.PiLex
 import Mathlib.Data.Set.Card
-import Mathlib.Order.PartialSups
 
 /-!
 # Existence of Countryman lines (ZFC)

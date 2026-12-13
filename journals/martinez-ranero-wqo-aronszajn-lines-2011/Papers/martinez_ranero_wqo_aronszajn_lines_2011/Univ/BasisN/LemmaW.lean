@@ -18,6 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN.Basic
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006.TreeOps
 
 /-!
 # G1c Part C: Lemma W (meet correspondence; ZFC)

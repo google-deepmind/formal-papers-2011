@@ -18,8 +18,8 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.EmbedOfH.Delta
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Algebra.Order.Group.Indicator
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.Order.Group.Indicator
 
 /-!
 # G2 E2: countably many classes (G2 §3.1 L2, §3.3)

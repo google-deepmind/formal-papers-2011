@@ -18,7 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Lemma531MA
-public import PaperLib.SetTheory.Cardinal.PartitionCalculus
+import PaperLib.SetTheory.Cardinal.PartitionCalculus
 
 /-!
 # Thinning an uncountable antichain of `Q` (G3 32.1, 32.12)

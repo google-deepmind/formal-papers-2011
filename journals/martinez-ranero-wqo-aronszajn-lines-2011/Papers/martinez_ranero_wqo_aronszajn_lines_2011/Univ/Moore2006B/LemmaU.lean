@@ -18,6 +18,7 @@ module
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Moore2006B.Basic
+public import Mathlib.Logic.Encodable.Pi
 
 /-!
 # Lemma U (G3 §1.4, §3.1)

@@ -19,7 +19,6 @@ module
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier.Hull
 public import PaperLib.SetTheory.CumulativeHierarchy.Hereditarily
-public import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
 # Carrier B4-Z, part 5: the levels `H(ℵ₂) ⊆ H(θ₁) ⊆ H(θ₂) ⊆ H(λ)`
