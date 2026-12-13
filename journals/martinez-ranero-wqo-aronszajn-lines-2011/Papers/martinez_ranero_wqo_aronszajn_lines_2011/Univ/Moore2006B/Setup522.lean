@@ -170,7 +170,7 @@ structure PrmG (Q : Type (u + 1)) where
   D0 : Set Q
   /-- `r0 = (X_r ∩ M, N_r ∩ M)` (22.3). -/
   r0 : Q
-  /-- `ζ` (22.3). -/
+  /-- The level `ζ < ω₁` of 22.3 at which the nodes `Y_r(j)` are truncated in `F`. -/
   ζ : Omega1.{u}
   /-- `{(Y_r(j) ↾ ζ, c(Y_r(j))) : j < n}` (22.3). -/
   F : Set (Node.{u} Bool × ℕ)

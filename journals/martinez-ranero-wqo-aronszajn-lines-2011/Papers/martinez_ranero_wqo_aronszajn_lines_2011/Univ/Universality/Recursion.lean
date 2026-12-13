@@ -68,11 +68,12 @@ structure SignedCover {β : Type} [LinearOrder β] (T : Set (Node.{u} β)) (C : 
   isLowerSet_W : ∀ σ δ, IsLowerSet (W σ δ)
   /-- Each `W^σ_δ` is closed (`cl (W^σ_δ) = W^σ_δ`, GF6 §3.12 U4 via §3.10 (ii)). -/
   cl_W_subset : ∀ σ δ, cl T (W σ δ) ⊆ W σ δ
-  /-- (COV), strict form. -/
+  /-- (COV), strict form: a node `t` of length in `E` lies in `W^σ_δ` for one sign `σ` and all
+  `δ ≥ ξ`, for some `ξ < len t`. -/
   cover : ∀ t ∈ T, t.len ∈ E → ∃ ξ < t.len, ∃ σ, ∀ δ, ξ ≤ δ → t ∈ W σ δ
   /-- The sign `σ_0` of `U_0`. -/
   sign₀ : Bool
-  /-- (COV0). -/
+  /-- (COV0): the root lies in `W^{σ_0}_0`. -/
   cover₀ : ∀ t ∈ T, t.len = ⊥ → t ∈ W sign₀ ⊥
   /-- `f σ δ = ι_σ ∘ f^σ_δ`. -/
   f : Bool → Omega1.{u} → Node.{u} β → MooreZeta C

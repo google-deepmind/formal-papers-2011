@@ -89,7 +89,7 @@ theorem cntRel_refl (x : L) : CntRel x x := by simp [CntRel]
 theorem CntRel.symm {x y : L} (h : CntRel x y) : CntRel y x := by
   rwa [CntRel, uIcc_comm]
 
-/-- F6.1(a). -/
+/-- F6.1(a): `CntRel` is transitive (with `cntRel_refl` and `CntRel.symm`, an equivalence). -/
 theorem CntRel.trans {x y z : L} (h1 : CntRel x y) (h2 : CntRel y z) : CntRel x z :=
   (h1.union h2).mono uIcc_subset_uIcc_union_uIcc
 
@@ -325,14 +325,14 @@ theorem step_stage_subset {F : Set α → Set α} {ζ η : Omega1.{u}} (h : ζ <
   rw [stage_eq F η]
   exact subset_iUnion_of_subset (⟨ζ, h⟩ : Iio η) subset_rfl
 
-/-- F6.4(b). -/
+/-- F6.4(b): the stages `S_η` increase with `η`. -/
 theorem stage_mono (F : Set α → Set α) : Monotone (stage F) := by
   intro ζ η h x hx
   rw [stage_eq] at hx ⊢
   obtain ⟨θ, hθ⟩ := mem_iUnion.mp hx
   exact mem_iUnion.mpr ⟨⟨θ.1, lt_of_lt_of_le θ.2 h⟩, hθ⟩
 
-/-- F6.4(a). -/
+/-- F6.4(a): if `F` maps countable sets to countable sets, then every stage `S_η` is countable. -/
 theorem stage_countable {F : Set α → Set α} (hF : ∀ Z, Z.Countable → (F Z).Countable)
     (η : Omega1.{u}) : (stage F η).Countable := by
   induction η using WellFoundedLT.induction with

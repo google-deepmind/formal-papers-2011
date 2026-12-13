@@ -191,11 +191,11 @@ structure TClosed (M : Set ZFSet.{u}) : Prop where
   /-- `w4`: `M_c(Z₀ ∩ T, Z₁, n) ∈ M` for `Z₀, Z₁ ∈ M`. -/
   meetSpec_mem : ∀ Z₀ Z₁ (n : ℕ), setCode Z₀ ∈ M → setCode Z₁ ∈ M →
     setCode (meetSpec c (Z₀ ∩ T) Z₁ n) ∈ M
-  /-- `w5`. -/
+  /-- `w5`: `splitCode Z ∈ M` for `Z ∈ M`. -/
   splitCode_mem : ∀ Z, setCode Z ∈ M → splitCode Z ∈ M
-  /-- `w6`. -/
+  /-- `w6`: `boundOf Z ∈ M` for `Z ∈ M`. -/
   boundOf_mem : ∀ Z, setCode Z ∈ M → ordCode (boundOf Z) ∈ M
-  /-- `w7`. -/
+  /-- `w7`: `aboveCode Z v ∈ M` for `Z, v ∈ M`. -/
   aboveCode_mem : ∀ Z v, setCode Z ∈ M → nodeCode v ∈ M → aboveCode Z v ∈ M
 
 variable {T c}

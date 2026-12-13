@@ -49,7 +49,7 @@ variable {A D : Type u} [LinearOrder A] [LinearOrder D] {𝔡 : Data A D}
 
 namespace Cond
 
-/-- `dom q_p`. -/
+/-- The domain `dom q_p` of the finite partial map `q_p` of `p` (the first coordinates). -/
 def dom (p : Cond 𝔡) : Finset A :=
   p.q.image Prod.fst
 
