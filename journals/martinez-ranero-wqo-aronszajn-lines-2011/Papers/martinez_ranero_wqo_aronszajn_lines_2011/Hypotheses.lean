@@ -8,11 +8,11 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos Martinez-Ranero, "Well-quasi-ordering
    Aronszajn lines", Fund. Math. 213 (2011), 197-211, DOI:
-   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   author is implied. See README.md.
+   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) Instytut Matematyczny PAN,
+   2011, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
+   without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
+   Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
+   endorsement by the original author or copyright holder is implied. See README.md.
 -/
 
 public import PaperLib.SetTheory.BanachBiorthogonalConsistency.MartinsAxiom
@@ -131,8 +131,8 @@ Proposition 6.1, stated in the concluding remarks **without proof**. As printed,
 alternative reads "bi-embeddable with `C`"; this is a misprint for `η_C` (as printed the
 statement is false: `η_C` itself is an Aronszajn line that is not bi-embeddable with `C`, since
 `C* ⪯ η_C` but `C* ⋠ C`, and every interval of `η_C` with at least two points contains a copy
-of `η_C` (hence of `C*`), and an interval bi-embeddable with `C` is uncountable). [MR] uses the
-corrected form as Theorem 3.12, citing Moore.
+of `η_C` (hence of both `C` and `C*`), and an interval bi-embeddable with `C` or `C*` is
+uncountable). [MR] uses the corrected form as Theorem 3.12, citing Moore.
 
 It is an explicit hypothesis because no written proof is available to formalize, and paper
 packages may not declare axioms or `megatheorem`s. The antecedent `PFA` is part of the

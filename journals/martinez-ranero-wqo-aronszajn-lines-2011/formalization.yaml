@@ -97,7 +97,7 @@ sources:
     source_category: "journals"
     doi: "10.2307/1970754"
     venue: "Annals of Mathematics"
-    note: "Laver's theorem (sigma-scattered orders, labelled, are bqo); used through its proof in PaperLib (module PaperLib.Order.LinearOrder.Laver.Theorem, namespace PaperLib.Order.Laver), not assumed."
+    note: "Laver's theorem (sigma-scattered orders, labelled, are bqo); used through its proof in PaperLib (module PaperLib.Order.LinearOrder.Laver.Theorem; theorem declarations in namespace PaperLib.Order, e.g. PaperLib.Order.isBetterQuasiOrder_labelled_sigmaScattered, supporting definitions such as QLO in namespace PaperLib.Order.Laver), not assumed."
 
 classification:
   msc2020:

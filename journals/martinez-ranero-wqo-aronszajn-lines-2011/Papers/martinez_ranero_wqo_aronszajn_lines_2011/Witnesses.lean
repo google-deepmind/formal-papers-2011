@@ -8,11 +8,11 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos Martinez-Ranero, "Well-quasi-ordering
    Aronszajn lines", Fund. Math. 213 (2011), 197-211, DOI:
-   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   author is implied. See README.md.
+   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) Instytut Matematyczny PAN,
+   2011, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
+   without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
+   Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
+   endorsement by the original author or copyright holder is implied. See README.md.
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.CountrymanExistence
@@ -35,7 +35,10 @@ none of these is empty and that the relevant dichotomies have both sides inhabit
   jointly satisfied, by `DenseCountrymanLine` (`denseCountrymanLine_binders`);
 * `η_C` is an Aronszajn line (`isAronszajnLine_mooreEta_denseCountrymanLine`) and is not
   fragmented, while `C` itself is fragmented and lies in level `0` of the hierarchy
-  (`isFragmented_self`, `lvl_zero_self`); so both sides of [MR] Theorem 4.5 are inhabited.
+  (`isFragmented_self`, `lvl_zero_self`); so both sides of [MR] Theorem 4.5 are inhabited;
+* [MR] Definition 3.7 (`IsAleph1Dense`) is satisfiable: `η_C` is `ℵ₁`-dense whenever `C` is an
+  Aronszajn line (`MooreEta.isAleph1Dense`, `isAleph1Dense_mooreEta_denseCountrymanLine`); it
+  is not a Countryman line (`MooreEta.not_isCountryman`).
 
 `PFA` and the three cited hypotheses `MooreMinimality`, `MooreUniversality` and
 `MooreDichotomy` are **not** witnessed: `PFA` is independent of ZFC, and the three hypotheses are
@@ -51,6 +54,8 @@ All names are in the namespace `Papers.martinez_ranero_wqo_aronszajn_lines_2011`
 - `denseCountrymanLine_binders`
 - `isAronszajnLine_mooreEta_denseCountrymanLine`, `not_isFragmented_mooreEta`
 - `isFragmented_self`, `lvl_zero_self`
+- `MooreEta.isAleph1Dense`, `isAleph1Dense_mooreEta_denseCountrymanLine`,
+  `MooreEta.not_isCountryman`
 
 ## References
 
@@ -118,5 +123,114 @@ theorem isFragmented_self {C : Type u} [LinearOrder C] (hC : IsCountryman C) :
 /-- Every line `C` lies in level `0` of its own hierarchy ([MR] Definition 4.4, repaired). -/
 theorem lvl_zero_self (C : Type u) [LinearOrder C] : Lvl C 0 (LinOrd.of C) :=
   Lvl.base (Or.inl ⟨RelEmbedding.refl _⟩)
+
+/-! ### An `ℵ₁`-dense line -/
+
+namespace MooreEta
+
+variable {C : Type u} [LinearOrder C]
+
+/-- The sequence `f ∈ η_C` with its `m`-th coordinate replaced by `z`. -/
+private def setAt (f : MooreEta C) (m : ℕ) (z : MooreZeta C) : MooreEta C :=
+  ⟨toLex (Function.update (ofLex f.1) m z), by
+    obtain ⟨N, hN⟩ := f.2
+    refine ⟨max N (m + 1), fun n hn ↦ ?_⟩
+    rw [ofLex_toLex, Function.update_of_ne (by omega)]
+    exact hN n (le_of_max_le_left hn)⟩
+
+/-- The point `c` of the copy of `C` in `ζ_C = C* + 1 + C`. -/
+private def pos (c : C) : MooreZeta C := toLex (Sum.inr (toLex (Sum.inr c)))
+
+/-- The point `c` of the copy of `C*` in `ζ_C = C* + 1 + C`. -/
+private def neg (c : C) : MooreZeta C := toLex (Sum.inl (OrderDual.toDual c))
+
+private theorem neg_lt_zero (c : C) : neg c < MooreZeta.zero C :=
+  Sum.Lex.inl_lt_inr _ _
+
+private theorem zero_lt_pos (c : C) : MooreZeta.zero C < pos c :=
+  Sum.Lex.inr_lt_inr_iff.mpr (Sum.Lex.inl_lt_inr _ _)
+
+omit [LinearOrder C] in
+private theorem pos_injective : Function.Injective (pos (C := C)) := fun c c' h ↦ by
+  simpa [pos] using h
+
+/-- If `f < g` and `m` lies beyond both the first difference of `f` and `g` and the support of
+`f`, then every modification of `f` at `m` stays below `g`. -/
+private theorem setAt_lt {f g : MooreEta C} (h : f < g) :
+    ∃ M, ∀ m, M ≤ m → ∀ z, setAt f m z < g := by
+  obtain ⟨i, hi, hlt⟩ := lt_iff.mp h
+  refine ⟨i + 1, fun m hm z ↦ lt_iff.mpr ⟨i, fun j hj ↦ ?_, ?_⟩⟩
+  · change Function.update (ofLex f.1) m z j = _
+    rw [Function.update_of_ne (by omega)]
+    exact hi j hj
+  · change Function.update (ofLex f.1) m z i < _
+    rwa [Function.update_of_ne (by omega)]
+
+/-- Raising a vanishing coordinate of `f` to a point of `C` gives an element above `f`. -/
+private theorem lt_setAt_pos {f : MooreEta C} {m : ℕ} (hm : ofLex f.1 m = MooreZeta.zero C)
+    (c : C) : f < setAt f m (pos c) := by
+  refine lt_iff.mpr ⟨m, fun j hj ↦ ?_, ?_⟩
+  · change _ = Function.update (ofLex f.1) m (pos c) j
+    rw [Function.update_of_ne (by omega)]
+  · change _ < Function.update (ofLex f.1) m (pos c) m
+    rw [Function.update_self, hm]
+    exact zero_lt_pos c
+
+/-- Lowering a vanishing coordinate of `f` to a point of `C*` gives an element below `f`. -/
+private theorem setAt_neg_lt {f : MooreEta C} {m : ℕ} (hm : ofLex f.1 m = MooreZeta.zero C)
+    (c : C) : setAt f m (neg c) < f := by
+  refine lt_iff.mpr ⟨m, fun j hj ↦ ?_, ?_⟩
+  · change Function.update (ofLex f.1) m (neg c) j = _
+    rw [Function.update_of_ne (by omega)]
+  · change Function.update (ofLex f.1) m (neg c) m < _
+    rw [Function.update_self, hm]
+    exact neg_lt_zero c
+
+omit [LinearOrder C] in
+private theorem setAt_injective (f : MooreEta C) (m : ℕ) :
+    Function.Injective fun c : C ↦ setAt f m (pos c) := fun c c' h ↦ by
+  have := congrArg (fun g : MooreEta C ↦ ofLex g.1 m) h
+  simp only [setAt, ofLex_toLex, Function.update_self] at this
+  exact pos_injective this
+
+/-- **`η_C` is `ℵ₁`-dense** ([MR] Definition 3.7) whenever `C` is an Aronszajn line (ZFC):
+`#η_C = ℵ₁`, `η_C` has no end-points, and every nonempty open interval `(f, g)` has `ℵ₁`
+elements, since it contains a copy of `C` obtained by changing `f` at one coordinate beyond its
+support and beyond the first difference of `f` and `g`. -/
+theorem isAleph1Dense (hC : Order.IsAronszajnLine C) : IsAleph1Dense (MooreEta C) := by
+  have hmk : Cardinal.mk (MooreEta C) = Cardinal.aleph 1 :=
+    IsAronszajnLine.mk_eq_aleph_one (isAronszajnLine hC)
+  have := hC.uncountable
+  obtain ⟨c⟩ : Nonempty C := inferInstance
+  refine ⟨hmk, ⟨fun f ↦ ?_⟩, ⟨fun f ↦ ?_⟩, fun f g hfg ↦ ?_⟩
+  · obtain ⟨N, hN⟩ := f.2
+    exact ⟨_, setAt_neg_lt (hN N le_rfl) c⟩
+  · obtain ⟨N, hN⟩ := f.2
+    exact ⟨_, lt_setAt_pos (hN N le_rfl) c⟩
+  · obtain ⟨N, hN⟩ := f.2
+    obtain ⟨M, hM⟩ := setAt_lt hfg
+    have hm := hN (max N M) (le_max_left _ _)
+    refine le_antisymm ((Cardinal.mk_set_le _).trans hmk.le) ?_
+    rw [← IsAronszajnLine.mk_eq_aleph_one hC]
+    exact Cardinal.mk_le_of_injective (f := fun c ↦ (⟨setAt f (max N M) (pos c),
+      lt_setAt_pos hm c, hM _ (le_max_right _ _) _⟩ : Set.Ioo f g))
+      fun c c' h ↦ setAt_injective f _ (congrArg Subtype.val h)
+
+/-- For an uncountable `C`, `η_C` is **not** a Countryman line: it contains both `C` and `C*`,
+and no uncountable order embeds both into a Countryman line and into its reverse. -/
+theorem not_isCountryman [Uncountable C] : ¬ IsCountryman (MooreEta C) := fun hD ↦
+  not_countable_iff.mpr ‹Uncountable C›
+    (hD.countable_of_orderEmbedding_of_orderEmbedding_orderDual nonempty_orderEmbedding.some
+      (emb_dual_left.mp nonempty_orderDual_orderEmbedding).some)
+
+end MooreEta
+
+/-- [MR] Definition 3.7 is satisfiable in ZFC: `η_C` for `C = DenseCountrymanLine` is an
+`ℵ₁`-dense line. It is an Aronszajn line but not a Countryman line
+(`MooreEta.not_isCountryman`); an `ℵ₁`-dense *Countryman* line, as fixed in [MR], is not
+constructed here (only density of `C` is used, see `Theorem48.lean`). -/
+theorem isAleph1Dense_mooreEta_denseCountrymanLine :
+    IsAleph1Dense (MooreEta DenseCountrymanLine.{u}) :=
+  MooreEta.isAleph1Dense isCountryman_denseCountrymanLine.isAronszajnLine
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011

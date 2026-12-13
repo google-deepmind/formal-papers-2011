@@ -7,10 +7,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "b2c4f738f3933a9eb0929fd7f27a98fd92eaa729",
+   "rev": "49b5d41e2a5d1ccbb67c171160a8a5edeb37b275",
    "name": "PaperLib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "b2c4f738f3933a9eb0929fd7f27a98fd92eaa729",
+   "inputRev": "49b5d41e2a5d1ccbb67c171160a8a5edeb37b275",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

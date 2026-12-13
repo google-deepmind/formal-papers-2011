@@ -8,11 +8,11 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos Martinez-Ranero, "Well-quasi-ordering
    Aronszajn lines", Fund. Math. 213 (2011), 197-211, DOI:
-   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   author is implied. See README.md.
+   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) Instytut Matematyczny PAN,
+   2011, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
+   without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
+   Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
+   endorsement by the original author or copyright holder is implied. See README.md.
 -/
 
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47Defs

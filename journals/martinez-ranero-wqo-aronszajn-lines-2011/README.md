@@ -92,7 +92,7 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
 | §1: existence of Countryman lines (Shelah, cited) | `exists_isCountryman`, `isCountryman_countrymanLine`, `isCountryman_denseCountrymanLine` (proved) |
 | Theorem 1.3 (Moore's basis theorem for A-lines, PFA) | `theorem_1_3` (derived from `MooreDichotomy`) |
 | Theorem 1.4 (Moore, PFA): `η_C` is universal | `theorem_1_4`, `MooreEta.isGreatest` |
-| Definition 3.7: `ℵ₁`-dense line | `IsAleph1Dense`, `IsAleph1Dense.denselyOrdered` |
+| Definition 3.7: `ℵ₁`-dense line | `IsAleph1Dense`, `IsAleph1Dense.denselyOrdered`, `MooreEta.isAleph1Dense` |
 | Fact 3.10 ([MR] cites Todorčević, *Walks*; MA): Countryman lines are minimal | `fact_3_10`, `fact_3_10_of_pfa`, `IsCountryman.equi_of_orderEmbedding` |
 | Fact 3.11 (MA): `C ≡ C × C` | `fact_3_11`, `fact_3_11_of_pfa` |
 | Theorem 3.12 (Moore, PFA): dichotomy | `theorem_3_12` |
@@ -119,8 +119,9 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
    without proof, and as printed its first alternative reads "bi-embeddable with C" where `η_C`
    is meant: the printed version is false, since `η_C` itself is an Aronszajn line that is not
    bi-embeddable with `C` (`C* ⪯ η_C` but `C* ⋠ C`), every interval of `η_C` with at least two
-   points contains a copy of `η_C` (hence of `C*`), and an interval bi-embeddable with `C` is
-   uncountable. The hypothesis states the corrected version, which is what [MR] Theorem 3.12 uses.
+   points contains a copy of `η_C` (hence of both `C` and `C*`), and an interval bi-embeddable
+   with `C` or `C*` is uncountable. The hypothesis states the corrected version, which is what
+   [MR] Theorem 3.12 uses.
    Each labelled result takes only the hypotheses its proof uses.
 2. **Derived, not assumed.** [MR] Theorem 1.3 (Moore's basis theorem, for Aronszajn lines) is
    derived from `MooreDichotomy` and `C ⪯ η_C`; "under PFA every Countryman line is
@@ -141,7 +142,8 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
    Aronszajn lines exist (two of them incomparable), the literal class has countable and
    uncountable members, the structural binders `IsCountryman C` and `[DenselyOrdered C]` of
    Lemma 4.7 and Theorem 4.5 are jointly satisfiable (`denseCountrymanLine_binders`),
-   `η_C` is a non-fragmented Aronszajn line and `C` is a fragmented one in level 0.
+   `η_C` is a non-fragmented Aronszajn line and `C` is a fragmented one in level 0, and `η_C`
+   is `ℵ₁`-dense (`isAleph1Dense_mooreEta_denseCountrymanLine`).
 5. **Universe convention.** `Cardinal.MartinsAxiom (ℵ₁ : Cardinal.{u})` and
    `Forcing.ProperForcingAxiom.{u}` quantify over forcing notions in `Type u`, and the linear
    orders are in the same `Type u`.
@@ -191,8 +193,10 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
     *Countryman basis and club-isomorphisms under MA(ω₁)*, arXiv:2610.05582 (2026), Thm A.
     `lemma_4_7` and `theorem_4_5` assume `[DenselyOrdered C]`, which every `ℵ₁`-dense line
     satisfies (`IsAleph1Dense.denselyOrdered`); the headline uses `DenseCountrymanLine`
-    (`CountrymanLine ×ₗ ℚ`). "Every Countryman line has an `ℵ₁`-dense Countryman suborder" is
-    not formalized and nothing needs it, so no `IsAleph1Dense` witness is given.
+    (`CountrymanLine ×ₗ ℚ`). `IsAleph1Dense` is witnessed in ZFC by `η_C`
+    (`isAleph1Dense_mooreEta_denseCountrymanLine`), which is not Countryman
+    (`MooreEta.not_isCountryman`). "Every Countryman line has an `ℵ₁`-dense Countryman suborder"
+    is not formalized and nothing needs it.
 14. **Facts 3.10 and 3.11** are stated for every Countryman line, not only the fixed `C`.
     **Fact 3.9 is not needed**: Fact 3.11 is proved from minimality and the fact that `C ×ₗ C`
     is Countryman; the uses of Fact 3.9 and of dense partitions in §4 are replaced by
@@ -218,5 +222,7 @@ All modules are in `Papers/martinez_ranero_wqo_aronszajn_lines_2011/`, namespace
 19. **Background facts not formalized**: Facts 3.3 and 3.6 (partition trees), Theorem 1.1
     (Baumgartner), and the Abraham–Shelah results quoted in §1; none is used by the proofs.
 20. **Laver's theorem** (σ-scattered orders, with bqo labels, are bqo) is used through its proof
-    in PaperLib (module `PaperLib.Order.LinearOrder.Laver.Theorem`, namespace
+    in PaperLib (module `PaperLib.Order.LinearOrder.Laver.Theorem`; the theorem declarations,
+    e.g. `PaperLib.Order.isBetterQuasiOrder_labelled_sigmaScattered`, live in namespace
+    `PaperLib.Order`, the supporting definitions such as the labelled orders `QLO` in namespace
     `PaperLib.Order.Laver`), not assumed.

@@ -8,17 +8,22 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos Martinez-Ranero, "Well-quasi-ordering
    Aronszajn lines", Fund. Math. 213 (2011), 197-211, DOI:
-   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   author is implied. See README.md.
+   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) Instytut Matematyczny PAN,
+   2011, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
+   without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
+   Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
+   endorsement by the original author or copyright holder is implied. See README.md.
 -/
 
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LevelBQO
+public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47Defs
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LiteralClass
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Thm45
+public import PaperLib.Order.WellQuasiOrder.BetterQuasiOrder.Basic
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Lemma47
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LevelBQO
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.LvlALine
+import PaperLib.Order.WellQuasiOrder.BetterQuasiOrder.Ramsey
 
 /-!
 # [MR] Lemma 4.7 and Theorem 4.8 for a given densely ordered Countryman line
@@ -41,7 +46,8 @@ embeddability, and the disjoint sum of two bqos is bqo (`PaperLib.Order.BQO.IsBQ
 
 [MR] fixes an `ℵ₁`-dense Countryman line (Definition 3.7, `IsAleph1Dense`). Only its density is
 used, so the results below assume `[DenselyOrdered C]`, which every `ℵ₁`-dense line satisfies
-(`IsAleph1Dense.denselyOrdered`).
+(`IsAleph1Dense.denselyOrdered`). `IsAleph1Dense` is satisfiable in ZFC
+(`isAleph1Dense_mooreEta_denseCountrymanLine` in `Witnesses.lean`).
 
 ## Main declarations
 
