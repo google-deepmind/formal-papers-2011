@@ -65,10 +65,10 @@ namespace Papers.arxiv_1106_4745
 
 /-- A complex square matrix `A` is diagonalizable if its associated linear endomorphism
 `A.mulVecLin` is semisimple (equivalent over `ℂ` to having a basis of eigenvectors). -/
-def IsDiagonalizable {V : Type*} [Fintype V] [DecidableEq V] (A : Matrix V V ℂ) : Prop :=
+def IsDiagonalizable {V : Type*} [Fintype V] (A : Matrix V V ℂ) : Prop :=
   Module.End.IsSemisimple A.mulVecLin
 
-private lemma isDiagonalizable_iff_isSemisimple {V : Type*} [Fintype V] [DecidableEq V]
+private lemma isDiagonalizable_iff_isSemisimple {V : Type*} [Fintype V]
     (A : Matrix V V ℂ) : IsDiagonalizable A ↔ Module.End.IsSemisimple A.mulVecLin :=
   Iff.rfl
 
@@ -241,9 +241,11 @@ private lemma aeval_mulVec_of_eigenvector {A : Matrix V V ℂ} {v : V → ℂ} {
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Matrix.smul_mulVec, hpow, smul_smul]
 
+omit [DecidableEq V] in
 /-- Every complex Hermitian matrix is diagonalizable (`Matrix.IsHermitian.spectral_theorem`). -/
 theorem isDiagonalizable_of_isHermitian {A : Matrix V V ℂ} (hA : A.IsHermitian) :
     IsDiagonalizable A := by
+  classical
   let S : Finset ℂ := Finset.univ.image (fun i : V ↦ (hA.eigenvalues i : ℂ))
   let p : ℂ[X] := ∏ μ ∈ S, (Polynomial.X - Polynomial.C μ)
   let U : Matrix V V ℂ := (hA.eigenvectorUnitary : Matrix V V ℂ)
@@ -273,6 +275,7 @@ theorem isDiagonalizable_of_isHermitian {A : Matrix V V ℂ} (hA : A.IsHermitian
   exact (isDiagonalizable_iff_isSemisimple A).mpr
     (Module.End.isSemisimple_of_squarefree_aeval_eq_zero (squarefree_prod_X_sub_C S) h_aeval_lin)
 
+omit [DecidableEq V] in
 /-- The complex adjacency matrix `G.adjMatrix ℂ` of any finite simple graph is diagonalizable. -/
 theorem isDiagonalizable_adjMatrix (G : SimpleGraph V) [DecidableRel G.Adj] :
     IsDiagonalizable (G.adjMatrix ℂ) :=
