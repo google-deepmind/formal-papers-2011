@@ -1,0 +1,300 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "martinez-ranero-wqo-aronszajn-lines-2011"
+  description: "Lean 4 formalization of \"Well-quasi-ordering Aronszajn lines\" (C. Martinez-Ranero, Fund. Math. 213 (2011), doi:10.4064/fm213-3-1): under PFA, the class of Aronszajn lines is well-quasi-ordered (Theorem 1.2) and better-quasi-ordered (Theorem 4.8) by embeddability, together with the hierarchy of fragmented Aronszajn lines (Definition 4.4, Lemma 4.7, Theorem 4.5) and the C-rank (Definition 4.2, Theorem 4.3). There are no conditional hypotheses: the only set-theoretic hypotheses are the forcing axioms PFA and MA(aleph_1), as antecedents. The cited results that the argument uses are proved in the package: the existence of a Countryman line (in ZFC, also an aleph_1-dense one), J. T. Moore's minimality theorem for Countryman lines (MA(aleph_1)), Moore's basis theorem for Aronszajn lines and his universality theorem for eta_C (PFA), and Moore's dichotomy (PFA), which Moore stated without proof and for which the package gives a new proof."
+  authors:
+    - "Farzan Ahmed Hossain"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Well-quasi-ordering Aronszajn lines"
+    authors:
+      - "Carlos Martinez-Ranero"
+    id: "doi:10.4064/fm213-3-1"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://doi.org/10.4064/fm213-3-1"
+    source_category: "journals"
+    doi: "10.4064/fm213-3-1"
+    venue: "Fundamenta Mathematicae"
+    language: "en"
+    note: "The IMPAN article page states \"Free download under CC-BY license\" without naming a version, and the PDF carries the notice \"(c) Instytut Matematyczny PAN, 2011\"; this package uses CC BY 4.0."
+  - title: "omega_1 and -omega_1 may be the only minimal uncountable linear orders"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.1307/mmj/1187647002"
+    type: "article"
+    location: "Theorem 1.6"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2007
+    url: "https://doi.org/10.1307/mmj/1187647002"
+    source_category: "journals"
+    doi: "10.1307/mmj/1187647002"
+    venue: "Michigan Mathematical Journal"
+    note: "Cited result (minimality of Countryman lines under MA(aleph_1); [MR] Fact 3.10), stated as MooreMinimality and proved in the package as mooreMinimality (proof in Univ/Minimality/, along the argument of Moore 2009, Section 3, under MA(aleph_1)); no text adapted."
+  - title: "A universal Aronszajn line"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.4310/MRL.2009.v16.n1.a12"
+    type: "article"
+    location: "Fact 2.3, Section 3, Theorems 1.2, 4.2, 4.3, Lemma 4.4, Proposition 6.1"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://doi.org/10.4310/MRL.2009.v16.n1.a12"
+    source_category: "journals"
+    doi: "10.4310/MRL.2009.v16.n1.a12"
+    venue: "Mathematical Research Letters"
+    note: "Cited results ([MR] Theorems 1.4 and 3.12), stated as MooreUniversality and MooreDichotomy and proved in the package as mooreUniversality and mooreDichotomy. The proof of universality (Univ/Universality/, Univ/KGate/, Univ/EmbedOfH/, Univ/Minimality/) formalizes Moore's argument, with Fact 2.3 (stated there without proof) proved and the embedding step of Section 3 proved by a different route. Proposition 6.1 (the dichotomy) is stated in the paper without proof and with a misprint (C for eta_C); the corrected form, used by [MR] Theorem 3.12, is given a new proof in Univ/Dichotomy/. No text adapted."
+  - title: "A universal Aronszajn line (Oberwolfach workshop abstract)"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.4171/OWR/2008/02"
+    type: "article"
+    location: "Proposition 4, pp. 99-101"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://doi.org/10.4171/OWR/2008/02"
+    source_category: "other"
+    doi: "10.4171/OWR/2008/02"
+    venue: "Oberwolfach Reports 2/2008 (Set Theory)"
+    note: "Announcement of the dichotomy without proof, with eta_C in the first alternative; cited for the correction of the misprint in Moore 2009, Proposition 6.1; no text adapted."
+  - title: "A five element basis for the uncountable linear orders"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.4007/annals.2006.163.669"
+    type: "article"
+    location: "Section 5"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2006
+    url: "https://doi.org/10.4007/annals.2006.163.669"
+    source_category: "journals"
+    doi: "10.4007/annals.2006.163.669"
+    venue: "Annals of Mathematics"
+    note: "Moore's basis theorem restricted to Aronszajn lines ([MR] Theorem 1.3), proved in the package as Univ.BasisN.basisN (Univ/BasisN/) following Section 5, with Propositions 5.8-5.11 and 5.15-5.17 and the results 5.21-5.34 re-proved in Univ/Moore2006/ and Univ/Moore2006B/, the uses of BPFA and of elementary submodels replaced by PFA and hull models; no text adapted."
+  - title: "Bounding the consistency strength of a five element linear basis"
+    authors:
+      - "Bernhard König"
+      - "Paul Larson"
+      - "Justin Tatch Moore"
+      - "Boban Veličković"
+    id: "doi:10.1007/s11856-008-0018-1"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://doi.org/10.1007/s11856-008-0018-1"
+    source_category: "journals"
+    doi: "10.1007/s11856-008-0018-1"
+    venue: "Israel Journal of Mathematics"
+    note: "The property phi(F) and the notion of rejection used in the proof of universality; re-proved from PFA in Univ/KGate/; no text adapted."
+  - title: "Set mapping reflection"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.1142/S0219061305000407"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2005
+    url: "https://doi.org/10.1142/S0219061305000407"
+    source_category: "journals"
+    doi: "10.1142/S0219061305000407"
+    venue: "Journal of Mathematical Logic"
+    note: "Style of the proper poset used in Univ/KGate/; no text adapted."
+  - title: "Suslin tree preservation and club isomorphisms"
+    authors:
+      - "John Krueger"
+    id: "doi:10.1017/jsl.2022.89"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2025
+    url: "https://doi.org/10.1017/jsl.2022.89"
+    source_category: "journals"
+    doi: "10.1017/jsl.2022.89"
+    venue: "The Journal of Symbolic Logic"
+    note: "Club isomorphism poset, re-proved in Univ/ClubIso/; no text adapted."
+  - title: "Club isomorphisms on higher Aronszajn trees"
+    authors:
+      - "John Krueger"
+    id: "doi:10.1016/j.apal.2018.05.003"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2018
+    url: "https://doi.org/10.1016/j.apal.2018.05.003"
+    source_category: "journals"
+    doi: "10.1016/j.apal.2018.05.003"
+    venue: "Annals of Pure and Applied Logic"
+    note: "Closing-up lemma for club isomorphisms, re-proved in Univ/ClubIso/; no text adapted."
+  - title: "Walks on Ordinals and Their Characteristics"
+    authors:
+      - "Stevo Todorcevic"
+    id: "doi:10.1007/978-3-7643-8529-3"
+    type: "book"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2007
+    url: "https://doi.org/10.1007/978-3-7643-8529-3"
+    source_category: "books"
+    doi: "10.1007/978-3-7643-8529-3"
+    venue: "Progress in Mathematics 263, Birkhäuser"
+    location: "Theorem 2.1.12"
+    note: "Cited by [MR] for Fact 3.10 (minimality, proved in the package as mooreMinimality); coherent sequences, used for the Countryman tree of Univ/CohTree/; no text adapted."
+  - title: "Decomposing uncountable squares to countably many chains"
+    authors:
+      - "Saharon Shelah"
+    id: "doi:10.1016/0097-3165(76)90053-4"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 1976
+    url: "https://doi.org/10.1016/0097-3165(76)90053-4"
+    source_category: "journals"
+    doi: "10.1016/0097-3165(76)90053-4"
+    venue: "Journal of Combinatorial Theory, Series A"
+    note: "Existence of Countryman lines in ZFC, cited by the paper; proved in this package (CountrymanExistence.lean) by a different route."
+  - title: "Partitioning pairs of countable ordinals"
+    authors:
+      - "Stevo Todorcevic"
+    id: "doi:10.1007/BF02392561"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 1987
+    url: "https://doi.org/10.1007/BF02392561"
+    source_category: "journals"
+    doi: "10.1007/BF02392561"
+    venue: "Acta Mathematica"
+    note: "Coherent-sequence construction of Countryman lines, which the ZFC existence proof in CountrymanExistence.lean follows in outline."
+  - title: "On Fraisse's order type conjecture"
+    authors:
+      - "Richard Laver"
+    id: "doi:10.2307/1970754"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 1971
+    url: "https://doi.org/10.2307/1970754"
+    source_category: "journals"
+    doi: "10.2307/1970754"
+    venue: "Annals of Mathematics"
+    note: "Laver's theorem (sigma-scattered orders, labelled, are bqo); used through its proof in PaperLib (module PaperLib.Order.LinearOrder.Laver.Theorem; theorem declarations in namespace PaperLib.Order, e.g. PaperLib.Order.isBetterQuasiOrder_labelled_sigmaScattered, supporting definitions such as QLO in namespace PaperLib.Order.Laver), not assumed."
+
+classification:
+  msc2020:
+    - "03"
+    - "06B30"
+    - "06F30"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude"
+      framework: "Claude Code"
+      prompting_notes: "AI-generated under human direction: the Lean code and documentation were written by an AI coding assistant directed and reviewed by the human author, who made the scope decisions (which results cited by the paper to prove in the package, and the repairs recorded in README.md)."
+  notes: "The modules under Univ/ (Moore's minimality, universality and dichotomy and their prerequisites) and CRank/ were first developed, by the same process, in the subproject MooreUniversality of the author's repository https://github.com/FarzanAhmedHossain/aronszajn-lines-lean (Apache-2.0) and then ported into this package."
+
+status:
+  scope: "Theorems 1.2 and 4.8 (wqo and bqo of Aronszajn lines under PFA, also for the paper's literal class), Theorems 1.3, 1.4 and 3.12 (PFA), Facts 3.10 and 3.11 (MA(aleph_1)), Definition 4.2 and Theorem 4.3 (C-rank), Lemma 4.7 (MA(aleph_1)) and Theorem 4.5 (PFA) for a repaired Definition 4.4, and the ZFC existence of Countryman lines (also aleph_1-dense ones, so the paper's standing assumption on C is satisfiable). No conditional hypotheses: the only hypotheses are the forcing axioms (PFA; MA(aleph_1) for Facts 3.10, 3.11 and Lemma 4.7). Moore's minimality, basis, universality and dichotomy theorems, which the paper cites without proof, are proved in Univ/ (the dichotomy by a new proof). Facts 3.3, 3.6, 3.9 and Theorem 1.1 are not formalized (not needed)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_2"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_2_seq"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_4_8"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_2_literal"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_4_8_literal"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_4_5"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Thm45.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.lemma_4_7"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Theorem48.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.CRank.condRel"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CRank/Rel.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.CRank.c"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CRank/Stages.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.CRank.theorem_4_3"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CRank/Thm43.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.CRank.cRank"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CRank/Thm43.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.CRank.cRank_lt_omega2_of_isFragmented"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CRank/Thm43.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.mooreMinimality"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Facts.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.mooreUniversality"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Moore.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.mooreDichotomy"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Moore.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.fact_3_10"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Facts.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.fact_3_11"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Facts.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_3_12"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Moore.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_3"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Moore.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_4"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Moore.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.exists_isCountryman"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CountrymanExistence.lean"
+      sorry_count: 0
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.exists_isCountryman_isAleph1Dense"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Witnesses.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
