@@ -68,9 +68,9 @@ variable {A : Type u} [LinearOrder A] {B : Type u} [LinearOrder B]
 
 private theorem iff : NoBad A ↔ Order.IsAronszajnLine A ∨ Countable A := by
   rw [isAronszajnLine_or_countable_iff.{u, u}]
-  refine ⟨fun h ↦ ⟨?_, ?_, h.3⟩, fun h ↦ ⟨?_, ?_, h.2.2⟩⟩
-  · exact not_nonempty_iff.mp h.1
-  · exact not_nonempty_iff.mp h.2
+  refine ⟨fun h ↦ ⟨?_, ?_, h.countable_of_emb_real⟩, fun h ↦ ⟨?_, ?_, h.2.2⟩⟩
+  · exact not_nonempty_iff.mp h.not_emb_omega1
+  · exact not_nonempty_iff.mp h.not_emb_omega1_dual
   · exact fun ⟨f⟩ ↦ h.1.false f
   · exact fun ⟨f⟩ ↦ h.2.1.false f
 
@@ -127,11 +127,11 @@ private theorem not_emb_omega1_sigma (hI : ¬ Emb Omega1.{u} I)
     obtain ⟨t, -, ht⟩ := this
     apply hA (π t)
     exact Emb.trans (nonempty_omega1_orderEmbedding_of_not_countable _ ht) (Emb.ofStrictMono
-      (fun b ↦ sget (π t) (f b.1) b.2) fun b b' hbb' ↦
-        sget_lt _ _ (f.lt_iff_lt.mpr (show b.1 < b'.1 from hbb')))
+      (fun b ↦ sget (π t) (f b.val) b.property) fun b b' hbb' ↦
+        sget_lt _ _ (f.lt_iff_lt.mpr (show b.val < b'.val from hbb')))
   · apply hI
     exact Emb.trans (nonempty_omega1_orderEmbedding_of_not_countable T hT)
-      (Emb.ofStrictMono (fun a ↦ π a.1) fun a b hab ↦ b.2 a.1 hab)
+      (Emb.ofStrictMono (fun a ↦ π a.val) fun a b hab ↦ b.property a.val hab)
 
 /-- No uncountable real type in a lexicographic sum of orders without one, over an index
 without one. -/
@@ -141,7 +141,7 @@ private theorem countable_of_emb_real_sigma (hI : ∀ S : Set I, Emb S ℝ → S
   obtain ⟨g⟩ := hS
   let π : (Σₗ i, A i) → I := fun p ↦ (ofLex p).1
   let X : Set I := π '' S
-  have hs : ∀ x : X, ∃ p ∈ S, π p = x := fun x ↦ x.2
+  have hs : ∀ x : X, ∃ p ∈ S, π p = x := fun x ↦ x.property
   choose s hsS hsπ using hs
   have hX : X.Countable := hI X (Emb.ofStrictMono (fun x ↦ g ⟨s x, hsS x⟩) fun x x' hxx' ↦ by
     apply g.lt_iff_lt.mpr
@@ -151,8 +151,8 @@ private theorem countable_of_emb_real_sigma (hI : ∀ S : Set I, Emb S ℝ → S
     rw [hsπ x, hsπ x']
     exact hxx')
   have hT : ∀ x : I, ({a : A x | toLex (⟨x, a⟩ : Σ i, A i) ∈ S} : Set (A x)).Countable :=
-    fun x ↦ hA x _ (Emb.ofStrictMono (fun a ↦ g ⟨toLex ⟨x, a.1⟩, a.2⟩) fun a a' haa' ↦
-      g.lt_iff_lt.mpr (show toLex (⟨x, a.1⟩ : Σ i, A i) < toLex ⟨x, a'.1⟩ from
+    fun x ↦ hA x _ (Emb.ofStrictMono (fun a ↦ g ⟨toLex ⟨x, a.val⟩, a.property⟩) fun a a' haa' ↦
+      g.lt_iff_lt.mpr (show toLex (⟨x, a.val⟩ : Σ i, A i) < toLex ⟨x, a'.val⟩ from
         Sigma.Lex.right _ _ haa'))
   refine (hX.biUnion fun x _ ↦ (hT x).image fun a ↦ toLex (⟨x, a⟩ : Σ i, A i)).mono
     fun p hp ↦ ?_

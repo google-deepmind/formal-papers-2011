@@ -262,11 +262,11 @@ theorem exists_countable_dense_of_real {L : Type*} [LinearOrder L] {S : Set L} (
     ∃ Q ⊆ S, Q.Countable ∧ ∀ s ∈ S, ∀ s' ∈ S, ∀ w ∈ S, s < w → w < s' →
       ∃ q ∈ Q, s < q ∧ q < s' := by
   have hsel : ∀ pr : {pr : ℚ × ℚ // ∃ w : S, (pr.1 : ℝ) < φ w ∧ φ w < pr.2},
-      ∃ w : S, (pr.1.1 : ℝ) < φ w ∧ φ w < pr.1.2 := fun pr ↦ pr.2
+      ∃ w : S, (pr.val.1 : ℝ) < φ w ∧ φ w < pr.val.2 := fun pr ↦ pr.property
   choose sel hsel using hsel
-  refine ⟨range fun pr ↦ (sel pr).1, ?_, countable_range _, fun s hs s' hs' w hw h1 h2 ↦ ?_⟩
+  refine ⟨range fun pr ↦ (sel pr).val, ?_, countable_range _, fun s hs s' hs' w hw h1 h2 ↦ ?_⟩
   · rintro _ ⟨pr, rfl⟩
-    exact (sel pr).2
+    exact (sel pr).property
   have h1' : φ ⟨s, hs⟩ < φ ⟨w, hw⟩ := φ.strictMono h1
   have h2' : φ ⟨w, hw⟩ < φ ⟨s', hs'⟩ := φ.strictMono h2
   obtain ⟨p, hp1, hp2⟩ := exists_rat_btwn h1'
@@ -274,7 +274,7 @@ theorem exists_countable_dense_of_real {L : Type*} [LinearOrder L] {S : Set L} (
   let pr : {pr : ℚ × ℚ // ∃ w : S, (pr.1 : ℝ) < φ w ∧ φ w < pr.2} :=
     ⟨(p, r), ⟨w, hw⟩, hp2, hr1⟩
   obtain ⟨hq1, hq2⟩ := hsel pr
-  refine ⟨(sel pr).1, ⟨pr, rfl⟩, ?_, ?_⟩
+  refine ⟨(sel pr).val, ⟨pr, rfl⟩, ?_, ?_⟩
   · exact φ.lt_iff_lt.mp (hp1.trans hq1)
   · exact φ.lt_iff_lt.mp (hq2.trans hr2)
 
@@ -282,19 +282,19 @@ theorem exists_countable_dense_of_real {L : Type*} [LinearOrder L] {S : Set L} (
 theorem countable_setOf_immSucc {L : Type*} [LinearOrder L] {S : Set L} (φ : S ↪o ℝ) :
     {s ∈ S | ∃ s' ∈ S, s < s' ∧ ∀ w ∈ S, ¬ (s < w ∧ w < s')}.Countable := by
   set J := {s ∈ S | ∃ s' ∈ S, s < s' ∧ ∀ w ∈ S, ¬ (s < w ∧ w < s')}
-  choose nx hnxS hnx hgap using fun s : J ↦ s.2.2
-  have hrat : ∀ s : J, ∃ q : ℚ, φ ⟨s.1, s.2.1⟩ < q ∧ (q : ℝ) < φ ⟨nx s, hnxS s⟩ :=
+  choose nx hnxS hnx hgap using fun s : J ↦ s.property.2
+  have hrat : ∀ s : J, ∃ q : ℚ, φ ⟨s.val, s.property.1⟩ < q ∧ (q : ℝ) < φ ⟨nx s, hnxS s⟩ :=
     fun s ↦ exists_rat_btwn (φ.strictMono (hnx s))
   choose r hr1 hr2 using hrat
-  have key : ∀ s t : J, s.1 < t.1 → r s < r t := by
+  have key : ∀ s t : J, s.val < t.val → r s < r t := by
     intro s t hst
-    have hle : nx s ≤ t.1 := not_lt.mp fun h ↦ hgap s t.1 t.2.1 ⟨hst, h⟩
-    have h1 : φ ⟨nx s, hnxS s⟩ ≤ φ ⟨t.1, t.2.1⟩ := φ.le_iff_le.mpr hle
+    have hle : nx s ≤ t.val := not_lt.mp fun h ↦ hgap s t.val t.property.1 ⟨hst, h⟩
+    have h1 : φ ⟨nx s, hnxS s⟩ ≤ φ ⟨t.val, t.property.1⟩ := φ.le_iff_le.mpr hle
     exact_mod_cast (hr2 s).trans_le (h1.trans (hr1 t).le)
   have hinj : Injective r := by
     intro s t h
     by_contra hne
-    rcases lt_or_gt_of_ne (fun e : s.1 = t.1 ↦ hne (Subtype.ext e)) with h' | h'
+    rcases lt_or_gt_of_ne (fun e : s.val = t.val ↦ hne (Subtype.ext e)) with h' | h'
     · exact (key s t h').ne h
     · exact (key t s h').ne h.symm
   exact countable_coe_iff.mp hinj.countable
@@ -406,13 +406,13 @@ theorem exists_antichain (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardin
       refine hT.countable_of_isChain _ ?_ ((isTreeChain_iff.mp hC).image_of_map_rel
         (· ≤ ·) (· ≤ ·) Subtype.val fun _ _ h ↦ h)
       rintro _ ⟨x, -, rfl⟩
-      exact hZT x.2
+      exact hZT x.property
     exact (hc.preimage Subtype.val_injective).mono (subset_preimage_image _ _)
   · by_contra hAc
     refine h (Subtype.val '' A) ?_ (fun hc ↦ hAc ?_)
       ((isTreeAntichain_iff.mp hA).image _ fun _ _ h ↦ h)
     · rintro _ ⟨x, -, rfl⟩
-      exact x.2
+      exact x.property
     · exact (hc.preimage Subtype.val_injective).mono (subset_preimage_image _ _)
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ

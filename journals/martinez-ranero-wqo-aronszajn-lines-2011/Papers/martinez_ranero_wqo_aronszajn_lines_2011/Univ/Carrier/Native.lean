@@ -59,11 +59,11 @@ noncomputable def encSet : ZFSet.{u} :=
 
 /-- The ZFSet coding the order: the pairs `⟨⌜q⌝, ⌜p⌝⟩` with `q ≤ p`. -/
 noncomputable def encLe : ZFSet.{u} :=
-  ZFSet.range fun x : {qp : P × P // qp.1 ≤ qp.2} ↦ pair (enc x.1.1) (enc x.1.2)
+  ZFSet.range fun x : {qp : P × P // qp.1 ≤ qp.2} ↦ pair (enc x.val.1) (enc x.val.2)
 
 /-- The code `{⌜d⌝ | d ∈ D}` of a set of conditions. -/
 noncomputable def encCode (D : Set P) : ZFSet.{u} :=
-  ZFSet.range fun d : D ↦ enc d.1
+  ZFSet.range fun d : D ↦ enc d.val
 
 variable {enc}
 

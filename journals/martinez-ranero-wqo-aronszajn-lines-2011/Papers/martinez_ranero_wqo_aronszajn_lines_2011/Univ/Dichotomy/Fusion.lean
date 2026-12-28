@@ -120,17 +120,17 @@ theorem seqP_x_eq (hzero : ∀ P, (split P (MooreZeta.zero C)).x = P.x) (f : ℕ
 a stage from which `f` is zero (chosen from the definition of `MooreEta C`). By `phi_eq`, any
 such stage gives the same point. -/
 noncomputable def phi (f : MooreEta C) : A :=
-  (seqP split P0 (ofLex f.1) (Classical.choose f.2)).x
+  (seqP split P0 (ofLex f.val) (Classical.choose f.property)).x
 
 /-- Under (S3), `phi split P0 f` is the point of the fusion sequence at any stage `M` from which
 `f` is zero. -/
 theorem phi_eq (hzero : ∀ P, (split P (MooreZeta.zero C)).x = P.x) (f : MooreEta C) {M : ℕ}
-    (hM : ∀ n, M ≤ n → ofLex f.1 n = MooreZeta.zero C) :
-    phi split P0 f = (seqP split P0 (ofLex f.1) M).x := by
-  have hN := Classical.choose_spec f.2
+    (hM : ∀ n, M ≤ n → ofLex f.val n = MooreZeta.zero C) :
+    phi split P0 f = (seqP split P0 (ofLex f.val) M).x := by
+  have hN := Classical.choose_spec f.property
   unfold phi
-  rw [← seqP_x_eq split P0 hzero _ hN (max (Classical.choose f.2) M) (le_max_left _ _),
-    seqP_x_eq split P0 hzero _ hM (max (Classical.choose f.2) M) (le_max_right _ _)]
+  rw [← seqP_x_eq split P0 hzero _ hN (max (Classical.choose f.property) M) (le_max_left _ _),
+    seqP_x_eq split P0 hzero _ hM (max (Classical.choose f.property) M) (le_max_right _ _)]
 
 /-- **Fusion lemma** (ZFC). For a splitting operation with (S1), (S2), (S3), the fusion map
 `phi split P0 : η_C → A` is strictly increasing. -/
@@ -140,20 +140,21 @@ theorem phi_strictMono [LinearOrder C] (hsub : ∀ P z, (split P z).J ⊆ P.J)
     StrictMono (phi split P0) := by
   intro f g hfg
   obtain ⟨i, hi, hlt⟩ := MooreEta.lt_iff.mp hfg
-  obtain ⟨Nf, hNf⟩ := f.2
-  obtain ⟨Ng, hNg⟩ := g.2
+  obtain ⟨Nf, hNf⟩ := f.property
+  obtain ⟨Ng, hNg⟩ := g.property
   set M := max (max Nf Ng) (i + 1)
-  have hMf : ∀ n, M ≤ n → ofLex f.1 n = MooreZeta.zero C := fun n hn ↦
+  have hMf : ∀ n, M ≤ n → ofLex f.val n = MooreZeta.zero C := fun n hn ↦
     hNf n ((le_max_left _ _).trans ((le_max_left _ _).trans hn))
-  have hMg : ∀ n, M ≤ n → ofLex g.1 n = MooreZeta.zero C := fun n hn ↦
+  have hMg : ∀ n, M ≤ n → ofLex g.val n = MooreZeta.zero C := fun n hn ↦
     hNg n ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
   rw [phi_eq split P0 hzero f hMf, phi_eq split P0 hzero g hMg]
   have hiM : i + 1 ≤ M := le_max_right _ _
-  have h1 := seqP_anti split P0 hsub (ofLex f.1) M hiM (seqP split P0 (ofLex f.1) M).mem
-  have h2 := seqP_anti split P0 hsub (ofLex g.1) M hiM (seqP split P0 (ofLex g.1) M).mem
-  have hc : seqP split P0 (ofLex f.1) i = seqP split P0 (ofLex g.1) i := seqP_congr split P0 i hi
-  change _ ∈ (split (seqP split P0 (ofLex f.1) i) (ofLex f.1 i)).J at h1
-  change _ ∈ (split (seqP split P0 (ofLex g.1) i) (ofLex g.1 i)).J at h2
+  have h1 := seqP_anti split P0 hsub (ofLex f.val) M hiM (seqP split P0 (ofLex f.val) M).mem
+  have h2 := seqP_anti split P0 hsub (ofLex g.val) M hiM (seqP split P0 (ofLex g.val) M).mem
+  have hc : seqP split P0 (ofLex f.val) i = seqP split P0 (ofLex g.val) i :=
+    seqP_congr split P0 i hi
+  change _ ∈ (split (seqP split P0 (ofLex f.val) i) (ofLex f.val i)).J at h1
+  change _ ∈ (split (seqP split P0 (ofLex g.val) i) (ofLex g.val i)).J at h2
   rw [hc] at h1
   exact hord _ _ _ hlt _ h1 _ h2
 

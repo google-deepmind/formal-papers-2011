@@ -169,31 +169,33 @@ theorem nT_of_thin_relCat (hPFA : Forcing.ProperForcingAxiom.{u}) (hTh : ThinStm
     intro y hy
     exact ⟨toLexSet.mk y (hYXT.trans (hXT.trans hZT_sub) hy), hy, rfl⟩
   obtain ⟨h⟩ := mooreMinimality hMA _ isCountryman_cohTree Y' hY'unc
-  have hne_of : ∀ z z' : Y', z ≠ z' → z.1.node ≠ z'.1.node := fun z z' hzz' h ↦
+  have hne_of : ∀ z z' : Y', z ≠ z' → z.val.node ≠ z'.val.node := fun z z' hzz' h ↦
     hzz' (Subtype.ext (toLexSet.ext h))
   rcases hYK with hsub | hdisj
   · -- every pair agrees: `g : (Y, lex) ↪o A`
-    have hg : StrictMono fun z : Y' ↦ af (xf z.1.node) := by
+    have hg : StrictMono fun z : Y' ↦ af (xf z.val.node) := by
       intro z z' hzz'
       have hne := hne_of z z' hzz'.ne
-      have hA' := (hagr _ z.2 _ z'.2 hne).mp (hsub (hmeet _ z.2 _ z'.2 hne))
+      have hA' :=
+        (hagr _ z.property _ z'.property hne).mp (hsub (hmeet _ z.property _ z'.property hne))
       unfold Agr at hA'
-      rw [key _ z.2 _ z'.2 hne, hA', hxfF _ z.2, hxfF _ z'.2]
+      rw [key _ z.property _ z'.property hne, hA', hxfF _ z.property, hxfF _ z'.property]
       exact hzz'
     exact Or.inl ⟨h.trans (OrderEmbedding.ofStrictMono _ hg)⟩
   · -- every pair disagrees: `g : (Y, lex)ᵒᵈ ↪o A`
-    have hg : StrictMono fun z : Y'ᵒᵈ ↦ af (xf (OrderDual.ofDual z).1.node) := by
+    have hg : StrictMono fun z : Y'ᵒᵈ ↦ af (xf (OrderDual.ofDual z).val.node) := by
       intro z z' hzz'
       have hlt : OrderDual.ofDual z' < OrderDual.ofDual z := hzz'
       have hne := hne_of _ _ hlt.ne'
-      have hnA := fun hA' ↦ disjoint_left.mp hdisj (hmeet _ (OrderDual.ofDual z).2 _
-        (OrderDual.ofDual z').2 hne) ((hagr _ (OrderDual.ofDual z).2 _ (OrderDual.ofDual z').2
+      have hnA := fun hA' ↦ disjoint_left.mp hdisj (hmeet _ (OrderDual.ofDual z).property _
+        (OrderDual.ofDual z').property hne)
+        ((hagr _ (OrderDual.ofDual z).property _ (OrderDual.ofDual z').property
           hne).mpr hA')
       unfold Agr at hnA
-      rw [key _ (OrderDual.ofDual z).2 _ (OrderDual.ofDual z').2 hne]
-      rw [hxfF _ (OrderDual.ofDual z).2, hxfF _ (OrderDual.ofDual z').2] at hnA
-      have hlex : toEndExtensionLex (OrderDual.ofDual z').1.node <
-          toEndExtensionLex (OrderDual.ofDual z).1.node := hlt
+      rw [key _ (OrderDual.ofDual z).property _ (OrderDual.ofDual z').property hne]
+      rw [hxfF _ (OrderDual.ofDual z).property, hxfF _ (OrderDual.ofDual z').property] at hnA
+      have hlex : toEndExtensionLex (OrderDual.ofDual z').val.node <
+          toEndExtensionLex (OrderDual.ofDual z).val.node := hlt
       by_contra hP
       exact hnA (iff_of_false hP (not_lt.mpr hlex.le))
     exact Or.inr ⟨h.dual.trans (OrderEmbedding.ofStrictMono _ hg)⟩

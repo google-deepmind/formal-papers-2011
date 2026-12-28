@@ -65,19 +65,19 @@ def IsRelDense (M : Set L) : Prop :=
 theorem IsRelDense.isAleph1Dense {M : Set L} (h : IsRelDense M) : IsAleph1Dense M := by
   refine ⟨⟨fun hc ↦ h.1 (countable_coe_iff.mp hc)⟩, fun a b hab hc ↦ ?_, fun b hc ↦ ?_,
     fun a hc ↦ ?_⟩
-  · refine h.2.1 a.1 a.2 b.1 b.2 hab ((hc.image Subtype.val).mono ?_)
+  · refine h.2.1 a.val a.property b.val b.property hab ((hc.image Subtype.val).mono ?_)
     rintro x ⟨hxM, hx⟩
     exact ⟨⟨x, hxM⟩, hx, rfl⟩
-  · refine h.2.2.1 b.1 b.2 ((hc.image Subtype.val).mono ?_)
+  · refine h.2.2.1 b.val b.property ((hc.image Subtype.val).mono ?_)
     rintro x ⟨hxM, hx⟩
     exact ⟨⟨x, hxM⟩, hx, rfl⟩
-  · refine h.2.2.2 a.1 a.2 ((hc.image Subtype.val).mono ?_)
+  · refine h.2.2.2 a.val a.property ((hc.image Subtype.val).mono ?_)
     rintro x ⟨hxM, hx⟩
     exact ⟨⟨x, hxM⟩, hx, rfl⟩
 
 theorem nonempty_of_not_countable_set {α : Type*} {s : Set α} (h : ¬ s.Countable) :
     s.Nonempty :=
-  nonempty_iff_ne_empty.mpr fun he ↦ h (he ▸ countable_empty)
+  ne_empty_iff_nonempty.mp fun he ↦ h (he ▸ countable_empty)
 
 /-! ### F6.1: the relation `≈` -/
 
@@ -264,7 +264,7 @@ theorem exists_isBlock (hL : Order.IsAronszajnLine L) {C : Set L} (hC : ¬ C.Cou
   obtain ⟨e⟩ := IsAronszajnLine.nonempty_rat_orderEmbedding (IsAronszajnLine.subtype hL C hC)
   refine ⟨range fun q ↦ (e q : L), ?_, countable_range _, ⟨_, 0, rfl⟩, ?_, ?_⟩
   · rintro _ ⟨q, rfl⟩
-    exact (e q).2
+    exact (e q).property
   · rintro _ ⟨q, rfl⟩
     exact ⟨_, ⟨q - 1, rfl⟩, e.strictMono (sub_one_lt q)⟩
   · rintro _ ⟨q, rfl⟩
@@ -314,10 +314,10 @@ variable {α : Type u}
 /-- The recursion `S_η = ⋃_{ζ<η} F(S_ζ)` along `ω₁` (GF6 F6.4; the pattern of the private
 definition `ALineBasic.closeSeq`). -/
 noncomputable def stage (F : Set α → Set α) : Omega1.{u} → Set α :=
-  (wellFounded_lt (α := Omega1.{u})).fix fun η IH ↦ ⋃ ζ : Iio η, F (IH ζ.1 ζ.2)
+  (wellFounded_lt (α := Omega1.{u})).fix fun η IH ↦ ⋃ ζ : Iio η, F (IH ζ.val ζ.property)
 
 theorem stage_eq (F : Set α → Set α) (η : Omega1.{u}) :
-    stage F η = ⋃ ζ : Iio η, F (stage F ζ.1) :=
+    stage F η = ⋃ ζ : Iio η, F (stage F ζ.val) :=
   (wellFounded_lt (α := Omega1.{u})).fix_eq _ η
 
 theorem step_stage_subset {F : Set α → Set α} {ζ η : Omega1.{u}} (h : ζ < η) :
@@ -330,7 +330,7 @@ theorem stage_mono (F : Set α → Set α) : Monotone (stage F) := by
   intro ζ η h x hx
   rw [stage_eq] at hx ⊢
   obtain ⟨θ, hθ⟩ := mem_iUnion.mp hx
-  exact mem_iUnion.mpr ⟨⟨θ.1, lt_of_lt_of_le θ.2 h⟩, hθ⟩
+  exact mem_iUnion.mpr ⟨⟨θ.val, lt_of_lt_of_le θ.property h⟩, hθ⟩
 
 /-- F6.4(a): if `F` maps countable sets to countable sets, then every stage `S_η` is countable. -/
 theorem stage_countable {F : Set α → Set α} (hF : ∀ Z, Z.Countable → (F Z).Countable)
@@ -339,14 +339,14 @@ theorem stage_countable {F : Set α → Set α} (hF : ∀ Z, Z.Countable → (F 
   | _ η ih =>
     rw [stage_eq]
     have : Countable (Iio η) := (Omega1.countable_Iio η).to_subtype
-    exact countable_iUnion fun ζ ↦ hF _ (ih ζ.1 ζ.2)
+    exact countable_iUnion fun ζ ↦ hF _ (ih ζ.val ζ.property)
 
 theorem stage_subset {F : Set α → Set α} {M : Set α} (hF : ∀ Z ⊆ M, F Z ⊆ M)
     (η : Omega1.{u}) : stage F η ⊆ M := by
   induction η using WellFoundedLT.induction with
   | _ η ih =>
     rw [stage_eq]
-    exact iUnion_subset fun ζ ↦ hF _ (ih ζ.1 ζ.2)
+    exact iUnion_subset fun ζ ↦ hF _ (ih ζ.val ζ.property)
 
 /-- F6.4(d): continuity at limits. -/
 theorem stage_limit {F : Set α → Set α} {l : Omega1.{u}} (hl : IsSuccLimit l) :
@@ -355,7 +355,7 @@ theorem stage_limit {F : Set α → Set α} {l : Omega1.{u}} (hl : IsSuccLimit l
   · intro x hx
     rw [stage_eq] at hx
     obtain ⟨ζ, hζ⟩ := mem_iUnion.mp hx
-    exact mem_iUnion₂.mpr ⟨succ ζ.1, hl.succ_lt ζ.2, step_stage_subset (lt_succ ζ.1) hζ⟩
+    exact mem_iUnion₂.mpr ⟨succ ζ.val, hl.succ_lt ζ.property, step_stage_subset (lt_succ ζ.val) hζ⟩
   · exact iUnion₂_subset fun ξ hξ ↦ stage_mono F hξ.le
 
 /-- F6.4(f), first half: a point of `S_η` was added at some stage `θ < η`. -/
@@ -365,10 +365,10 @@ theorem exists_lt_of_mem_stage {F : Set α → Set α} {η : Omega1.{u}} {y : α
   | _ η ih =>
     rw [stage_eq] at hy
     obtain ⟨ζ, hζ⟩ := mem_iUnion.mp hy
-    by_cases h : y ∈ stage F ζ.1
-    · obtain ⟨θ, hθ, h1, h2⟩ := ih ζ.1 ζ.2 h
-      exact ⟨θ, lt_trans hθ ζ.2, h1, h2⟩
-    · exact ⟨ζ.1, ζ.2, hζ, h⟩
+    by_cases h : y ∈ stage F ζ.val
+    · obtain ⟨θ, hθ, h1, h2⟩ := ih ζ.val ζ.property h
+      exact ⟨θ, lt_trans hθ ζ.property, h1, h2⟩
+    · exact ⟨ζ.val, ζ.property, hζ, h⟩
 
 end Stage
 
@@ -402,16 +402,16 @@ theorem exists_cellBlock_of_not_mem {M : Set L} {ξ : Omega1.{u}} {y : L} (hy : 
 /-- In `↥S`, the interval between two points of one cell of `S_θ` misses `S_ξ` for `ξ ≤ θ` (the
 convexity step of GF6 F6.5). -/
 theorem uIcc_subset_compl_stage {M : Set L} {θ ξ : Omega1.{u}} (hξθ : ξ ≤ θ) {I : Set L}
-    {a b : nsSet M} (ha : a.1 ∈ cutCell M (stage (growStep M) θ) I)
-    (hb : b.1 ∈ cutCell M (stage (growStep M) θ) I) :
+    {a b : nsSet M} (ha : a.val ∈ cutCell M (stage (growStep M) θ) I)
+    (hb : b.val ∈ cutCell M (stage (growStep M) θ) I) :
     uIcc a b ⊆ (Subtype.val ⁻¹' stage (growStep M) ξ)ᶜ := by
   intro w hw hwξ
-  have hw' : w.1 ∈ cutCell M (stage (growStep M) θ) I := by
+  have hw' : w.val ∈ cutCell M (stage (growStep M) θ) I := by
     rcases le_total a b with hab | hab
     · rw [uIcc_of_le hab] at hw
-      exact mem_cutCell_of_le_of_le ha hb (nsSet_subset M w.2) hw.1 hw.2
+      exact mem_cutCell_of_le_of_le ha hb (nsSet_subset M w.property) hw.1 hw.2
     · rw [uIcc_of_ge hab] at hw
-      exact mem_cutCell_of_le_of_le hb ha (nsSet_subset M w.2) hw.1 hw.2
+      exact mem_cutCell_of_le_of_le hb ha (nsSet_subset M w.property) hw.1 hw.2
   exact hw'.2.1 (stage_mono _ hξθ hwξ)
 
 /-- **F6.5** (GF6 §3.1): `S = ⋃_η S_η` is non-stationary, with the filtration `D_ξ = S_ξ`
@@ -423,11 +423,11 @@ theorem isNonStationary_nsSet (hL : Order.IsAronszajnLine L) (M : Set L) :
     fun ζ η h ↦ preimage_mono (stage_mono _ h), fun l hl ↦ ?_, ?_, fun ξ x _ ↦ ⟨?_, ?_⟩⟩
   · simp only [stage_limit (F := growStep M) hl, preimage_iUnion₂]
   · refine eq_univ_of_forall fun x ↦ ?_
-    obtain ⟨η, hη⟩ := mem_iUnion.mp x.2
+    obtain ⟨η, hη⟩ := mem_iUnion.mp x.property
     exact mem_iUnion.mpr ⟨η, hη⟩
   · rintro ⟨m, hmC, hmin⟩
-    have hm : m.1 ∉ stage (growStep M) ξ := ordConnectedComponent_subset hmC
-    obtain ⟨θ, hξθ, I, hI⟩ := exists_cellBlock_of_not_mem m.2 hm
+    have hm : m.val ∉ stage (growStep M) ξ := ordConnectedComponent_subset hmC
+    obtain ⟨θ, hξθ, I, hI⟩ := exists_cellBlock_of_not_mem m.property hm
     obtain ⟨y, hyB, hym⟩ := (cellBlock_spec _).2.2.1 _ hI
     have hyS : y ∈ nsSet M := mem_nsSet_of_mem_cellBlock hyB
     have hyC : (⟨y, hyS⟩ : nsSet M) ∈
@@ -436,8 +436,8 @@ theorem isNonStationary_nsSet (hL : Order.IsAronszajnLine L) (M : Set L) :
         (uIcc_subset_compl_stage hξθ (cellBlock_subset _ hI) (cellBlock_subset _ hyB)))
     exact (not_le.mpr (show (⟨y, hyS⟩ : nsSet M) < m from hym)) (hmin hyC)
   · rintro ⟨m, hmC, hmax⟩
-    have hm : m.1 ∉ stage (growStep M) ξ := ordConnectedComponent_subset hmC
-    obtain ⟨θ, hξθ, I, hI⟩ := exists_cellBlock_of_not_mem m.2 hm
+    have hm : m.val ∉ stage (growStep M) ξ := ordConnectedComponent_subset hmC
+    obtain ⟨θ, hξθ, I, hI⟩ := exists_cellBlock_of_not_mem m.property hm
     obtain ⟨y, hyB, hmy⟩ := (cellBlock_spec _).2.2.2 _ hI
     have hyS : y ∈ nsSet M := mem_nsSet_of_mem_cellBlock hyB
     have hyC : (⟨y, hyS⟩ : nsSet M) ∈
@@ -460,8 +460,8 @@ theorem not_countable_nsSet_inter (hL : Order.IsAronszajnLine L) (M : Set L) {J 
     (hconf : ∀ η, η0 ≤ η → ∀ I x x', x ∈ cutCell M (stage (growStep M) η) I →
       x' ∈ cutCell M (stage (growStep M) η) I → x ∈ J → x' ∈ J) :
     ¬ (nsSet M ∩ J).Countable := by
-  have hstep : ∀ η : Ici η0, ∃ p, p ∈ nsSet M ∩ J ∧ p ∉ stage (growStep M) η.1 ∧
-      p ∈ stage (growStep M) (succ η.1) := by
+  have hstep : ∀ η : Ici η0, ∃ p, p ∈ nsSet M ∩ J ∧ p ∉ stage (growStep M) η.val ∧
+      p ∈ stage (growStep M) (succ η.val) := by
     rintro ⟨η, hη⟩
     have hZ := stage_growStep_countable hL M η
     set Z := stage (growStep M) η with hZdef
@@ -488,9 +488,9 @@ theorem not_countable_nsSet_inter (hL : Order.IsAronszajnLine L) (M : Set L) {J 
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hlt
     · exact (hp η').2.1
-        (h ▸ stage_mono _ (succ_le_of_lt (show η.1 < η'.1 from hlt)) (hp η).2.2)
+        (h ▸ stage_mono _ (succ_le_of_lt (show η.val < η'.val from hlt)) (hp η).2.2)
     · exact (hp η).2.1
-        (h.symm ▸ stage_mono _ (succ_le_of_lt (show η'.1 < η.1 from hlt)) (hp η').2.2)
+        (h.symm ▸ stage_mono _ (succ_le_of_lt (show η'.val < η.val from hlt)) (hp η').2.2)
   intro hc
   have : Countable ↥(nsSet M ∩ J) := hc.to_subtype
   have hc' : Countable (Ici η0) :=

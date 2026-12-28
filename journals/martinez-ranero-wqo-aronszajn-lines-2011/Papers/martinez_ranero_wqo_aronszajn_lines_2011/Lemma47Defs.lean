@@ -124,11 +124,11 @@ private theorem real_of_emb {I : Type u} [LinearOrder I]
     ∀ S : Set I, Emb S ℝ → S.Countable := by
   intro S ⟨g⟩
   have hT : (f '' S).Countable := by
-    refine hreal _ (Emb.ofStrictMono (fun t : f '' S ↦ g ⟨Classical.choose t.2,
-      (Classical.choose_spec t.2).1⟩) fun t t' htt' ↦ g.strictMono ?_)
-    change Classical.choose t.2 < Classical.choose t'.2
-    have h1 := (Classical.choose_spec t.2).2
-    have h2 := (Classical.choose_spec t'.2).2
+    refine hreal _ (Emb.ofStrictMono (fun t : f '' S ↦ g ⟨Classical.choose t.property,
+      (Classical.choose_spec t.property).1⟩) fun t t' htt' ↦ g.strictMono ?_)
+    change Classical.choose t.property < Classical.choose t'.property
+    have h1 := (Classical.choose_spec t.property).2
+    have h2 := (Classical.choose_spec t'.property).2
     rw [← f.lt_iff_lt, h1, h2]
     exact htt'
   exact (hT.preimage f.injective).mono (Set.subset_preimage_image f S)
@@ -199,10 +199,10 @@ abbrev Lab (α : Ordinal.{u}) : Type u := Option (Bool × α.ToType)
 
 /-- The ordinal `< α` coded by `x : α.ToType`. -/
 noncomputable def ordOf {α : Ordinal.{u}} (x : α.ToType) : Ordinal.{u} :=
-  (ToType.mk.symm x).1
+  (ToType.mk.symm x).val
 
 /-- The ordinal coded by `x : α.ToType` is `< α`. -/
-theorem ordOf_lt {α : Ordinal.{u}} (x : α.ToType) : ordOf x < α := (ToType.mk.symm x).2
+theorem ordOf_lt {α : Ordinal.{u}} (x : α.ToType) : ordOf x < α := (ToType.mk.symm x).property
 
 /-- The code of `ξ < α` in `α.ToType`. -/
 noncomputable def toLab {α : Ordinal.{u}} (ξ : Ordinal.{u}) (h : ξ < α) : α.ToType :=
@@ -216,7 +216,7 @@ noncomputable def toLab {α : Ordinal.{u}} (ξ : Ordinal.{u}) (h : ξ < α) : α
 private theorem mk_lab_le {α : Ordinal.{u}} (hα : α.card ≤ ℵ₁) : #(Lab α) ≤ ℵ₁ := by
   rw [mk_option, mk_prod, mk_toType, Cardinal.lift_uzero]
   have h2 : lift.{u} #Bool ≤ ℵ₁ :=
-    (lift_lt_aleph0.mpr (lt_aleph0_of_finite Bool)).le.trans aleph0_lt_aleph_one.le
+    (lift_lt_aleph0.mpr (mk_lt_aleph0 Bool)).le.trans aleph0_lt_aleph_one.le
   calc _ ≤ max (max (lift.{u} #Bool * α.card) 1) ℵ₀ := add_le_max _ _
     _ ≤ ℵ₁ := by
       refine max_le (max_le ((mul_le_max _ _).trans (max_le (max_le h2 hα)
@@ -490,12 +490,12 @@ theorem cs_of_regroup {I : Type u} [LinearOrder I] (hreal : ∀ S : Set I, Emb S
   have hπ' : Monotone π' := fun a b h ↦ hπ h
   have : Countable (Set.range π) := hrange.to_subtype
   refine ⟨LinOrd.of (ULift.{u} (Set.range π)), inferInstance,
-    fun r ↦ LinOrd.of (Σₗ i : {i // π' i = r}, A i.1), fun r ↦ ?_, emb_regroup π' hπ' _⟩
+    fun r ↦ LinOrd.of (Σₗ i : {i // π' i = r}, A i.val), fun r ↦ ?_, emb_regroup π' hπ' _⟩
   by_cases hr : ∃ y ∈ Y, π' y = r
   · obtain ⟨y, hy, rfl⟩ := hr
     refine (hYlow y hy).of_emb ?_
-    exact emb_sigma_of_subsingleton (A := fun i : {i // π' i = π' y} ↦ (A i.1 : Type u))
-      ⟨y, rfl⟩ fun i ↦ Subtype.ext (hinj y hy i.1 (congrArg (fun r ↦ r.down.1) i.2))
+    exact emb_sigma_of_subsingleton (A := fun i : {i // π' i = π' y} ↦ (A i.val : Type u))
+      ⟨y, rfl⟩ fun i ↦ Subtype.ext (hinj y hy i.val (congrArg (fun r ↦ r.down.val) i.property))
   · push Not at hr
     exact hS {i | π' i = r} (ordConnected_fiber hπ' r) fun y hy hyS ↦ hr y hy hyS
 

@@ -81,7 +81,8 @@ structure IsLiteralA (A : Type u) [LinearOrder A] : Prop where
 theorem isLiteralA_iff {A : Type u} [LinearOrder A] :
     IsLiteralA A ↔ Order.IsAronszajnLine A ∨ Countable A := by
   rw [isAronszajnLine_or_countable_iff.{u, u}]
-  exact ⟨fun h ↦ ⟨⟨fun f ↦ h.1 ⟨f⟩⟩, ⟨fun f ↦ h.2 ⟨f⟩⟩, h.3⟩,
+  exact ⟨fun h ↦ ⟨⟨fun f ↦ h.not_emb_omega1 ⟨f⟩⟩, ⟨fun f ↦ h.not_emb_omega1_dual ⟨f⟩⟩,
+    h.countable_of_emb_real⟩,
     fun h ↦ ⟨fun ⟨f⟩ ↦ h.1.false f, fun ⟨f⟩ ↦ h.2.1.false f, h.2.2⟩⟩
 
 /-- Aronszajn lines are exactly the uncountable members of the literal class. -/
@@ -102,9 +103,9 @@ theorem IsAronszajnLine.not_emb_countable {A : Type u} [LinearOrder A]
 
 /-- The σ-scattered linear orders are bqo under embeddability (Laver), in the `IsBQO` form. -/
 theorem isBQO_sigmaScattered :
-    IsBQO (fun A B : {L : LinOrd.{u} // PaperLib.Order.IsSigmaScattered L} ↦ Emb A.1 B.1) := by
+    IsBQO (fun A B : {L : LinOrd.{u} // PaperLib.Order.IsSigmaScattered L} ↦ Emb A.val B.val) := by
   have : IsTrans {L : LinOrd.{u} // PaperLib.Order.IsSigmaScattered L}
-      (fun A B ↦ Emb A.1 B.1) := ⟨fun _ _ _ h₁ h₂ ↦ Emb.trans h₁ h₂⟩
+      (fun A B ↦ Emb A.val B.val) := ⟨fun _ _ _ h₁ h₂ ↦ Emb.trans h₁ h₂⟩
   rw [isBQO_iff_isBetterQuasiOrder]
   exact PaperLib.Order.isBetterQuasiOrder_sigmaScattered_embedding
 
@@ -112,15 +113,15 @@ theorem isBQO_sigmaScattered :
 the literal class `𝒜` (countable orders included). The countable members are handled by Laver's
 theorem. -/
 theorem isBQO_literal_of_isBQO
-    (h : IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Emb A.1 B.1)) :
-    IsBQO (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Emb A.1 B.1) := by
+    (h : IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Emb A.val B.val)) :
+    IsBQO (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Emb A.val B.val) := by
   classical
   let σ : {L : LinOrd.{u} // IsLiteralA L} →
       {L : LinOrd.{u} // PaperLib.Order.IsSigmaScattered L} ⊕
         {L : LinOrd.{u} // Order.IsAronszajnLine L} := fun A ↦
-    if hc : Countable A.1 then
-      Sum.inl ⟨A.1, @PaperLib.Order.isSigmaScattered_of_countable _ _ hc⟩
-    else Sum.inr ⟨A.1, isAronszajnLine_iff_isLiteralA.2 ⟨A.2, hc⟩⟩
+    if hc : Countable A.val then
+      Sum.inl ⟨A.val, @PaperLib.Order.isSigmaScattered_of_countable _ _ hc⟩
+    else Sum.inr ⟨A.val, isAronszajnLine_iff_isLiteralA.2 ⟨A.property, hc⟩⟩
   refine IsBQO.of_reflect σ (fun A B hAB ↦ ?_) (IsBQO.sum isBQO_sigmaScattered h)
   simp only [σ] at hAB
   split_ifs at hAB with h1 h2 h2

@@ -172,7 +172,7 @@ variable {α : Type v} [Small.{u} α] {c : α → ZFSet.{u}}
 
 /-- The code `{⌜a⌝ | a ∈ s}` of a set `s ⊆ α` along the code `c`. -/
 noncomputable def imgCode (c : α → ZFSet.{u}) (s : Set α) : ZFSet.{u} :=
-  ZFSet.range fun a : s ↦ c a.1
+  ZFSet.range fun a : s ↦ c a.val
 
 theorem mem_imgCode {s : Set α} {x : ZFSet.{u}} : x ∈ imgCode c s ↔ ∃ a ∈ s, c a = x := by
   rw [imgCode, ZFSet.mem_range]
@@ -193,7 +193,7 @@ theorem imgCode_ordCode_mem_aleph_two (E : Set Omega1.{u}) :
   refine mem_hereditarilyLt_of_subset_of_card_lt isRegular_aleph_two (fun x hx ↦ ?_) ?_
   · obtain ⟨ξ, -, rfl⟩ := mem_imgCode.mp hx
     exact hereditarilyLt_aleph_one_subset_aleph_two (ordCode_mem_aleph_one ξ)
-  · have h := lift_card_range_le (f := fun ξ : E ↦ ordCode ξ.1)
+  · have h := lift_card_range_le (f := fun ξ : E ↦ ordCode ξ.val)
     rw [Cardinal.lift_le] at h
     refine h.trans_lt ((mk_set_le E).trans_lt ?_)
     rw [Cardinal.mk_toType, Cardinal.card_ord]

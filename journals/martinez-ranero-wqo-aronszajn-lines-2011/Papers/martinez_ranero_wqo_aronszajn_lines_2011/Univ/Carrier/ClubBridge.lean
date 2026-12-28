@@ -66,12 +66,12 @@ theorem mem_ofSub {a : Set.CountableSubset (Sub X)} {y : ZFSet.{u}} :
   rw [ofSub, mem_code, mem_map_iff]
   constructor
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨x.2, hx⟩
+    exact ⟨x.property, hx⟩
   · rintro ⟨hy, hya⟩
     exact ⟨_, hya, rfl⟩
 
-theorem val_mem_ofSub {a : Set.CountableSubset (Sub X)} {x : Sub X} : x.1 ∈ ofSub a ↔ x ∈ a :=
-  mem_ofSub.trans ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨x.2, h⟩⟩
+theorem val_mem_ofSub {a : Set.CountableSubset (Sub X)} {x : Sub X} : x.val ∈ ofSub a ↔ x ∈ a :=
+  mem_ofSub.trans ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨x.property, h⟩⟩
 
 theorem ofSub_subset (a : Set.CountableSubset (Sub X)) : ofSub a ⊆ X := fun _ hy ↦
   (mem_ofSub.mp hy).1
@@ -93,11 +93,11 @@ theorem ofSub_injective :
 
 /-- The countable set of members of `X` that lie in a countable ZFSet `P`. -/
 def toSub (P : ZFSet.{u}) (hP : (P : Set ZFSet.{u}).Countable) : Set.CountableSubset (Sub X) :=
-  ⟨{x | x.1 ∈ P}, hP.preimage Subtype.val_injective⟩
+  ⟨{x | x.val ∈ P}, hP.preimage Subtype.val_injective⟩
 
 @[simp]
 theorem mem_toSub {P : ZFSet.{u}} {hP : (P : Set ZFSet.{u}).Countable} {x : Sub X} :
-    x ∈ toSub P hP ↔ x.1 ∈ P :=
+    x ∈ toSub P hP ↔ x.val ∈ P :=
   Iff.rfl
 
 theorem ofSub_toSub {P : ZFSet.{u}} (hPX : P ⊆ X) (hP : (P : Set ZFSet.{u}).Countable) :
@@ -282,7 +282,7 @@ theorem exists_isZFStationary_fiber {S : Set ZFSet.{u}} (hS : IsZFStationary X S
     exact val_mem_ofSub.mp (hF _ ha)
   obtain ⟨x₀, hx₀st⟩ :=
     exists_isStationary_fiber_of_isChoiceRegressiveOn (isZFStationary_iff.mp hS) hreg
-  refine ⟨x₀.1, x₀.2, isZFStationary_iff.mpr (hx₀st.mono fun a ⟨ha, hfx⟩ ↦ ⟨ha, ?_⟩)⟩
+  refine ⟨x₀.val, x₀.property, isZFStationary_iff.mpr (hx₀st.mono fun a ⟨ha, hfx⟩ ↦ ⟨ha, ?_⟩)⟩
   rw [← hfx, hfa a ha]
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Carrier

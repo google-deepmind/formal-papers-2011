@@ -197,11 +197,11 @@ theorem exists_pd1 (hD : BadData tw T c K A B YA YB) (hW : tWit T c ≤ tw.L₀.
     have hcard : hW0fin.toFinset.card = n + 1 := by
       rw [← Set.ncard_eq_toFinset_card W0 hW0fin, hW0card]
     let en := (hW0fin.toFinset.equivFinOfCardEq hcard).symm
-    refine ⟨fun i ↦ (en i).1, ?_⟩
+    refine ⟨fun i ↦ (en i).val, ?_⟩
     ext x
     constructor
     · rintro ⟨i, rfl⟩
-      exact hW0fin.mem_toFinset.mp (en i).2
+      exact hW0fin.mem_toFinset.mp (en i).property
     · intro hx
       exact ⟨en.symm ⟨x, hW0fin.mem_toFinset.mpr hx⟩, by simp⟩
   -- the tuples `y M`

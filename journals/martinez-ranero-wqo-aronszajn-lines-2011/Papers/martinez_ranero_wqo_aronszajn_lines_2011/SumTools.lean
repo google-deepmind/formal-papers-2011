@@ -123,8 +123,8 @@ theorem emb_sigma_of_subsingleton {A : I → Type v} [∀ i, LinearOrder (A i)] 
 /-- **Regrouping** a sum along a monotone map (one half of associativity). -/
 theorem emb_regroup {J : Type w} [LinearOrder J] (π : I → J) (hπ : Monotone π)
     (A : I → Type v) [∀ i, LinearOrder (A i)] :
-    Emb (Σₗ i, A i) (Σₗ j : J, Σₗ i : {i // π i = j}, A i.1) := by
-  let F : ∀ (l : J) (i : I), π i = l → A i → Σₗ j : J, Σₗ k : {k // π k = j}, A k.1 :=
+    Emb (Σₗ i, A i) (Σₗ j : J, Σₗ i : {i // π i = j}, A i.val) := by
+  let F : ∀ (l : J) (i : I), π i = l → A i → Σₗ j : J, Σₗ k : {k // π k = j}, A k.val :=
     fun l i h a ↦ toLex ⟨l, toLex ⟨⟨i, h⟩, a⟩⟩
   have hF : ∀ l l' i (h : π i = l) (h' : π i = l') a, F l i h a = F l' i h' a := by
     intro l l' i h h' a; subst h; subst h'; rfl
@@ -211,12 +211,12 @@ theorem exists_regroup (hreal : ∀ S : Set I, Emb S ℝ → S.Countable) (Y : S
     add_le_add (φmono _ _ (hT h)) (φmono _ _ (hT' h))
   refine ⟨π, hπ, ?_, ?_⟩
   · -- countable range: a set of representatives is a real type
-    let σ : Set.range π → I := fun v ↦ Classical.choose v.2
-    have hσ : ∀ v, π (σ v) = v := fun v ↦ Classical.choose_spec v.2
+    let σ : Set.range π → I := fun v ↦ Classical.choose v.property
+    have hσ : ∀ v, π (σ v) = v := fun v ↦ Classical.choose_spec v.property
     have hR : (Set.range σ).Countable := by
       refine hreal _ (Emb.ofStrictMono (fun r : Set.range σ ↦ π r) fun r r' hrr' ↦ ?_)
-      obtain ⟨v, hv⟩ := r.2
-      obtain ⟨v', hv'⟩ := r'.2
+      obtain ⟨v, hv⟩ := r.property
+      obtain ⟨v', hv'⟩ := r'.property
       refine lt_of_le_of_ne (hπ hrr'.le) fun heq ↦ ?_
       have : v = v' := by
         apply Subtype.ext
@@ -264,12 +264,13 @@ theorem exists_countable_cofinal (h1 : ¬ Emb Omega1.{u} I) (S : Set I) :
   · by_contra hT
     have hlt : ∀ x y : T, x < y → r x y := by
       intro x y hxy
-      rcases trichotomous_of r x.1 y.1 with h | h | h
+      rcases trichotomous_of r x.val y.val with h | h | h
       · exact h
       · exact absurd (Subtype.ext h ▸ hxy) (lt_irrefl _)
-      · exact absurd (y.2.2 x.1 x.2.1 |> fun _ ↦ x.2.2 y.1 y.2.1 h) (not_lt.mpr hxy.le)
+      · exact absurd (y.property.2 x.val x.property.1 |> fun _ ↦ x.property.2 y.val y.property.1 h)
+          (not_lt.mpr hxy.le)
     have : WellFoundedLT T :=
-      Subrelation.wf (fun {x y} h ↦ hlt x y h) (InvImage.wf (fun x : T ↦ x.1) hwf)
+      Subrelation.wf (fun {x y} h ↦ hlt x y h) (InvImage.wf (fun x : T ↦ x.val) hwf)
     have hT' : ¬ Countable T := by rwa [Set.countable_coe_iff]
     exact h1 (Emb.trans (nonempty_omega1_orderEmbedding_of_wellFoundedLT T hT')
       ⟨OrderEmbedding.subtype _⟩)
@@ -301,11 +302,11 @@ theorem sigma_normalize {J : Type u} [LinearOrder J] {F : J → Type v} [∀ j, 
     {A : Type w} [LinearOrder A] (f : A ↪o Σₗ j, F j) :
     (∀ j, Emb {a : A // (ofLex (f a)).1 = j} (F j)) ∧
     Equi A (Σₗ j, {a : A // (ofLex (f a)).1 = j}) := by
-  refine ⟨fun j ↦ Emb.ofStrictMono (fun a ↦ sget j (f a.1) a.2) fun a b hab ↦
+  refine ⟨fun j ↦ Emb.ofStrictMono (fun a ↦ sget j (f a.val) a.property) fun a b hab ↦
     sget_lt _ _ (f.strictMono hab), ?_, ?_⟩
   · exact emb_fiber_sigma (fun a ↦ (ofLex (f a)).1) fun a b hab ↦
       sigma_fst_le_of_le (f.monotone hab)
-  · refine Emb.ofStrictMono (fun p ↦ (ofLex p).2.1) ?_
+  · refine Emb.ofStrictMono (fun p ↦ (ofLex p).2.val) ?_
     rintro ⟨j, ⟨a, ha⟩⟩ ⟨j', ⟨a', ha'⟩⟩ (⟨_, _, h⟩ | ⟨_, _, h⟩)
     · change a < a'
       by_contra hc
@@ -353,7 +354,7 @@ theorem emb_sigma_of_gaps (k : M ↪o B) (Z : Set I) (ψ : B ×ₗ Bool ↪o Z)
     Emb (Σₗ m, P m) (Σₗ i, A i) := by
   have hz : ∀ m, ((ψ (toLex (k m, false)) : I) < ψ (toLex (k m, true))) := fun m ↦
     ψ.strictMono (lex_lt_iff.mpr (Or.inr ⟨rfl, Bool.false_lt_true⟩))
-  choose ι hι1 hι2 hι3 using fun m ↦ hgap _ _ (ψ _).2 (ψ _).2 (hz m) m
+  choose ι hι1 hι2 hι3 using fun m ↦ hgap _ _ (ψ _).property (ψ _).property (hz m) m
   have hmono : StrictMono ι := by
     intro m m' hmm'
     have : ((ψ (toLex (k m, true)) : I) < ψ (toLex (k m', false))) :=
@@ -377,7 +378,7 @@ with all `P_m` nonempty, `M` uncountable, and suppose no uncountable suborder of
 theorem exists_fiber_of_emb [hP : ∀ m, Nonempty (P m)] (hM : ¬ Countable M)
     (hMN : ∀ S : Set N, ¬ S.Countable → Emb S M → False)
     (f : (Σₗ m, P m) ↪o Σₗ n, Q n) :
-    ∃ F : Set M, ¬ F.Countable ∧ F.OrdConnected ∧ ∃ n, Emb (Σₗ m : F, P m.1) (Q n) := by
+    ∃ F : Set M, ¬ F.Countable ∧ F.OrdConnected ∧ ∃ n, Emb (Σₗ m : F, P m.val) (Q n) := by
   let pt : ∀ m, P m := fun m ↦ Classical.choice (hP m)
   let g : M → N := fun m ↦ (ofLex (f (toLex ⟨m, pt m⟩))).1
   have hg : Monotone g := by
@@ -388,8 +389,8 @@ theorem exists_fiber_of_emb [hP : ∀ m, Nonempty (P m)] (hM : ¬ Countable M)
     · exact le_rfl
   have hrange : (Set.range g).Countable := by
     by_contra hc
-    let σ : Set.range g → M := fun v ↦ Classical.choose v.2
-    have hσ : ∀ v, g (σ v) = v := fun v ↦ Classical.choose_spec v.2
+    let σ : Set.range g → M := fun v ↦ Classical.choose v.property
+    have hσ : ∀ v, g (σ v) = v := fun v ↦ Classical.choose_spec v.property
     refine hMN _ hc (Emb.ofStrictMono σ fun v v' hvv' ↦ ?_)
     by_contra hle
     have := hg (not_lt.mp hle)
@@ -397,7 +398,7 @@ theorem exists_fiber_of_emb [hP : ∀ m, Nonempty (P m)] (hM : ¬ Countable M)
     exact absurd hvv' (not_lt.mpr this)
   have : Countable (Set.range g) := hrange.to_subtype
   obtain ⟨⟨v, hvr⟩, hF0⟩ := exists_not_countable_of_forall_exists_mem (ι := Set.range g) hM
-    (fun v ↦ {m | g m = v.1}) (fun m ↦ ⟨⟨g m, m, rfl⟩, rfl⟩)
+    (fun v ↦ {m | g m = v.val}) (fun m ↦ ⟨⟨g m, m, rfl⟩, rfl⟩)
   let F0 : Set M := {m | g m = v}
   let F : Set M := {m | m ∈ F0 ∧ (∃ m₁ ∈ F0, m₁ < m) ∧ ∃ m₂ ∈ F0, m < m₂}
   refine ⟨F, not_countable_interior hF0, ⟨fun a ha b hb c hc ↦ ?_⟩, v, ?_⟩
@@ -408,12 +409,12 @@ theorem exists_fiber_of_emb [hP : ∀ m, Nonempty (P m)] (hM : ¬ Countable M)
       exact ⟨m₁, h₁, lt_of_lt_of_le h₁' hc.1⟩
     · obtain ⟨m₂, h₂, h₂'⟩ := hb.2.2
       exact ⟨m₂, h₂, lt_of_le_of_lt hc.2 h₂'⟩
-  · let ι : (Σₗ m : F, P m.1) → Σₗ m, P m := fun x ↦ toLex ⟨(ofLex x).1.1, (ofLex x).2⟩
+  · let ι : (Σₗ m : F, P m.val) → Σₗ m, P m := fun x ↦ toLex ⟨(ofLex x).1.val, (ofLex x).2⟩
     have hι : StrictMono ι := by
       rintro ⟨⟨m, hm⟩, p⟩ ⟨⟨m', hm'⟩, p'⟩ (⟨_, _, h⟩ | ⟨_, _, h⟩)
       · exact Sigma.Lex.left _ _ h
       · exact Sigma.Lex.right _ _ h
-    let e : (Σₗ m : F, P m.1) → Σₗ n, Q n := fun x ↦ f (ι x)
+    let e : (Σₗ m : F, P m.val) → Σₗ n, Q n := fun x ↦ f (ι x)
     have hes : StrictMono e := fun x y h ↦ f.strictMono (hι h)
     have he : ∀ x, (ofLex (e x)).1 = v := by
       intro x
@@ -488,7 +489,7 @@ private theorem exists_fiber_not_countable [DenselyOrdered B] {X : Type w} [Line
     exact Set.countable_univ_iff.mp hc
   · push Not at h
     obtain ⟨p₀, hp₀⟩ : F.Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr fun he ↦ hFc (he ▸ Set.countable_empty)
+      Set.ne_empty_iff_nonempty.mp fun he ↦ hFc (he ▸ Set.countable_empty)
     refine ⟨(ofLex p₀).1, fun hc ↦ hFc ((hc.image fun x ↦ toLex ((ofLex p₀).1, x)).mono ?_)⟩
     intro p hp
     have : (ofLex p).1 = (ofLex p₀).1 := le_antisymm (h p₀ hp₀ p hp) (h p hp p₀ hp₀)

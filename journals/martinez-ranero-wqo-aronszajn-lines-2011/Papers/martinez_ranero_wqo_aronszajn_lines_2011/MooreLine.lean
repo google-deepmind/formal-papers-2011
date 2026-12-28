@@ -90,27 +90,27 @@ variable {C : Type u} [LinearOrder C]
 
 /-- The order of `η_C`: `f < g` iff they agree below some `i` and `f i < g i`. -/
 theorem lt_iff {f g : MooreEta C} :
-    f < g ↔ ∃ i, (∀ j < i, ofLex f.1 j = ofLex g.1 j) ∧ ofLex f.1 i < ofLex g.1 i := Iff.rfl
+    f < g ↔ ∃ i, (∀ j < i, ofLex f.val j = ofLex g.val j) ∧ ofLex f.val i < ofLex g.val i := Iff.rfl
 
 /-- The sequences of `η_C` vanishing from `N` on. -/
 private def level (C : Type u) (N : ℕ) : Set (MooreEta C) :=
-  {f | ∀ n, N ≤ n → ofLex f.1 n = MooreZeta.zero C}
+  {f | ∀ n, N ≤ n → ofLex f.val n = MooreZeta.zero C}
 
 /-- Shift of an element of `η_C`. -/
 private def shift (f : MooreEta C) : MooreEta C :=
-  ⟨toLex fun n ↦ ofLex f.1 (n + 1), by
-    obtain ⟨N, hN⟩ := f.2
+  ⟨toLex fun n ↦ ofLex f.val (n + 1), by
+    obtain ⟨N, hN⟩ := f.property
     exact ⟨N, fun n hn ↦ hN (n + 1) (by omega)⟩⟩
 
 private theorem level_succ_emb (N : ℕ) :
     Emb (level C (N + 1)) (MooreZeta C ×ₗ level C N) := by
-  refine Emb.ofStrictMono (fun f ↦ toLex (ofLex f.1.1 0, ⟨shift f.1, fun n hn ↦
-    f.2 (n + 1) (by omega)⟩)) fun f g hfg ↦ ?_
-  obtain ⟨i, hi, hlt⟩ := lt_iff.mp (show f.1 < g.1 from hfg)
+  refine Emb.ofStrictMono (fun f ↦ toLex (ofLex f.val.val 0, ⟨shift f.val, fun n hn ↦
+    f.property (n + 1) (by omega)⟩)) fun f g hfg ↦ ?_
+  obtain ⟨i, hi, hlt⟩ := lt_iff.mp (show f.val < g.val from hfg)
   rcases i with _ | k
   · exact Prod.Lex.toLex_lt_toLex.mpr (Or.inl hlt)
   · refine Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨hi 0 (Nat.succ_pos _), ?_⟩)
-    change shift f.1 < shift g.1
+    change shift f.val < shift g.val
     exact lt_iff.mpr ⟨k, fun j hj ↦ hi (j + 1) (by omega), hlt⟩
 
 /-- A strictly increasing map into `ζ_C` yields an embedding into `η_C`, via
@@ -145,12 +145,12 @@ theorem isAronszajnLine_or_countable
       have : Subsingleton (level C 0) := ⟨fun f g ↦ by
         apply Subtype.ext; apply Subtype.ext
         funext n
-        exact (f.2 n (Nat.zero_le n)).trans (g.2 n (Nat.zero_le n)).symm⟩
+        exact (f.property n (Nat.zero_le n)).trans (g.property n (Nat.zero_le n)).symm⟩
       exact Or.inr inferInstance
     | succ N ih =>
       exact isAronszajnLine_or_countable_of_orderEmbedding
         (isAronszajnLine_or_countable_lex hZ ih) (level_succ_emb N).some
-  exact isAronszajnLine_or_countable_of_cover (level C) (fun f ↦ f.2) hL
+  exact isAronszajnLine_or_countable_of_cover (level C) (fun f ↦ f.property) hL
 
 /-- **`η_C` is an Aronszajn line** whenever `C` is (ZFC). -/
 theorem isAronszajnLine (hC : Order.IsAronszajnLine C) :
@@ -173,18 +173,18 @@ private theorem emb_of_pair (φ : MooreZeta C → MooreZeta C' ×ₗ MooreZeta C
     (h0 : φ (MooreZeta.zero C) = toLex (MooreZeta.zero C', MooreZeta.zero C')) :
     Emb (MooreEta C) (MooreEta C') := by
   let F : MooreEta C → MooreEta C' := fun f ↦
-    ⟨toLex fun m ↦ if m % 2 = 0 then (ofLex (φ (ofLex f.1 (m / 2)))).1
-      else (ofLex (φ (ofLex f.1 (m / 2)))).2, by
-      obtain ⟨N, hN⟩ := f.2
+    ⟨toLex fun m ↦ if m % 2 = 0 then (ofLex (φ (ofLex f.val (m / 2)))).1
+      else (ofLex (φ (ofLex f.val (m / 2)))).2, by
+      obtain ⟨N, hN⟩ := f.property
       refine ⟨2 * N, fun m hm ↦ ?_⟩
-      have : ofLex f.1 (m / 2) = MooreZeta.zero C := hN _ (by omega)
+      have : ofLex f.val (m / 2) = MooreZeta.zero C := hN _ (by omega)
       simp only [ofLex_toLex, this, h0]
       split_ifs <;> rfl⟩
   refine Emb.ofStrictMono F fun f g hfg ↦ ?_
   obtain ⟨i, hi, hlt⟩ := lt_iff.mp hfg
-  have hp := (Prod.Lex.toLex_lt_toLex (x := ofLex (φ (ofLex f.1 i)))
-    (y := ofLex (φ (ofLex g.1 i)))).mp (hφ hlt)
-  have heq : ∀ m, m / 2 < i → ofLex (F f).1 m = ofLex (F g).1 m := by
+  have hp := (Prod.Lex.toLex_lt_toLex (x := ofLex (φ (ofLex f.val i)))
+    (y := ofLex (φ (ofLex g.val i)))).mp (hφ hlt)
+  have heq : ∀ m, m / 2 < i → ofLex (F f).val m = ofLex (F g).val m := by
     intro m hm
     simp only [F, ofLex_toLex, hi _ hm]
   rcases hp with h1 | ⟨h1, h2⟩

@@ -80,7 +80,7 @@ include hPFA
 well-quasi-ordered by embeddability. -/
 theorem theorem_1_2 :
     WellQuasiOrdered
-      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
+      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.val ↪o B.val)) :=
   theorem_1_2_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 /-- **[MR] Theorem 1.2** (`PFA`), sequence form: every sequence `A 0, A 1, …` of Aronszajn lines
@@ -93,22 +93,22 @@ theorem theorem_1_2_seq (A : ℕ → Type u) [∀ n, LinearOrder (A n)]
 better-quasi-ordered by embeddability. -/
 theorem theorem_4_8 :
     Descriptive.IsBetterQuasiOrder
-      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
+      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.val ↪o B.val)) :=
   isBetterQuasiOrder_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 /-- **[MR] Theorem 1.2 for the literal class `𝒜`** of [MR] §1 (`PFA`): the linear orders with
 no `ω₁`, no `ω₁*` and no uncountable suborder of real type (countable orders included) are
 well-quasi-ordered by embeddability. -/
 theorem theorem_1_2_literal :
-    WellQuasiOrdered (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) :=
+    WellQuasiOrdered (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.val ↪o B.val)) :=
   theorem_1_2_literal_of_isCountryman hPFA isCountryman_denseCountrymanLine
 
 /-- **[MR] Theorem 4.8 for the literal class `𝒜`** of [MR] §1 (`PFA`): the class is
 better-quasi-ordered by embeddability. -/
 theorem theorem_4_8_literal :
     Descriptive.IsBetterQuasiOrder
-      (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) := by
-  have : IsTrans {L : LinOrd.{u} // IsLiteralA L} (fun A B ↦ Nonempty (A.1 ↪o B.1)) :=
+      (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.val ↪o B.val)) := by
+  have : IsTrans {L : LinOrd.{u} // IsLiteralA L} (fun A B ↦ Nonempty (A.val ↪o B.val)) :=
     ⟨fun _ _ _ ⟨f⟩ ⟨g⟩ ↦ ⟨f.trans g⟩⟩
   rw [← isBQO_iff_isBetterQuasiOrder]
   exact theorem_4_8_literal_of_isCountryman hPFA isCountryman_denseCountrymanLine

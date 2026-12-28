@@ -200,7 +200,7 @@ theorem exists_rec (F : Omega1.{u} → Omega1.{u}) :
     intro ξ IH
     have := (Omega1.countable_Iio ξ).to_subtype
     obtain ⟨α, hα⟩ := Omega1.exists_gt_of_countable
-      (countable_range fun η : Iio ξ ↦ F (IH η.1 η.2))
+      (countable_range fun η : Iio ξ ↦ F (IH η.val η.property))
     exact ⟨α, fun η h ↦ hα _ ⟨⟨η, h⟩, rfl⟩⟩
   let G : (ξ : Omega1.{u}) → ((η : Omega1.{u}) → η < ξ → Omega1.{u}) → Omega1.{u} :=
     fun ξ IH ↦ (hb ξ IH).choose

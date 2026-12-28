@@ -84,8 +84,8 @@ theorem condRel_refl [Nonempty C] (x : X) : condRel C X x x := by
     Emb.ofStrictMono (fun _ ↦ (0 : ℚ)) fun a b h ↦ absurd h (by simp), ?_⟩
   refine Emb.ofStrictMono (fun _ ↦ toLex (⟨PUnit.unit, (c : piece C true)⟩ :
     Σ _ : PUnit.{u + 1}, piece C true)) fun a b h ↦ ?_
-  have ha : a.1 = x := by simpa using a.2
-  have hb : b.1 = x := by simpa using b.2
+  have ha : a.val = x := by simpa using a.property
+  have hb : b.val = x := by simpa using b.property
   exact absurd (Subtype.ext (ha.trans hb.symm)) h.ne
 
 /-- `∼` is symmetric. -/
@@ -104,10 +104,11 @@ theorem emb_Icc_glue {x y z : X} {P : Type*} {Q : Type*} [LinearOrder P] [Linear
   classical
   obtain ⟨f⟩ := hP
   obtain ⟨g⟩ := hQ
-  refine Emb.ofStrictMono (fun p ↦ if h : p.1 < y then toLex (Sum.inl (f ⟨p.1, p.2.1, h.le⟩))
-    else toLex (Sum.inr (g ⟨p.1, not_lt.mp h, p.2.2⟩))) fun p q hpq ↦ ?_
-  have hpq' : p.1 < q.1 := hpq
-  by_cases hp : p.1 < y <;> by_cases hq : q.1 < y <;> simp only [hp, hq, dite_true, dite_false]
+  refine Emb.ofStrictMono (fun p ↦ if h : p.val < y then
+      toLex (Sum.inl (f ⟨p.val, p.property.1, h.le⟩))
+    else toLex (Sum.inr (g ⟨p.val, not_lt.mp h, p.property.2⟩))) fun p q hpq ↦ ?_
+  have hpq' : p.val < q.val := hpq
+  by_cases hp : p.val < y <;> by_cases hq : q.val < y <;> simp only [hp, hq, dite_true, dite_false]
   · exact Lex.inl_strictMono (f.strictMono hpq')
   · exact Lex.inl_lt_inr _ _
   · exact absurd (hpq'.trans hq) hp

@@ -45,10 +45,10 @@ theorem exists_injOn_biUnion {α : Type u} (E : Set Omega1.{u}) (N : Omega1.{u} 
     ∃ idx : α → Omega1.{u}, InjOn idx (⋃ ν ∈ E, N ν) := by
   classical
   have hcard : #(↥(⋃ ν ∈ E, N ν)) ≤ #Omega1.{u} := by
-    calc #(↥(⋃ ν ∈ E, N ν)) ≤ #E * ⨆ ν : E, #(N ν.1) := mk_biUnion_le N E
+    calc #(↥(⋃ ν ∈ E, N ν)) ≤ #E * ⨆ ν : E, #(N ν.val) := mk_biUnion_le N E
       _ ≤ aleph 1 * aleph 1 := by
         refine mul_le_mul' ((mk_set_le E).trans (mk_ord_toType _).le) (ciSup_le' fun ν ↦ ?_)
-        exact (le_aleph0_iff_set_countable.mpr (hN ν.1 ν.2)).trans (aleph0_le_aleph 1)
+        exact (le_aleph0_iff_set_countable.mpr (hN ν.val ν.property)).trans (aleph0_le_aleph 1)
       _ = aleph 1 := mul_eq_self (aleph0_le_aleph 1)
       _ = #Omega1.{u} := (mk_ord_toType _).symm
   obtain ⟨e⟩ := (le_def _ _).mp hcard

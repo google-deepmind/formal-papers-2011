@@ -132,49 +132,50 @@ a length-preserving order isomorphism `F̄ : S ↾ cl(C) ≃o T ↾ cl(C)` exten
 theorem exists_orderIso (hR : IsLevelIso S T C R) (hSl : IsLowerSet S) (hTl : IsLowerSet T)
     (hSp : IsPruned S) (hTp : IsPruned T) (hC : IsCofinal C) :
     ∃ F : restrictClub S (clubClosure C) ≃o restrictClub T (clubClosure C),
-      (∀ s, (F s).1.len = s.1.len) ∧ ∀ s, ∀ e ∈ R, e.1 = s.1 → (F s).1 = e.2 := by
-  choose eS heSR heS using fun s : restrictClub S (clubClosure C) ↦ hR.exists_le hSp hC s.2.1
+      (∀ s, (F s).val.len = s.val.len) ∧ ∀ s, ∀ e ∈ R, e.1 = s.val → (F s).val = e.2 := by
+  choose eS heSR heS using fun s : restrictClub S (clubClosure C) ↦ hR.exists_le hSp hC s.property.1
   choose eT heTR heT using fun v : restrictClub T (clubClosure C) ↦
-    hR.symm.exists_le hTp hC v.2.1
+    hR.symm.exists_le hTp hC v.property.1
   -- `eT v` is a pair of `F⁻¹`; as a pair of `R` it is `(eT v).swap`
-  have hlenS : ∀ s : restrictClub S (clubClosure C), ((eS s).2.trunc s.1.len).len = s.1.len :=
+  have hlenS : ∀ s : restrictClub S (clubClosure C), ((eS s).2.trunc s.val.len).len = s.val.len :=
     fun s ↦ Node.len_trunc_of_le ((hR.mem _ (heSR s)).2.2.2 ▸ Node.len_le_of_le (heS s))
-  have hlenT : ∀ v : restrictClub T (clubClosure C), ((eT v).2.trunc v.1.len).len = v.1.len :=
+  have hlenT : ∀ v : restrictClub T (clubClosure C), ((eT v).2.trunc v.val.len).len = v.val.len :=
     fun v ↦ Node.len_trunc_of_le ((hR.symm.mem _ (heTR v)).2.2.2 ▸ Node.len_le_of_le (heT v))
   let F : restrictClub S (clubClosure C) → restrictClub T (clubClosure C) := fun s ↦
-    ⟨(eS s).2.trunc s.1.len, hTl (Node.trunc_le _ _) (hR.mem _ (heSR s)).2.1,
-      (hlenS s).symm ▸ s.2.2⟩
+    ⟨(eS s).2.trunc s.val.len, hTl (Node.trunc_le _ _) (hR.mem _ (heSR s)).2.1,
+      (hlenS s).symm ▸ s.property.2⟩
   let G : restrictClub T (clubClosure C) → restrictClub S (clubClosure C) := fun v ↦
-    ⟨(eT v).2.trunc v.1.len, hSl (Node.trunc_le _ _) (hR.symm.mem _ (heTR v)).2.1,
-      (hlenT v).symm ▸ v.2.2⟩
+    ⟨(eT v).2.trunc v.val.len, hSl (Node.trunc_le _ _) (hR.symm.mem _ (heTR v)).2.1,
+      (hlenT v).symm ▸ v.property.2⟩
   -- (∗∗) for `F` and for `G`
-  have hF : ∀ s, ∀ e ∈ R, s.1 ≤ e.1 → (F s).1 = e.2.trunc s.1.len := fun s e he hse ↦
-    hR.trunc_eq hSl s.2.1 s.2.2 (heSR s) he (heS s) hse
-  have hG : ∀ v, ∀ e ∈ R, v.1 ≤ e.2 → (G v).1 = e.1.trunc v.1.len := fun v e he hve ↦
-    hR.symm.trunc_eq hTl v.2.1 v.2.2 (heTR v) (e := (eT v)) (e' := e.swap) he (heT v) hve
+  have hF : ∀ s, ∀ e ∈ R, s.val ≤ e.1 → (F s).val = e.2.trunc s.val.len := fun s e he hse ↦
+    hR.trunc_eq hSl s.property.1 s.property.2 (heSR s) he (heS s) hse
+  have hG : ∀ v, ∀ e ∈ R, v.val ≤ e.2 → (G v).val = e.1.trunc v.val.len := fun v e he hve ↦
+    hR.symm.trunc_eq hTl v.property.1 v.property.2 (heTR v)
+      (e := (eT v)) (e' := e.swap) he (heT v) hve
   have hFmono : ∀ s s', s ≤ s' → F s ≤ F s' := by
     intro s s' h
-    have h' : s.1 ≤ s'.1 := h
-    change (F s).1 ≤ (F s').1
+    have h' : s.val ≤ s'.val := h
+    change (F s).val ≤ (F s').val
     rw [hF s (eS s') (heSR s') (h'.trans (heS s')), hF s' (eS s') (heSR s') (heS s')]
     exact Node.trunc_mono _ (Node.len_le_of_le h')
   have hGmono : ∀ v v', v ≤ v' → G v ≤ G v' := by
     intro v v' h
-    have h' : v.1 ≤ v'.1 := h
-    change (G v).1 ≤ (G v').1
+    have h' : v.val ≤ v'.val := h
+    change (G v).val ≤ (G v').val
     have he := heTR v'
     rw [hG v (eT v').swap he (h'.trans (heT v')), hG v' (eT v').swap he (heT v')]
     exact Node.trunc_mono _ (Node.len_le_of_le h')
   have hGF : ∀ s, G (F s) = s := by
     intro s
     apply Subtype.ext
-    have hle : (F s).1 ≤ (eS s).2 := Node.trunc_le _ _
+    have hle : (F s).val ≤ (eS s).2 := Node.trunc_le _ _
     rw [hG (F s) (eS s) (heSR s) hle, hlenS s]
     exact Node.eq_trunc_of_le (heS s)
   have hFG : ∀ v, F (G v) = v := by
     intro v
     apply Subtype.ext
-    have hle : (G v).1 ≤ (eT v).2 := Node.trunc_le _ _
+    have hle : (G v).val ≤ (eT v).2 := Node.trunc_le _ _
     rw [hF (G v) (eT v).swap (heTR v) hle, hlenT v]
     exact Node.eq_trunc_of_le (heT v)
   refine ⟨⟨⟨F, G, hGF, hFG⟩, fun {s s'} ↦ ⟨fun h ↦ ?_, hFmono s s'⟩⟩, hlenS, ?_⟩
@@ -182,7 +183,7 @@ theorem exists_orderIso (hR : IsLevelIso S T C R) (hSl : IsLowerSet S) (hTl : Is
     simp only [Equiv.coe_fn_mk] at this
     rwa [hGF, hGF] at this
   · intro s e he hes
-    change (F s).1 = e.2
+    change (F s).val = e.2
     rw [hF s e he hes.symm.le, ← hes, ← (hR.mem e he).2.2.2, Node.trunc_len]
 
 end IsLevelIso

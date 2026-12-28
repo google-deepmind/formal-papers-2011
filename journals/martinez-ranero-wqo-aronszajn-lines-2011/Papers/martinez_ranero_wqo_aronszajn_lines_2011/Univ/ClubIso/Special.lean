@@ -219,8 +219,8 @@ theorem isSpecialTree_of_martinsAxiom
     (hR : IsATree R) : IsSpecialTree R := by
   classical
   obtain ⟨G, hG⟩ := Cardinal.martinsAxiom_iff.mp hMA (SpecCond R) (SpecCond.hasCCC hR)
-    (range fun t : R ↦ SpecCond.domSet (R := R) t.1)
-    (by rintro _ ⟨t, rfl⟩; exact SpecCond.isDenseSet_domSet t.2)
+    (range fun t : R ↦ SpecCond.domSet (R := R) t.val)
+    (by rintro _ ⟨t, rfl⟩; exact SpecCond.isDenseSet_domSet t.property)
     (mk_range_le.trans (mk_le_aleph_one_of_countable_level hR.countable_level))
   have hval : ∀ t : Node.{u} β, ∃ m : ℕ, t ∈ R → ∃ p ∈ G, (t, m) ∈ p.graph := by
     intro t

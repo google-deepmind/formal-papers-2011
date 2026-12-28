@@ -51,7 +51,7 @@ theorem exists_rec_omega1 (F : Omega1.{u} → Omega1.{u}) :
     intro ξ IH
     have := (Omega1.countable_Iio ξ).to_subtype
     obtain ⟨α, hα⟩ := Omega1.exists_gt_of_countable
-      (countable_range fun η : Iio ξ ↦ F (IH η.1 η.2))
+      (countable_range fun η : Iio ξ ↦ F (IH η.val η.property))
     exact ⟨α, fun η h ↦ hα _ ⟨⟨η, h⟩, rfl⟩⟩
   let G : (ξ : Omega1.{u}) → ((η : Omega1.{u}) → η < ξ → Omega1.{u}) → Omega1.{u} :=
     fun ξ IH ↦ (hb ξ IH).choose
@@ -67,12 +67,12 @@ def BinCond.single {E : Set Omega1.{u}} {Z : Set (Node.{u} β)} (z : Node.{u} β
     rw [hx, hy])⟩
 
 theorem BinCond.mem_single {E : Set Omega1.{u}} {Z : Set (Node.{u} β)} (z : Node.{u} β)
-    (hz : z ∈ Z) : z ∈ (BinCond.single (E := E) z hz).1 :=
+    (hz : z ∈ Z) : z ∈ (BinCond.single (E := E) z hz).val :=
   Finset.mem_singleton_self z
 
 /-- `D_α = {q ∈ P_Z : ∃ x ∈ q, α < len x}` (G1c Lemma B2). -/
 def highSet (E : Set Omega1.{u}) (Z : Set (Node.{u} β)) (α : Omega1.{u}) : Set (BinCond E Z) :=
-  {q | ∃ x ∈ q.1, α < x.len}
+  {q | ∃ x ∈ q.val, α < x.len}
 
 /-- **Lemma B2** (G1c Part B): if `P_Z` is ccc and `Z` has elements of arbitrarily large height,
 some `p₀ ∈ P_Z` has every `D_α` dense below it. (Pattern of G3's `Moore2006B.exists_isDenseBelow`,
@@ -84,7 +84,7 @@ theorem exists_isDenseBelow_highSet {E : Set Omega1.{u}} {Z : Set (Node.{u} β)}
   simp only [not_exists, not_forall] at hcon
   choose x hxZ hx using hZ
   have h1 : ∀ ξ, ∃ γ, ∃ q ≤ BinCond.single (E := E) (x ξ) (hxZ ξ),
-      ∀ r ≤ q, ¬ ∃ y ∈ r.1, γ < y.len := by
+      ∀ r ≤ q, ¬ ∃ y ∈ r.val, γ < y.len := by
     intro ξ
     obtain ⟨γ, hγ⟩ := hcon (BinCond.single (x ξ) (hxZ ξ))
     simp only [IsDenseBelow, not_forall, not_exists, not_and] at hγ
@@ -92,21 +92,21 @@ theorem exists_isDenseBelow_highSet {E : Set Omega1.{u}} {Z : Set (Node.{u} β)}
     exact ⟨γ, q, hq, fun r hrq hrD ↦ hr r hrq hrD⟩
   choose γ q hq hqr using h1
   obtain ⟨g, hg⟩ := exists_rec_omega1 γ
-  have hxq : ∀ ξ, x (g ξ) ∈ (q (g ξ)).1 := fun ξ ↦
+  have hxq : ∀ ξ, x (g ξ) ∈ (q (g ξ)).val := fun ξ ↦
     (hq (g ξ)) (BinCond.mem_single _ (hxZ (g ξ)))
   -- for `η < ξ`, no extension of `q (g η)` contains `x (g ξ)`
-  have hkey : ∀ η ξ, η < ξ → ∀ r ≤ q (g η), x (g ξ) ∉ r.1 := fun η ξ hηξ r hr hmem ↦
+  have hkey : ∀ η ξ, η < ξ → ∀ r ≤ q (g η), x (g ξ) ∉ r.val := fun η ξ hηξ r hr hmem ↦
     hqr (g η) r hr ⟨x (g ξ), hmem, (hg ξ η hηξ).trans (hx (g ξ))⟩
   have hinj : Function.Injective fun ξ ↦ q (g ξ) := by
     intro η ξ h
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hlt
-    · have h' : x (g ξ) ∈ (q (g η)).1 := by
+    · have h' : x (g ξ) ∈ (q (g η)).val := by
         have := hxq ξ
         simp only at h
         rwa [← h] at this
       exact hkey η ξ hlt (q (g η)) le_rfl h'
-    · have h' : x (g η) ∈ (q (g ξ)).1 := by
+    · have h' : x (g η) ∈ (q (g ξ)).val := by
         have := hxq η
         simp only at h
         rwa [h] at this
@@ -145,9 +145,9 @@ theorem thinStmt (hPFA : Forcing.ProperForcingAxiom.{u}) : ThinStmt.{u} β := by
     mk_range_le.trans_eq ClubIso.mk_omega1
   obtain ⟨G, -, hgen⟩ := ProperForcingAxiomAt.exists_generic_mem_of_hasCCC (P := BinCond E Z)
     (hpfa := hPFA) p0 (range (highSet E Z)) (by rintro _ ⟨γ, rfl⟩; exact hp0 γ) hcard
-  refine ⟨{x | ∃ q ∈ G, x ∈ q.1}, ?_, ?_, ?_⟩
+  refine ⟨{x | ∃ q ∈ G, x ∈ q.val}, ?_, ?_, ?_⟩
   · rintro x ⟨q, -, hx⟩
-    exact q.2.1 hx
+    exact q.property.1 hx
   · intro hc
     obtain ⟨b, hb⟩ := Omega1.exists_gt_of_countable (hc.image fun x ↦ x.len)
     obtain ⟨q, ⟨x, hx, hbx⟩, hqG⟩ := hgen (highSet E Z b) ⟨b, rfl⟩
@@ -155,6 +155,6 @@ theorem thinStmt (hPFA : Forcing.ProperForcingAxiom.{u}) : ThinStmt.{u} β := by
   · rintro γ hγ w hw x ⟨q₁, hq₁, hx⟩ y ⟨q₂, hq₂, hy⟩ z ⟨q₃, hq₃, hz⟩ hwx hwy hwz
     obtain ⟨r₁, hr₁G, hr₁1, hr₁2⟩ := G.directed _ hq₁ _ hq₂
     obtain ⟨r, -, hr1, hr2⟩ := G.directed _ hr₁G _ hq₃
-    exact r.2.2 γ hγ w hw x (hr1 (hr₁1 hx)) y (hr1 (hr₁2 hy)) z (hr2 hz) hwx hwy hwz
+    exact r.property.2 γ hγ w hw x (hr1 (hr₁1 hx)) y (hr1 (hr₁2 hy)) z (hr2 hz) hwx hwy hwz
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.BasisN

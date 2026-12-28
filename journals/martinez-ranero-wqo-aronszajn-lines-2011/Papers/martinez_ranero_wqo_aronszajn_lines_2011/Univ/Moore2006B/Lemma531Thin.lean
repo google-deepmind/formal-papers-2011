@@ -163,8 +163,8 @@ theorem hasCCC_of_cross (hR : ∀ x y, R x y → R y x) (ht : α → Omega1.{u})
   -- the enumerations
   let en : ∀ ξ, Fin (m + 1) ≃ H (sel ξ) := fun ξ ↦ ((H (sel ξ)).equivFinOfCardEq
     (hHcard (sel ξ))).symm
-  let e : Omega1.{u} → Fin (m + 1) → α := fun ξ i ↦ (en ξ i).1
-  have heH : ∀ ξ i, e ξ i ∈ H (sel ξ) := fun ξ i ↦ (en ξ i).2
+  let e : Omega1.{u} → Fin (m + 1) → α := fun ξ i ↦ (en ξ i).val
+  have heH : ∀ ξ i, e ξ i ∈ H (sel ξ) := fun ξ i ↦ (en ξ i).property
   have heinj : ∀ ξ i i', i ≠ i' → e ξ i ≠ e ξ i' := fun ξ i i' hne h ↦
     hne ((en ξ).injective (Subtype.ext h))
   have heG : ∀ ξ i, e ξ i ∈ (ac (kk (sel ξ))).set := fun ξ i ↦

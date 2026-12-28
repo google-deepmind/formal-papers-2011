@@ -52,14 +52,14 @@ variable {A : Type u} [LinearOrder A]
 
 /-- `a_x ↾ η` (GF6 §3.2): the node of length `η` with `a_x(ζ) = 1` iff `ι⁻¹(ζ) <_A x`. -/
 def lineSeq (ι : A ≃ Omega1.{u}) (x : A) (η : Omega1.{u}) : Node.{u} Bool :=
-  ⟨η, fun ζ ↦ decide (ι.symm ζ.1 < x)⟩
+  ⟨η, fun ζ ↦ decide (ι.symm ζ.val < x)⟩
 
 @[simp] theorem len_lineSeq (ι : A ≃ Omega1.{u}) (x : A) (η : Omega1.{u}) :
     (lineSeq ι x η).len = η :=
   rfl
 
 theorem val_lineSeq (ι : A ≃ Omega1.{u}) (x : A) (η : Omega1.{u}) (ζ : Iio η) :
-    (lineSeq ι x η).val ζ = decide (ι.symm ζ.1 < x) :=
+    (lineSeq ι x η).val ζ = decide (ι.symm ζ.val < x) :=
   rfl
 
 /-- `T_A = {a_x ↾ η : x ∈ A, η ≤ next_E(‖x‖)}` (GF6 §3.2, Lemma F3(b)). -/

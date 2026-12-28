@@ -103,7 +103,7 @@ theorem clubMany_isSuccLimit : ClubMany fun ε : Omega1.{u} ↦ IsSuccLimit ε :
 
 /-- Club many countable ordinals are nonzero. -/
 theorem clubMany_not_isMin : ClubMany fun ε : Omega1.{u} ↦ ¬ IsMin ε :=
-  clubMany_isSuccLimit.mono fun _ h ↦ h.1
+  clubMany_isSuccLimit.mono fun _ h ↦ h.not_isMin
 
 /-- A club of `ω₁` is uncountable. -/
 theorem IsClub.not_countable {C : Set Omega1.{u}} (hC : IsClub C) : ¬ C.Countable := by

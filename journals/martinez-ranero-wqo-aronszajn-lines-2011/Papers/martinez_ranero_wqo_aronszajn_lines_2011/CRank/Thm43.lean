@@ -87,8 +87,8 @@ theorem stage_eq_of_add_one_eq {α : Ordinal.{u}} (h : stage C A (α + 1) = stag
   | limit β hβ ih =>
     rcases hαβ.lt_or_eq with hlt | rfl
     · rw [stage_limit C hβ]
-      refine iSup_le fun γ ↦ (stage_mono C (le_max_left γ.1 α)).trans ?_
-      exact ih _ (max_lt γ.2 hlt) (le_max_right _ _)
+      refine iSup_le fun γ ↦ (stage_mono C (le_max_left γ.val α)).trans ?_
+      exact ih _ (max_lt γ.property hlt) (le_max_right _ _)
     · exact le_rfl
 
 omit [LinearOrder A] in
@@ -103,10 +103,10 @@ theorem exists_stage_stable (hA : #A ≤ ℵ₁) :
   by_contra H
   push Not at H
   have hpair : ∀ α : Set.Iio (ω_ 2 : Ordinal.{u}),
-      ∃ p : A × A, stage C A (α.1 + 1) p.1 p.2 ∧ ¬ stage C A α.1 p.1 p.2 := by
+      ∃ p : A × A, stage C A (α.val + 1) p.1 p.2 ∧ ¬ stage C A α.val p.1 p.2 := by
     intro α
-    have hne := H α.1 α.2
-    have hnle : ¬ stage C A (α.1 + 1) ≤ stage C A α.1 := fun hle ↦
+    have hne := H α.val α.property
+    have hnle : ¬ stage C A (α.val + 1) ≤ stage C A α.val := fun hle ↦
       hne (le_antisymm hle (stage_mono C (le_self_add)))
     rw [Setoid.le_def] at hnle
     push Not at hnle
@@ -114,13 +114,13 @@ theorem exists_stage_stable (hA : #A ≤ ℵ₁) :
     exact ⟨(x, y), h₁, h₂⟩
   choose p hp using hpair
   have hinj : Function.Injective p := by
-    have key : ∀ α α' : Set.Iio (ω_ 2 : Ordinal.{u}), α.1 < α'.1 → p α ≠ p α' := by
+    have key : ∀ α α' : Set.Iio (ω_ 2 : Ordinal.{u}), α.val < α'.val → p α ≠ p α' := by
       intro α α' hlt heq
       have h1 := stage_mono C (Order.add_one_le_iff.mpr hlt) (hp α).1
       rw [heq] at h1
       exact (hp α').2 h1
     intro α α' heq
-    rcases lt_trichotomy α.1 α'.1 with hlt | heq' | hlt
+    rcases lt_trichotomy α.val α'.val with hlt | heq' | hlt
     · exact absurd heq (key α α' hlt)
     · exact Subtype.ext heq'
     · exact absurd heq.symm (key α' α hlt)

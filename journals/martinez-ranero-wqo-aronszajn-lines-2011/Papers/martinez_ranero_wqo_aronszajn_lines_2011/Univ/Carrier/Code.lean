@@ -107,10 +107,10 @@ section Ordinals
 
 /-- `ξ : Omega1` as an ordinal `< ω₁`. -/
 noncomputable def ord1 (ξ : Omega1.{u}) : Ordinal.{u} :=
-  (Ordinal.ToType.mk.symm ξ : Set.Iio (aleph 1).ord).1
+  (Ordinal.ToType.mk.symm ξ : Set.Iio (aleph 1).ord).val
 
 theorem ord1_lt (ξ : Omega1.{u}) : ord1 ξ < ω₁ := by
-  have h : ord1 ξ < (aleph 1).ord := (Ordinal.ToType.mk.symm ξ : Set.Iio (aleph 1).ord).2
+  have h : ord1 ξ < (aleph 1).ord := (Ordinal.ToType.mk.symm ξ : Set.Iio (aleph 1).ord).property
   exact h.trans_eq (ord_aleph 1)
 
 @[simp]
@@ -206,7 +206,7 @@ theorem entryCode_mem_aleph_one (b : β) : entryCode b ∈ H_ (ℵ₁ : Cardinal
 
 /-- The graph `{⟨⌜ξ⌝, ⌜t ξ⌝⟩ : ξ < len t}` of a node. -/
 noncomputable def nodeGraph (t : Node.{u} β) : ZFSet.{u} :=
-  ZFSet.range fun i : Set.Iio t.len ↦ ZFSet.pair (ordCode i.1) (entryCode (t.val i))
+  ZFSet.range fun i : Set.Iio t.len ↦ ZFSet.pair (ordCode i.val) (entryCode (t.val i))
 
 /-- The code `⟨⌜len t⌝, graph t⟩` of a node `t : β^{<ω₁}` (G3 §5.2: "ZFSet codes for nodes"). -/
 noncomputable def nodeCode (t : Node.{u} β) : ZFSet.{u} :=
@@ -220,7 +220,7 @@ theorem nodeCode_injective : Function.Injective (nodeCode : Node.{u} β → ZFSe
   have hmem : ZFSet.pair (ordCode i) (entryCode (s.val ⟨i, hi⟩)) ∈ nodeGraph t := by
     rw [← hval]
     exact mem_range_self
-      (f := fun i : Set.Iio s.len ↦ ZFSet.pair (ordCode i.1) (entryCode (s.val i))) ⟨i, hi⟩
+      (f := fun i : Set.Iio s.len ↦ ZFSet.pair (ordCode i.val) (entryCode (s.val i))) ⟨i, hi⟩
   obtain ⟨⟨j, hj⟩, hj'⟩ := ZFSet.mem_range.mp hmem
   obtain ⟨hij, hv⟩ := ZFSet.pair_inj.mp hj'
   obtain rfl : j = i := ordCode_injective hij
@@ -253,7 +253,7 @@ theorem nodeCode_mem_aleph_two (t : Node.{u} β) : nodeCode t ∈ H_ (aleph 2 : 
 
 /-- The code of a set of nodes. -/
 noncomputable def setCode (Z : Set (Node.{u} β)) : ZFSet.{u} :=
-  ZFSet.range fun t : Z ↦ nodeCode t.1
+  ZFSet.range fun t : Z ↦ nodeCode t.val
 
 @[simp]
 theorem mem_setCode {Z : Set (Node.{u} β)} {x : ZFSet.{u}} :
@@ -285,7 +285,7 @@ theorem setCode_mem_aleph_two {Z : Set (Node.{u} β)} (hZ : #Z ≤ ℵ₁) :
     setCode Z ∈ H_ (aleph 2 : Cardinal.{u}) := by
   refine mem_hereditarilyLt_of_subset_of_card_lt isRegular_aleph_two
     (fun _ hx ↦ hereditarilyLt_aleph_one_subset_aleph_two (setCode_subset_aleph_one Z hx)) ?_
-  have h := lift_card_range_le (f := fun t : Z ↦ nodeCode t.1)
+  have h := lift_card_range_le (f := fun t : Z ↦ nodeCode t.val)
   rw [Cardinal.lift_le] at h
   exact h.trans_lt (hZ.trans_lt (aleph_lt_aleph.mpr one_lt_two))
 

@@ -114,7 +114,7 @@ map into a well-order, such that `ρ x < ρ y` implies `r x y` and the restricti
 fibre of `ρ` is bqo. Then `r` is bqo. -/
 theorem isBQO_of_rank {X : Type*} {r : X → X → Prop} {O : Type*} [LinearOrder O]
     [WellFoundedLT O] (ρ : X → O) (hlt : ∀ x y, ρ x < ρ y → r x y)
-    (hfib : ∀ o : O, IsBQO (fun x y : {x // ρ x = o} ↦ r x.1 y.1)) : IsBQO r := by
+    (hfib : ∀ o : O, IsBQO (fun x y : {x // ρ x = o} ↦ r x.val y.val)) : IsBQO r := by
   intro f hf
   have hc : LocConst (fun X ↦ compare (ρ (f X)) (ρ (f (shift X)))) :=
     (hf.prod hf.shift).comp (fun p : X × X ↦ compare (ρ p.1) (ρ p.2))

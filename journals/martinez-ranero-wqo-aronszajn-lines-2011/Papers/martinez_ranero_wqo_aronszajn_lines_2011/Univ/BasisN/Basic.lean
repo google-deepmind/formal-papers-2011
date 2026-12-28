@@ -265,12 +265,12 @@ open Classical in
 /-- **G1a Theorem A, map form**: a length-preserving order isomorphism
 `restrictClub S E ≃o restrictClub T E` gives a club isomorphism of nodes. -/
 theorem ofOrderIso (G : restrictClub S E ≃o restrictClub T E)
-    (hG : ∀ s, (G s).1.len = s.1.len) :
-    IsClubIso S T E fun s ↦ if h : s ∈ S ∧ s.len ∈ E then (G ⟨s, h⟩).1 else ⊥ := by
+    (hG : ∀ s, (G s).val.len = s.val.len) :
+    IsClubIso S T E fun s ↦ if h : s ∈ S ∧ s.len ∈ E then (G ⟨s, h⟩).val else ⊥ := by
   refine ⟨fun s hs hsE ↦ ?_, fun s hs hsE ↦ ?_, fun s hs hsE s' hs' hs'E ↦ ?_,
     fun t ht htE ↦ ?_⟩
   · simp only [hs, hsE, and_self, ↓reduceDIte]
-    exact (G ⟨s, hs, hsE⟩).2.1
+    exact (G ⟨s, hs, hsE⟩).property.1
   · simp only [hs, hsE, and_self, ↓reduceDIte]
     exact hG ⟨s, hs, hsE⟩
   · simp only [hs, hsE, hs', hs'E, and_self, ↓reduceDIte]

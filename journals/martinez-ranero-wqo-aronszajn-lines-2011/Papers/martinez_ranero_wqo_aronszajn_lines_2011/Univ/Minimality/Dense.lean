@@ -104,7 +104,7 @@ theorem botE_mem (hE : IsClub E) {ξ : Omega1.{u}} (h : (E ∩ Iic ξ).Nonempty)
 
 theorem botE_eq_bot {ξ : Omega1.{u}} (h : ¬ (E ∩ Iic ξ).Nonempty) : botE E ξ = ⊥ := by
   rw [not_nonempty_iff_eq_empty] at h
-  rw [botE, h, csSup_empty]
+  rw [botE, h, sSup_empty]
 
 theorem botE_lt_nextE (hE : IsCofinal E) (ξ : Omega1.{u}) : botE E ξ < nextE E ξ :=
   (botE_le E ξ).trans_lt (lt_nextE hE ξ)

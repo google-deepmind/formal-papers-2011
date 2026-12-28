@@ -128,7 +128,7 @@ theorem exists_family (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.
   have hh : StrictMono h := fun p q hpq ↦ by
     change ((e (g p) : K) : A) < ((e (g q) : K) : A)
     exact Subtype.coe_lt_coe.mpr (e.strictMono (g.strictMono hpq))
-  have hmem : ∀ p, h p ∈ K := fun p ↦ (e (g p)).2
+  have hmem : ∀ p, h p ∈ K := fun p ↦ (e (g p)).property
   let J : C → Set A := fun c ↦ {y | ∃ a b : C, h (toLex (c, a)) ≤ y ∧ y ≤ h (toLex (c, b))}
   refine ⟨J, fun c ↦ ⟨?_⟩, fun c ↦ ?_, fun c ↦ ?_, ?_⟩
   · rintro y ⟨a, b, hay, -⟩ y' ⟨a', b', -, hyb'⟩ z ⟨hyz, hzy'⟩

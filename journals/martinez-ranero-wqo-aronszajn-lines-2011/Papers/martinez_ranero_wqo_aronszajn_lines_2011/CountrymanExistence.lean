@@ -175,7 +175,7 @@ private theorem cohSeq_props (hW : ∀ α : W, (Iio α).Countable) (α : W) :
     intro k
     refine (finite_iUnion fun j : Fin (k + 1) ↦
       ((IH (ladder α k) (ladder_lt hne k)).2 (ladder α j)
-        (ladder_mono α (Nat.lt_succ_iff.mp j.2))).union
+        (ladder_mono α (Nat.lt_succ_iff.mp j.isLt))).union
         ((IH (ladder α j) (ladder_lt hne j)).1 k)).subset ?_
     rintro ξ ⟨hξ, hne'⟩
     obtain ⟨j, hjk, hj, heq⟩ := cohSeq_eq_of_lt hne hξ

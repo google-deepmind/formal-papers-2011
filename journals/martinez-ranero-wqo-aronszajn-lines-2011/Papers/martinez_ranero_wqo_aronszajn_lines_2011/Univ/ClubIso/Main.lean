@@ -55,7 +55,7 @@ theorem exists_clubIso (hPFA : Forcing.ProperForcingAxiom.{u}) {S : Set (Node.{u
     {T : Set (Node.{u} β')} (hS : IsATree S) (hT : IsATree T) (hSp : IsPruned S)
     (hTp : IsPruned T) :
     ∃ E : Set Omega1.{u}, IsClub E ∧
-      ∃ F : restrictClub S E ≃o restrictClub T E, ∀ s, (F s).1.len = s.1.len := by
+      ∃ F : restrictClub S E ≃o restrictClub T E, ∀ s, (F s).val.len = s.val.len := by
   -- 1. Theorem B: specializing maps
   obtain ⟨gS, hgS⟩ := isSpecialTree_of_pfa hPFA hS
   obtain ⟨gT, hgT⟩ := isSpecialTree_of_pfa hPFA hT
@@ -156,8 +156,8 @@ theorem isPruned_of_coherent {T : Set (Node.{u} β)} (hT : IsATree T)
   intro s hs γ hsγ
   obtain ⟨t, htT, htlen⟩ := hT.nonempty_level γ
   -- `t'` agrees with `s` below `len s` and with `t` on `[len s, γ)`
-  let t' : Node.{u} β := ⟨γ, fun i ↦ if h : i.1 < s.len then s.val ⟨i.1, h⟩ else
-    t.val ⟨i.1, lt_of_lt_of_eq i.2 htlen.symm⟩⟩
+  let t' : Node.{u} β := ⟨γ, fun i ↦ if h : i.val < s.len then s.val ⟨i.val, h⟩ else
+    t.val ⟨i.val, lt_of_lt_of_eq i.property htlen.symm⟩⟩
   have hst' : s ≤ t' := by
     refine EndExtensionTree.le_iff.mpr ⟨hsγ, fun i hi ↦ ?_⟩
     change s.val ⟨i, hi⟩ = dite (i < s.len) _ _

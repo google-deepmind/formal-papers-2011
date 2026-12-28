@@ -82,7 +82,7 @@ variable {C : Type u} [LinearOrder C]
 
 /-- Embeddability as a preorder on `EmbQ P`. -/
 instance instPreorderEmbQ (P : LinOrd.{u} → Prop) : Preorder (EmbQ P) where
-  le X Y := Emb X.1 Y.1
+  le X Y := Emb X.val Y.val
   le_refl X := emb_refl _
   le_trans _ _ _ := Emb.trans
 
@@ -91,9 +91,9 @@ are bqo under labelled embeddability. -/
 private theorem isBQO_labelled_sigmaScattered {Q : Type*} [Preorder Q]
     (hQ : BetterQuasiOrderedLE Q) :
     IsBQO (fun Φ Ψ : {Φ : QLO.{u} Q // PaperLib.Order.IsSigmaScattered Φ.carrier} ↦
-      Φ.1 ≤ Ψ.1) := by
+      Φ.val ≤ Ψ.val) := by
   have : IsTrans {Φ : QLO.{u} Q // PaperLib.Order.IsSigmaScattered Φ.carrier}
-      (fun Φ Ψ ↦ Φ.1 ≤ Ψ.1) := ⟨fun _ _ _ h₁ h₂ ↦ le_trans h₁ h₂⟩
+      (fun Φ Ψ ↦ Φ.val ≤ Ψ.val) := ⟨fun _ _ _ h₁ h₂ ↦ le_trans h₁ h₂⟩
   rw [isBQO_iff_isBetterQuasiOrder]
   exact PaperLib.Order.isBetterQuasiOrder_labelled_sigmaScattered
     ((betterQuasiOrderedLE_iff_isBetterQuasiOrder Q).1 hQ)
@@ -105,7 +105,7 @@ abbrev CSCode (C : Type u) [LinearOrder C] (α : Ordinal.{u}) : Type (u + 1) :=
 
 /-- The line coded by a `CSCode`: `∑_{l} (label of l)`. -/
 abbrev CSCode.sum {α : Ordinal.{u}} (Φ : CSCode C α) : Type u :=
-  Σₗ l : Φ.1.carrier, ((Φ.1.lab l).1 : Type u)
+  Σₗ l : Φ.val.carrier, ((Φ.val.lab l).val : Type u)
 
 /-- Codes reflect embeddability: a labelled embedding gives an embedding of the sums. -/
 private theorem CSCode.emb_of_le {α : Ordinal.{u}} {Φ Ψ : CSCode C α} (h : Φ ≤ Ψ) :
@@ -133,9 +133,9 @@ and orders with at most one point) is bqo, then `𝒜^α` is bqo. -/
 private theorem lvl_bqo_step (hC : HypC C) {α : Ordinal.{u}} (hα : α.card ≤ ℵ₁)
     (hlow : BetterQuasiOrderedLE (EmbQ (Low C α))) :
     BetterQuasiOrderedLE (EmbQ (Lvl C α)) := by
-  have key : ∀ A : EmbQ (Lvl C α), ∃ s : LevelCode C α, IsCode A.1 s := by
+  have key : ∀ A : EmbQ (Lvl C α), ∃ s : LevelCode C α, IsCode A.val s := by
     intro A
-    rcases decomp hC hα A.2 with ⟨b, hb⟩ | ⟨L, hL, G, hG, -, hAG⟩
+    rcases decomp hC hα A.property with ⟨b, hb⟩ | ⟨L, hL, G, hG, -, hAG⟩
     · exact ⟨Sum.inl b, hb⟩
     · exact ⟨Sum.inr ⟨⟨L, fun l ↦ ⟨G l, hG l⟩⟩,
         @PaperLib.Order.isSigmaScattered_of_countable _ _ hL⟩, hAG⟩
@@ -150,25 +150,25 @@ private theorem lvl_bqo_step (hC : HypC C) {α : Ordinal.{u}} (hα : α.card ≤
   cases h with
   | @inl a b hab =>
     subst hab
-    exact (hA : Equi A.1 (DD C α a)).1.trans (hB : Equi B.1 (DD C α a)).2
+    exact (hA : Equi A.val (DD C α a)).1.trans (hB : Equi B.val (DD C α a)).2
   | @inr Φ Ψ hΦΨ =>
-    exact (hA : Equi A.1 Φ.sum).1.trans ((CSCode.emb_of_le hΦΨ).trans (hB : Equi B.1 Ψ.sum).2)
+    exact (hA : Equi A.val Φ.sum).1.trans ((CSCode.emb_of_le hΦΨ).trans (hB : Equi B.val Ψ.sum).2)
 
 /-- Orders with at most one point are bqo (code: nonempty or not). -/
 private theorem bqo_le_punit {P : LinOrd.{u} → Prop} (hP : ∀ X, P X → Emb X PUnit.{u + 1}) :
     BetterQuasiOrderedLE (EmbQ P) := by
   classical
-  refine IsBQO.of_reflect (fun X : EmbQ P ↦ decide (Nonempty X.1))
+  refine IsBQO.of_reflect (fun X : EmbQ P ↦ decide (Nonempty X.val))
     (fun X Y h ↦ ?_) (bqo_of_wellFoundedLT Bool)
-  by_cases hX : Nonempty X.1
-  · have hY : Nonempty Y.1 := by
+  by_cases hX : Nonempty X.val
+  · have hY : Nonempty Y.val := by
       by_contra hY
       simp only [hX, hY, decide_true, decide_false] at h
       exact absurd h (by decide)
     obtain ⟨y⟩ := hY
     refine Emb.ofStrictMono (fun _ ↦ y) fun a b hab ↦ ?_
-    exact absurd (eq_of_emb_punit (hP _ X.2) a b) hab.ne
-  · have : IsEmpty X.1 := not_nonempty_iff.mp hX
+    exact absurd (eq_of_emb_punit (hP _ X.property) a b) hab.ne
+  · have : IsEmpty X.val := not_nonempty_iff.mp hX
     exact Emb.of_isEmpty
 
 /-- **The lines of rank `< α`** (and orders with at most one point) **are bqo**, if every level
@@ -177,22 +177,23 @@ private theorem low_bqo (hC : HypC C) {α : Ordinal.{u}} (hα : α.card ≤ ℵ�
     (IH : ∀ ξ < α, BetterQuasiOrderedLE (EmbQ (Lvl C ξ))) :
     BetterQuasiOrderedLE (EmbQ (Low C α)) := by
   have : Nonempty C := hC.base.nonempty
-  have hcard : ∀ X : EmbQ (Low C α), (rank C X.1).card ≤ ℵ₁ := fun X ↦
-    (Ordinal.card_le_card (rank_le X.2.lvl)).trans hα
-  refine isBQO_of_rank (fun X : EmbQ (Low C α) ↦ rank C X.1) (fun X Y hXY ↦ ?_)
+  have hcard : ∀ X : EmbQ (Low C α), (rank C X.val).card ≤ ℵ₁ := fun X ↦
+    (Ordinal.card_le_card (rank_le X.property.lvl)).trans hα
+  refine isBQO_of_rank (fun X : EmbQ (Low C α) ↦ rank C X.val) (fun X Y hXY ↦ ?_)
     (fun o ↦ ?_)
-  · exact emb_of_rank_lt hC Y.2.lvl X.2.lvl (hcard Y) hXY
+  · exact emb_of_rank_lt hC Y.property.lvl X.property.lvl (hcard Y) hXY
   · by_cases ho : o < α
-    · refine IsBQO.of_reflect (fun x : {x : EmbQ (Low C α) // rank C x.1 = o} ↦
-        (⟨x.1.1, Eq.mp (congrArg (fun o ↦ Lvl C o x.1.1) x.2) (lvl_rank x.1.2.lvl)⟩ :
+    · refine IsBQO.of_reflect (fun x : {x : EmbQ (Low C α) // rank C x.val = o} ↦
+        (⟨x.val.val, Eq.mp (congrArg (fun o ↦ Lvl C o x.val.val) x.property)
+          (lvl_rank x.val.property.lvl)⟩ :
           EmbQ (Lvl C o))) (fun _ _ h ↦ h) (IH o ho)
-    · have hP : ∀ x : {x : EmbQ (Low C α) // rank C x.1 = o}, Emb x.1.1 PUnit.{u + 1} := by
+    · have hP : ∀ x : {x : EmbQ (Low C α) // rank C x.val = o}, Emb x.val.val PUnit.{u + 1} := by
         intro x
-        rcases x.1.2 with h | ⟨ξ, hξ, hl⟩
+        rcases x.val.property with h | ⟨ξ, hξ, hl⟩
         · exact h
-        · exact absurd ((rank_le hl).trans_lt hξ) (by rw [x.2]; exact ho)
-      exact IsBQO.of_reflect (fun x : {x : EmbQ (Low C α) // rank C x.1 = o} ↦
-        (⟨x.1.1, hP x⟩ : EmbQ (fun X ↦ Emb X PUnit.{u + 1}))) (fun _ _ h ↦ h)
+        · exact absurd ((rank_le hl).trans_lt hξ) (by rw [x.property]; exact ho)
+      exact IsBQO.of_reflect (fun x : {x : EmbQ (Low C α) // rank C x.val = o} ↦
+        (⟨x.val.val, hP x⟩ : EmbQ (fun X ↦ Emb X PUnit.{u + 1}))) (fun _ _ h ↦ h)
         (bqo_le_punit fun _ h ↦ h)
 
 /-- **Every level `𝒜^α`, `α < ω₂`, is bqo under embeddability** ([MR] Thm 4.8, induction
@@ -208,21 +209,21 @@ theorem lvl_bqo (hC : HypC C) :
 /-- **`⋃_{α<ω₂} 𝒜^α` is bqo under embeddability** (rank lemma, `emb_of_rank_lt` and
 `lvl_bqo`). Depends only on `HypC C`. -/
 theorem inH_bqo (hC : HypC C) : BetterQuasiOrderedLE (EmbQ (InH C)) := by
-  have hcard : ∀ X : EmbQ (InH C), (rank C X.1).card ≤ ℵ₁ := fun X ↦
-    let ⟨_, hα, hl⟩ := X.2
+  have hcard : ∀ X : EmbQ (InH C), (rank C X.val).card ≤ ℵ₁ := fun X ↦
+    let ⟨_, hα, hl⟩ := X.property
     (Ordinal.card_le_card (rank_le hl)).trans hα
-  have hlvl : ∀ X : EmbQ (InH C), Lvl C (rank C X.1) X.1 := fun X ↦
-    let ⟨_, _, hl⟩ := X.2
+  have hlvl : ∀ X : EmbQ (InH C), Lvl C (rank C X.val) X.val := fun X ↦
+    let ⟨_, _, hl⟩ := X.property
     lvl_rank hl
-  refine isBQO_of_rank (fun X : EmbQ (InH C) ↦ rank C X.1) (fun X Y hXY ↦ ?_)
+  refine isBQO_of_rank (fun X : EmbQ (InH C) ↦ rank C X.val) (fun X Y hXY ↦ ?_)
     (fun o ↦ ?_)
   · exact emb_of_rank_lt hC (hlvl Y) (hlvl X) (hcard Y) hXY
   · by_cases ho : o.card ≤ ℵ₁
-    · exact IsBQO.of_reflect (fun x : {x : EmbQ (InH C) // rank C x.1 = o} ↦
-        (⟨x.1.1, Eq.mp (congrArg (fun o ↦ Lvl C o x.1.1) x.2) (hlvl x.1)⟩ :
+    · exact IsBQO.of_reflect (fun x : {x : EmbQ (InH C) // rank C x.val = o} ↦
+        (⟨x.val.val, Eq.mp (congrArg (fun o ↦ Lvl C o x.val.val) x.property) (hlvl x.val)⟩ :
           EmbQ (Lvl C o))) (fun _ _ h ↦ h) (lvl_bqo hC o ho)
-    · have : IsEmpty {x : EmbQ (InH C) // rank C x.1 = o} :=
-        ⟨fun x ↦ ho (x.2 ▸ hcard x.1)⟩
+    · have : IsEmpty {x : EmbQ (InH C) // rank C x.val = o} :=
+        ⟨fun x ↦ ho (x.property ▸ hcard x.val)⟩
       exact isBQO_of_isEmpty _
 
 end Papers.martinez_ranero_wqo_aronszajn_lines_2011

@@ -166,10 +166,10 @@ theorem exists_trunc_injOn {δ : Omega1.{u}} (hδ : IsSuccLimit δ) (X : Finset 
       have hlen : p.1.len = p.2.len := (hX _ h1).trans (hX _ h2).symm
       obtain ⟨ζ, hζ, hne'⟩ := exists_trunc_ne hlen ((hX _ h1).symm ▸ hδ) hne
       exact ⟨ζ, (hX _ h1) ▸ hζ, fun _ _ _ ↦ hne'⟩
-    · refine ⟨⊥, bot_lt_iff_ne_bot.mpr fun h0 ↦ hδ.1 (h0 ▸ isMin_bot), fun h1 h2 hne ↦ ?_⟩
+    · refine ⟨⊥, bot_lt_iff_ne_bot.mpr fun h0 ↦ hδ.not_isMin (h0 ▸ isMin_bot), fun h1 h2 hne ↦ ?_⟩
       exact absurd ⟨h1, h2, hne⟩ h
   choose f hf hfsep using hsep
-  have hδbot : (⊥ : Omega1.{u}) < δ := bot_lt_iff_ne_bot.mpr fun h0 ↦ hδ.1 (h0 ▸ isMin_bot)
+  have hδbot : (⊥ : Omega1.{u}) < δ := bot_lt_iff_ne_bot.mpr fun h0 ↦ hδ.not_isMin (h0 ▸ isMin_bot)
   refine ⟨(X ×ˢ X).sup f, (Finset.sup_lt_iff hδbot).mpr fun p _ ↦ hf p, fun α hα x hx x' hx'
     heq ↦ ?_⟩
   by_contra hne

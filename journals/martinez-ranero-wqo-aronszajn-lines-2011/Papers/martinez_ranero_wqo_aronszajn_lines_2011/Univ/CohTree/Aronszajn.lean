@@ -68,9 +68,9 @@ theorem countable_of_isChain_cohTree {C : Set (Node.{u} Bool)} (hCT : C ⊆ cohT
     rcases hC hd (hcC p) hne with h | h
     · exact EndExtensionTree.val_eq_of_le h hp
     · exact (EndExtensionTree.val_eq_of_le h (hpc p)).symm
-  have hBr : ∀ γ : Omega1.{u}, (⟨γ, fun p ↦ B p.1⟩ : Node.{u} Bool) ∈ cohTree := by
+  have hBr : ∀ γ : Omega1.{u}, (⟨γ, fun p ↦ B p.val⟩ : Node.{u} Bool) ∈ cohTree := by
     intro γ
-    have hle : (⟨γ, fun p ↦ B p.1⟩ : Node.{u} Bool) ≤ c γ :=
+    have hle : (⟨γ, fun p ↦ B p.val⟩ : Node.{u} Bool) ≤ c γ :=
       ⟨(hpc γ).le, fun i hi ↦ (hagree (c γ) (hcC γ) i (hi.trans (hpc γ))).symm⟩
     exact isLowerSet_cohTree hle (hCT (hcC γ))
   -- Step 5.3: the Claim `B↾ι(α,0) =* b_α`.
@@ -118,7 +118,7 @@ theorem countable_of_isChain_cohTree {C : Set (Node.{u} Bool)} (hCT : C ⊆ cohT
   obtain ⟨α, hα⟩ := Omega1.exists_gt_of_countable (countable_range fun k ↦ (g k : Omega1.{u}))
   refine hAinf (((hdα α).union (eSeq_finite α n)).subset ?_)
   rintro η ⟨k, rfl⟩
-  have hdη : d (g k) = n := (g k).2
+  have hdη : d (g k) = n := (g k).property
   by_cases h : d (g k) = eSeq α (g k)
   · exact Or.inr ⟨hα _ ⟨k, rfl⟩, by rw [← h, hdη]⟩
   · exact Or.inl ⟨hα _ ⟨k, rfl⟩, h⟩

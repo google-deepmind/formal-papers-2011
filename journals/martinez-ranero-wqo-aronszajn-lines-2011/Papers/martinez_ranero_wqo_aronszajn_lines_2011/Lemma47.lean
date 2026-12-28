@@ -118,7 +118,8 @@ private theorem core_zero (hC : HypC C) (b : Bool) {I : Type u} [LinearOrder I]
   · left
     have e2 : Emb (Bse C b) X := (hC.isBase b).minimal_set hI X hX
     have e3 : Emb X (Σₗ i, A i) := Emb.ofStrictMono
-      (fun x ↦ toLex (⟨x.1, Classical.choice x.2⟩ : Σ i, A i)) fun _ _ h ↦ Sigma.Lex.left _ _ h
+      (fun x ↦ toLex (⟨x.val, Classical.choice x.property⟩ : Σ i, A i))
+      fun _ _ h ↦ Sigma.Lex.left _ _ h
     have e0 : Emb (DD C 0 b) (Bse C b) := by
       refine (DD_emb_lex hC b (Y := PUnit.{u + 1}) fun k ↦ ?_).trans emb_lex_punit
       rcases k with _ | ⟨b', x⟩
@@ -179,7 +180,7 @@ private theorem core_succ (hC : HypC C) {β : Ordinal.{u}} (hα : (Order.succ β
   · right
     refine cs_of_regroup ((hC.isBase b).real' hI) A X hX (fun y _ ↦ hA y) fun S _ hSY ↦ ?_
     have hAi : ∀ i : S, Emb (A i) (DD C β b) := fun i ↦ by
-      have hiX : i.1 ∉ X := fun h ↦ hSY _ h i.2
+      have hiX : i.val ∉ X := fun h ↦ hSY _ h i.property
       rcases low_succ (hA i) with h1 | h
       · exact h1.trans (punit_emb_DD hC β b)
       · rcases Gβ.tri _ h with ⟨b', hb'⟩ | hcs
@@ -194,8 +195,8 @@ private theorem core_succ (hC : HypC C) {β : Ordinal.{u}} (hα : (Order.succ β
   · left
     have e1 : Emb (Bse C b) X := (hC.isBase b).minimal_set hI X hX
     have e2 : Emb ((Bse C b) ×ₗ DD C β (!b)) (Σₗ i, A i) :=
-      (emb_lex e1 (emb_refl _)).trans ((emb_lex_sigma (A := fun x : X ↦ (A x.1 : Type u))
-        fun x ↦ x.2).trans (emb_sigma_reindex (A := fun i ↦ (A i : Type u))
+      (emb_lex e1 (emb_refl _)).trans ((emb_lex_sigma (A := fun x : X ↦ (A x.val : Type u))
+        fun x ↦ x.property).trans (emb_sigma_reindex (A := fun i ↦ (A i : Type u))
           (OrderEmbedding.subtype (· ∈ X))))
     exact (DD_succ_emb hC hβ b).trans e2
 
@@ -240,8 +241,8 @@ private theorem core_limit (hC : HypC C) (hlim : Order.IsSuccLimit α) (IH : ∀
     have hY : Y.Countable := hZ.biUnion fun z _ ↦ (hTp2 z).union (hTm2 z)
     refine cs_of_regroup ((hC.isBase b).real' hI) A Y hY (fun y _ ↦ hA y) fun S hS hSY ↦ ?_
     rcases S.eq_empty_or_nonempty with rfl | ⟨s, hs⟩
-    · exact Or.inl (Emb.ofStrictMono (fun p ↦ absurd (ofLex p).1.2 (Set.notMem_empty _))
-        fun p ↦ absurd (ofLex p).1.2 (Set.notMem_empty _))
+    · exact Or.inl (Emb.ofStrictMono (fun p ↦ absurd (ofLex p).1.property (Set.notMem_empty _))
+        fun p ↦ absurd (ofLex p).1.property (Set.notMem_empty _))
     obtain ⟨y2, hy2, hsy2⟩ := hTp3 (rep s) s rfl
     obtain ⟨y1, hy1, hy1s⟩ := hTm3 (rep s) s rfl
     have hy2Y : y2 ∈ Y := Set.mem_biUnion (x := rep s) ⟨s, rfl⟩ (Or.inl hy2)
@@ -258,7 +259,7 @@ private theorem core_limit (hC : HypC C) (hlim : Order.IsSuccLimit α) (IH : ∀
     refine Low.of_lvl (ξ := Order.succ ζ) ?_ (hlim.succ_lt hζ)
     exact Lvl.sum S (emb_C_or_dual_iff.mpr ⟨b, Emb.trans ⟨OrderEmbedding.subtype _⟩ hI⟩)
       (fun i ↦ A i) (fun _ ↦ ζ) (fun _ ↦ Order.lt_succ ζ)
-      (fun i ↦ hlvl i (Set.Icc_subset_uIcc (hsub i.2))) (emb_refl _)
+      (fun i ↦ hlvl i (Set.Icc_subset_uIcc (hsub i.property))) (emb_refl _)
   · -- uncountably many classes: `D^σ_α` embeds via the gaps between classes
     left
     obtain ⟨ψ⟩ : Emb ((Bse C b) ×ₗ Bool) Z :=
@@ -371,8 +372,8 @@ private theorem incomp_step (hC : HypC C) (hα : α.card ≤ ℵ₁) (IH : ∀ �
     obtain ⟨m, hmF, hm⟩ := convex_hit (hC.isBase b).uncountable (sInj_injective (hC.isBase b))
       (gLab_spec hα) F hFconv hFc k
     have hm' : labD C α b m = k := hm
-    have e : Emb (P C α (labD C α b m)) (Σₗ m : F, P C α (labD C α b m.1)) :=
-      emb_block (A := fun m : F ↦ (P C α (labD C α b m.1) : Type u)) ⟨m, hmF⟩
+    have e : Emb (P C α (labD C α b m)) (Σₗ m : F, P C α (labD C α b m.val)) :=
+      emb_block (A := fun m : F ↦ (P C α (labD C α b m.val) : Type u)) ⟨m, hmF⟩
     rw [hm'] at e
     exact e.trans hFn
   have hFn' := hFn
@@ -380,8 +381,8 @@ private theorem incomp_step (hC : HypC C) (hα : α.card ≤ ℵ₁) (IH : ∀ �
   rcases labD C α (!b) n with _ | ⟨b', x⟩
   · -- the target piece is a point, but `F` has at least two points
     intro _ hFn'
-    have hF2 : Emb F (Σₗ m : F, P C α (labD C α b m.1)) := Emb.ofStrictMono
-      (fun m ↦ toLex (⟨m, Classical.choice (this m.1)⟩ : Σ m : F, P C α (labD C α b m.1)))
+    have hF2 : Emb F (Σₗ m : F, P C α (labD C α b m.val)) := Emb.ofStrictMono
+      (fun m ↦ toLex (⟨m, Classical.choice (this m.val)⟩ : Σ m : F, P C α (labD C α b m.val)))
       fun _ _ h ↦ Sigma.Lex.left _ _ h
     exact not_emb_punit_of_not_countable (by rwa [Set.countable_coe_iff]) (hF2.trans hFn')
   · -- the target piece is `D^{b'}_γ`, `γ < α`; but `D^{-b'}_γ` also embeds into it

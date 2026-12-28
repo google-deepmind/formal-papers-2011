@@ -111,7 +111,7 @@ theorem exists_ne_len_eq_of_not_countable {T Z : Set (Node.{u} Bool)} (hT : IsAT
   have hle : min s.len s'.len ≤ s.len := min_le_left _ _
   have hle' : min s.len s'.len ≤ s'.len := min_le_right _ _
   have hne : s.trunc (min s.len s'.len) ≠ s'.trunc (min s.len s'.len) := by
-    rw [Ne, Node.trunc_eq_trunc_iff hle hle', ← Ne, ← nonempty_iff_ne_empty]
+    rw [Ne, Node.trunc_eq_trunc_iff hle hle', ← Ne, ne_empty_iff_nonempty]
     exact ⟨Node.delta s s', Univ.Node.delta_mem_diff hinc,
       lt_min (Node.delta_lt_len_left hinc) (Node.delta_lt_len_right hinc)⟩
   refine ⟨_, ⟨s, hs, Univ.Node.trunc_le s _⟩, _, ⟨s', hs', Univ.Node.trunc_le s' _⟩, hne, ?_⟩

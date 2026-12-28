@@ -152,15 +152,15 @@ theorem IsZFClub.diagInter {C : ZFSet.{u} → ZFSet.{u}} (hC : ∀ x ∈ X, IsZF
     IsZFClub X (zfDiagInter X C) := by
   refine isZFClub_iff.mpr ⟨fun P hP ↦ (mem_zfDiagInter.mp hP).1, ?_⟩
   have heq : {a : Set.CountableSubset (Sub X) | ofSub a ∈ zfDiagInter X C} =
-      Set.CountableSubset.diagInter fun x : Sub X ↦ {a | ofSub a ∈ C x.1} := by
+      Set.CountableSubset.diagInter fun x : Sub X ↦ {a | ofSub a ∈ C x.val} := by
     ext a
     rw [Set.mem_ofPred_eq, mem_zfDiagInter, mem_diagInter_iff]
-    refine ⟨fun h x hx ↦ h.2 x.1 (val_mem_ofSub.mpr hx),
+    refine ⟨fun h x hx ↦ h.2 x.val (val_mem_ofSub.mpr hx),
       fun h ↦ ⟨⟨ofSub_subset a, countable_ofSub a⟩, fun y hy ↦ ?_⟩⟩
     obtain ⟨hyX, hya⟩ := mem_ofSub.mp hy
     exact h ⟨y, hyX⟩ hya
   rw [heq]
-  exact IsClub.diagInter fun x ↦ (hC x.1 x.2).isClub
+  exact IsClub.diagInter fun x ↦ (hC x.val x.property).isClub
 
 /-! ### Clubs are nonempty and stationary; stationary sets meet clubs stationarily -/
 

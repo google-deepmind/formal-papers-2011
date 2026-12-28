@@ -226,16 +226,17 @@ theorem exists_injOn_of_countable_fibers (hS : ¬ S.Countable) (f : Γ → β)
     have hsub : S ⊆ ⋃ b ∈ f '' S, {ξ | ξ ∈ S ∧ f ξ = b} := fun ξ hξ ↦
       mem_iUnion₂.mpr ⟨f ξ, mem_image_of_mem f hξ, hξ, rfl⟩
     exact (hc.biUnion fun b _ ↦ hf b).mono hsub
-  refine ⟨range fun b : f '' S ↦ g b.1 b.2, ?_, ?_, ?_⟩
+  refine ⟨range fun b : f '' S ↦ g b.val b.property, ?_, ?_, ?_⟩
   · rintro _ ⟨b, rfl⟩
-    exact hgS b.1 b.2
+    exact hgS b.val b.property
   · intro hc
     apply himg
     exact (hc.image f).mono (by
       intro b hb
       exact ⟨g b hb, ⟨⟨b, hb⟩, rfl⟩, hgf b hb⟩)
   · rintro _ ⟨b, rfl⟩ _ ⟨b', rfl⟩ h
-    have hbb : b = b' := Subtype.ext (by rw [← hgf b.1 b.2, ← hgf b'.1 b'.2]; exact h)
+    have hbb : b = b' :=
+      Subtype.ext (by rw [← hgf b.val b.property, ← hgf b'.val b'.property]; exact h)
     subst hbb
     rfl
 

@@ -65,7 +65,7 @@ theorem isClub_not_isMin : IsClub {ν : Omega1.{u} | ¬ IsMin ν} :=
 /-- The strict accumulation points of `ω₁` itself are exactly the (nonzero) limits. -/
 theorem acc_univ : acc (univ : Set Omega1.{u}) = {ν | Order.IsSuccLimit ν} := by
   ext ν
-  refine ⟨isSuccLimit_of_mem_acc, fun hν ↦ ⟨hν.1, fun η hη ↦ ?_⟩⟩
+  refine ⟨isSuccLimit_of_mem_acc, fun hν ↦ ⟨hν.not_isMin, fun η hη ↦ ?_⟩⟩
   exact ⟨Order.succ η, mem_univ _, Order.lt_succ η, hν.succ_lt hη⟩
 
 /-- Strictness of `acc` (Decision D-acc): a successor is never a strict accumulation point. -/
@@ -99,7 +99,7 @@ theorem cl_empty (T : Set (Node.{u} β)) : cl T ∅ = ∅ := by
   refine eq_empty_of_forall_notMem fun t ht ↦ ?_
   rcases ht with ht | ⟨-, hlim, hall⟩
   · exact notMem_empty t ht
-  · obtain ⟨ν, hν⟩ := not_isMin_iff.mp hlim.1
+  · obtain ⟨ν, hν⟩ := not_isMin_iff.mp hlim.not_isMin
     exact notMem_empty _ (hall ν hν)
 
 theorem subset_cl (T U : Set (Node.{u} β)) : U ⊆ cl T U :=
@@ -157,7 +157,7 @@ theorem isPruned_univ [Nonempty β] : IsPruned (univ : Set (Node.{u} β)) := by
   intro s _ γ hγ
   obtain ⟨b⟩ := ‹Nonempty β›
   classical
-  refine ⟨⟨γ, fun i ↦ if h : i.1 < s.len then s.val ⟨i.1, h⟩ else b⟩, mem_univ _,
+  refine ⟨⟨γ, fun i ↦ if h : i.val < s.len then s.val ⟨i.val, h⟩ else b⟩, mem_univ _,
     ⟨hγ, fun i hi ↦ ?_⟩, rfl⟩
   simp [hi]
 
@@ -277,7 +277,7 @@ theorem meets_subset {X : Set (Node.{u} β)} (hX : IsLowerSet X) : meets X ⊆ X
 
 /-- An uncountable set is nonempty. -/
 theorem nonempty_of_not_countable {α : Type*} {s : Set α} (hs : ¬ s.Countable) : s.Nonempty :=
-  nonempty_iff_ne_empty.mpr fun he ↦ hs (he ▸ countable_empty)
+  ne_empty_iff_nonempty.mp fun he ↦ hs (he ▸ countable_empty)
 
 section Lines
 
@@ -304,7 +304,7 @@ theorem isNonStationary_of_countable {L : Type u} [LinearOrder L] [Countable L] 
     IsNonStationary L := by
   refine ⟨fun _ ↦ univ, fun _ ↦ countable_univ, monotone_const, fun l hl ↦ ?_,
     iUnion_const univ, fun _ x hx ↦ (hx (mem_univ x)).elim⟩
-  obtain ⟨ξ, hξ⟩ := not_isMin_iff.mp hl.1
+  obtain ⟨ξ, hξ⟩ := not_isMin_iff.mp hl.not_isMin
   exact (eq_univ_of_forall fun x ↦ mem_iUnion₂.mpr ⟨ξ, hξ, mem_univ x⟩).symm
 
 /-- `ω₁` is not non-stationary: in a well-order every convex component has a least element. So

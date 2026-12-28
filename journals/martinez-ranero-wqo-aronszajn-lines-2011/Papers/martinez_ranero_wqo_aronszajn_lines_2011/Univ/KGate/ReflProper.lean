@@ -273,28 +273,28 @@ theorem exists_club_strong_master_refl (hT : IsATree T) (hFl : ∀ A ∈ F, IsLo
     exists_surjective_nat ↥((trace W : CountableSubset (KX.{u} β)) : Set (KX.{u} β))
   have hstep : ∀ (n : ℕ) (p : ReflCond T F τ i), (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W →
       ∃ q : ReflCond T F τ i, (Sum.inr q : I ⊕ ReflCond T F τ i) ∈ W ∧ q ≤ p ∧
-        p.top < q.top ∧ q ∈ D (enumI n).1 ∧ (enumM n).1 ∈ q.ch q.top ∧
+        p.top < q.top ∧ q ∈ D (enumI n).val ∧ (enumM n).val ∈ q.ch q.top ∧
         ∀ ξ, p.top < ξ → ξ ≤ q.top → q.ch ξ ∈ SigmaK T F τ i (trace W) :=
-    fun n p hp ↦ exists_step hT hFl hτ he_le he_mem hW hp (enumI n).2 (enumM n).2
+    fun n p hp ↦ exists_step hT hFl hτ he_le he_mem hW hp (enumI n).property (enumM n).property
   -- Step 4: the fusion sequence (`stepFn`).
   let stepFn : ℕ → {p : ReflCond T F τ i // (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W} →
       {p : ReflCond T F τ i // (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W} := fun n acc ↦
-    ⟨(hstep n acc.1 acc.2).choose, (hstep n acc.1 acc.2).choose_spec.1⟩
+    ⟨(hstep n acc.val acc.property).choose, (hstep n acc.val acc.property).choose_spec.1⟩
   let seq : ℕ → {p : ReflCond T F τ i // (Sum.inr p : I ⊕ ReflCond T F τ i) ∈ W} :=
     fun n ↦ Nat.rec ⟨p₀, hp₀W⟩ stepFn n
-  let pseq : ℕ → ReflCond T F τ i := fun n ↦ (seq n).1
-  have hspec : ∀ n, pseq (n + 1) = (hstep n (seq n).1 (seq n).2).choose := fun _ ↦ rfl
+  let pseq : ℕ → ReflCond T F τ i := fun n ↦ (seq n).val
+  have hspec : ∀ n, pseq (n + 1) = (hstep n (seq n).val (seq n).property).choose := fun _ ↦ rfl
   have hdec : ∀ n, pseq (n + 1) ≤ pseq n := fun n ↦ by
-    rw [hspec]; exact (hstep n (seq n).1 (seq n).2).choose_spec.2.1
+    rw [hspec]; exact (hstep n (seq n).val (seq n).property).choose_spec.2.1
   have hinc : ∀ n, (pseq n).top < (pseq (n + 1)).top := fun n ↦ by
-    rw [hspec]; exact (hstep n (seq n).1 (seq n).2).choose_spec.2.2.1
-  have hmemD : ∀ n, pseq (n + 1) ∈ D (enumI n).1 := fun n ↦ by
-    rw [hspec]; exact (hstep n (seq n).1 (seq n).2).choose_spec.2.2.2.1
-  have hmemM : ∀ n, (enumM n).1 ∈ (pseq (n + 1)).ch (pseq (n + 1)).top := fun n ↦ by
-    rw [hspec]; exact (hstep n (seq n).1 (seq n).2).choose_spec.2.2.2.2.1
+    rw [hspec]; exact (hstep n (seq n).val (seq n).property).choose_spec.2.2.1
+  have hmemD : ∀ n, pseq (n + 1) ∈ D (enumI n).val := fun n ↦ by
+    rw [hspec]; exact (hstep n (seq n).val (seq n).property).choose_spec.2.2.2.1
+  have hmemM : ∀ n, (enumM n).val ∈ (pseq (n + 1)).ch (pseq (n + 1)).top := fun n ↦ by
+    rw [hspec]; exact (hstep n (seq n).val (seq n).property).choose_spec.2.2.2.2.1
   have hrefl_seq : ∀ n ξ, (pseq n).top < ξ → ξ ≤ (pseq (n + 1)).top →
       (pseq (n + 1)).ch ξ ∈ SigmaK T F τ i (trace W) := fun n ↦ by
-    rw [hspec]; exact (hstep n (seq n).1 (seq n).2).choose_spec.2.2.2.2.2
+    rw [hspec]; exact (hstep n (seq n).val (seq n).property).choose_spec.2.2.2.2.2
   -- (L1): `M_W = ⋃ₙ p̂ₙ` (`hM_union`).
   have hM_union : ((trace W : CountableSubset (KX.{u} β)) : Set (KX.{u} β)) =
       ⋃ n, ((pseq n).ch (pseq n).top : Set (KX.{u} β)) := by
@@ -305,13 +305,13 @@ theorem exists_club_strong_master_refl (hT : IsATree T) (hFl : ∀ A ∈ F, IsLo
       obtain ⟨n, hn⟩ := henumM ⟨x, hxM⟩
       exact ⟨n + 1, by simpa [hn] using hmemM n⟩
     · rintro ⟨n, hx⟩
-      exact top_le_trace hW (seq n).2 hx
+      exact top_le_trace hW (seq n).property hx
   -- Step 5: the master condition `q* := lim((p_n), M_W)` (`q_lim`).
   let q_lim := lim pseq hdec hinc (trace W) hM_union hrefl_seq
   refine ⟨q_lim, lim_le pseq hdec hinc (trace W) hM_union hrefl_seq 0, fun a haW ↦ ?_⟩
   obtain ⟨n, hn⟩ := henumI ⟨a, haW⟩
-  have heq : (enumI n).1 = a := congrArg Subtype.val hn
-  exact ⟨pseq (n + 1), heq ▸ hmemD n, (seq (n + 1)).2,
+  have heq : (enumI n).val = a := congrArg Subtype.val hn
+  exact ⟨pseq (n + 1), heq ▸ hmemD n, (seq (n + 1)).property,
     lim_le pseq hdec hinc (trace W) hM_union hrefl_seq (n + 1)⟩
 
 /-- **Corollary K3′** (K §3.7 Step 6; `isProper_mrpCond`): `𝒫_i` is proper. The hypothesis

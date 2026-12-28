@@ -72,7 +72,7 @@ theorem InH.of_emb {A B : LinOrd.{u}} (h : InH C A) (hBA : Emb B A) : InH C B :=
 /-- `InHS C` is closed under subsets. -/
 theorem InHS.mono {X : Type u} [LinearOrder X] {S T : Set X} (h : InHS C T) (hST : S ⊆ T) :
     InHS C S :=
-  InH.of_emb h (Emb.ofStrictMono (fun x : S ↦ (⟨x.1, hST x.2⟩ : T)) fun _ _ h ↦ h)
+  InH.of_emb h (Emb.ofStrictMono (fun x : S ↦ (⟨x.val, hST x.property⟩ : T)) fun _ _ h ↦ h)
 
 /-- Suborders of `C` and of `C*` are in `InH C`. -/
 theorem inH_of_emb_base {A : LinOrd.{u}} (h : Emb A C ∨ Emb A Cᵒᵈ) : InH C A :=
@@ -148,12 +148,12 @@ theorem convex_nested_above {X : Type*} [LinearOrder X] {S T : Set X} (hS : S.Or
 theorem inH_union (hC : HypC C) {X : Type u} [LinearOrder X] {S T : Set X}
     (hS : S.OrdConnected) (hT : T.OrdConnected) {y : X} (hyS : y ∈ S) (hyT : y ∈ T)
     (hS' : InHS C S) (hT' : InHS C T) : InHS C (S ∪ T) := by
-  let φ : (S ∪ T : Set X) → ULift.{u} Bool := fun p ↦ ULift.up (decide (y < p.1))
+  let φ : (S ∪ T : Set X) → ULift.{u} Bool := fun p ↦ ULift.up (decide (y < p.val))
   have hφ : Monotone φ := by
     intro a b hab
-    change decide (y < a.1) ≤ decide (y < b.1)
-    by_cases ha : y < a.1
-    · have hb : y < b.1 := ha.trans_le hab
+    change decide (y < a.val) ≤ decide (y < b.val)
+    by_cases ha : y < a.val
+    · have hb : y < b.val := ha.trans_le hab
       simp [ha, hb]
     · simp [ha]
   refine InH.of_emb_sigma hC (Or.inl (hC.base.countable (ULift.{u} Bool))) _ (fun b ↦ ?_)
@@ -161,27 +161,27 @@ theorem inH_union (hC : HypC C) {X : Type u} [LinearOrder X] {S T : Set X}
   obtain ⟨b⟩ := b
   cases b with
   | false =>
-    have hsub : ∀ p : {p : (S ∪ T : Set X) // φ p = ULift.up false}, p.1.1 ≤ y := fun p ↦
-      not_lt.mp (by simpa [φ] using congrArg ULift.down p.2)
+    have hsub : ∀ p : {p : (S ∪ T : Set X) // φ p = ULift.up false}, p.val.val ≤ y := fun p ↦
+      not_lt.mp (by simpa [φ] using congrArg ULift.down p.property)
     rcases convex_nested_below hS hT hyS hyT with h | h
-    · refine hS'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.1.1, ?_⟩ : S)) fun _ _ h ↦ h)
-      rcases p.1.2 with hp | hp
+    · refine hS'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.val.val, ?_⟩ : S)) fun _ _ h ↦ h)
+      rcases p.val.property with hp | hp
       · exact hp
       · exact h _ hp (hsub p)
-    · refine hT'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.1.1, ?_⟩ : T)) fun _ _ h ↦ h)
-      rcases p.1.2 with hp | hp
+    · refine hT'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.val.val, ?_⟩ : T)) fun _ _ h ↦ h)
+      rcases p.val.property with hp | hp
       · exact h _ hp (hsub p)
       · exact hp
   | true =>
-    have hsub : ∀ p : {p : (S ∪ T : Set X) // φ p = ULift.up true}, y ≤ p.1.1 := fun p ↦
-      (by simpa [φ] using congrArg ULift.down p.2 : y < p.1.1).le
+    have hsub : ∀ p : {p : (S ∪ T : Set X) // φ p = ULift.up true}, y ≤ p.val.val := fun p ↦
+      (by simpa [φ] using congrArg ULift.down p.property : y < p.val.val).le
     rcases convex_nested_above hS hT hyS hyT with h | h
-    · refine hS'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.1.1, ?_⟩ : S)) fun _ _ h ↦ h)
-      rcases p.1.2 with hp | hp
+    · refine hS'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.val.val, ?_⟩ : S)) fun _ _ h ↦ h)
+      rcases p.val.property with hp | hp
       · exact hp
       · exact h _ hp (hsub p)
-    · refine hT'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.1.1, ?_⟩ : T)) fun _ _ h ↦ h)
-      rcases p.1.2 with hp | hp
+    · refine hT'.of_emb (Emb.ofStrictMono (fun p ↦ (⟨p.val.val, ?_⟩ : T)) fun _ _ h ↦ h)
+      rcases p.val.property with hp | hp
       · exact h _ hp (hsub p)
       · exact hp
 

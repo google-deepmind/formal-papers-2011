@@ -336,12 +336,12 @@ theorem exists_master (hA : Order.IsAronszajnLine A) (hD : Order.IsAronszajnLine
       · exact (Finset.mem_filter.mp hb).2
     · exact (Finset.mem_filter.mp hb).2
   have hδbot : (⊥ : Omega1.{u}) < δ :=
-    bot_lt_iff_ne_bot.mpr fun h ↦ hδlim.1 (h ▸ isMin_bot)
+    bot_lt_iff_ne_bot.mpr fun h ↦ hδlim.not_isMin (h ▸ isMin_bot)
   have hFδ : F.sup id < δ := (Finset.sup_lt_iff hδbot).mpr hFlt
   obtain ⟨γs, hγs1, hγs2⟩ : ∃ γs, F.sup id < γs ∧ γs < δ := by
     by_contra h
     push Not at h
-    exact hδlim.2 (F.sup id) ⟨hFδ, fun c h1 h2 ↦ not_lt.mpr (h c h1) h2⟩
+    exact hδlim.isSuccPrelimit (F.sup id) ⟨hFδ, fun c h1 h2 ↦ not_lt.mpr (h c h1) h2⟩
   have hFγ : ∀ b ∈ F, b < γs := fun b hb ↦ (Finset.le_sup (f := id) hb).trans_lt hγs1
   have hcF : ∀ ε ∈ r'.c, ε < δ → ε ∈ F := fun ε hε h ↦
     Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hε, h⟩))

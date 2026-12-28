@@ -55,7 +55,7 @@ theorem exists_injective_omega1 {α : Type u} {S : Set α} (hS : ¬ S.Countable)
     rw [mk_toType, card_ord, aleph_one_le_iff, lt_iff_not_ge, le_aleph0_iff_set_countable]
     exact hS
   obtain ⟨e⟩ := (Cardinal.le_def _ _).mp h1
-  exact ⟨fun ν ↦ (e ν).1, fun _ _ h ↦ e.injective (Subtype.ext h), fun ν ↦ (e ν).2⟩
+  exact ⟨fun ν ↦ (e ν).val, fun _ _ h ↦ e.injective (Subtype.ext h), fun ν ↦ (e ν).property⟩
 
 section QPoset
 
@@ -72,14 +72,14 @@ variable {F : Set α} {R : α → α → Prop}
 
 /-- The finite set of a condition. -/
 def set (q : QPoset F R) : Finset α :=
-  (OrderDual.ofDual q).1
+  (OrderDual.ofDual q).val
 
 theorem set_subset (q : QPoset F R) : (q.set : Set α) ⊆ F :=
-  (OrderDual.ofDual q).2.1
+  (OrderDual.ofDual q).property.1
 
 theorem rel_of_mem (q : QPoset F R) {x y : α} (hx : x ∈ q.set) (hy : y ∈ q.set) (hxy : x ≠ y) :
     R x y :=
-  (OrderDual.ofDual q).2.2 x hx y hy hxy
+  (OrderDual.ofDual q).property.2 x hx y hy hxy
 
 theorem le_iff {q q' : QPoset F R} : q ≤ q' ↔ q'.set ⊆ q.set :=
   Iff.rfl

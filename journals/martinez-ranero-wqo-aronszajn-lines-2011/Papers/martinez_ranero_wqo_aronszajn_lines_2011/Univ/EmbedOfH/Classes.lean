@@ -53,7 +53,7 @@ theorem nonempty_orderEmbedding_real_of_separated {L : Type*} [LinearOrder L] (S
   let φ : L → ℝ := fun r ↦ ∑' n, (T r).indicator w n
   have hsum : ∀ r, Summable ((T r).indicator w) := fun r ↦ hw.indicator _
   refine ⟨OrderEmbedding.ofStrictMono (fun r : R ↦ φ r) fun r r' hrr' ↦ ?_⟩
-  obtain ⟨d, hd, h1, h2⟩ := hsep r.1 r.2 r'.1 r'.2 hrr'
+  obtain ⟨d, hd, h1, h2⟩ := hsep r.val r.property r'.val r'.property hrr'
   refine Summable.tsum_lt_tsum (i := e ⟨d, hd⟩) (fun n ↦ ?_) ?_ (hsum _) (hsum _)
   · by_cases hn : n ∈ T r
     · have hn' : n ∈ T r' := by

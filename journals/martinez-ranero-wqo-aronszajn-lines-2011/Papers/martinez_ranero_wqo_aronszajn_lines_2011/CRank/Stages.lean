@@ -71,7 +71,7 @@ theorem le_succStep (r : Setoid A) : r ≤ succStep C r := by
 variable (A) in
 /-- **The stages of [MR] Definition 4.2**: `stage C A α x y` means `y ∈ c_α(x)`. -/
 noncomputable def stage (α : Ordinal.{w}) : Setoid A :=
-  Ordinal.limitRecOn α ⊥ (fun _ r ↦ succStep C r) fun α _ IH ↦ ⨆ β : Set.Iio α, IH β.1 β.2
+  Ordinal.limitRecOn α ⊥ (fun _ r ↦ succStep C r) fun α _ IH ↦ ⨆ β : Set.Iio α, IH β.val β.property
 
 theorem stage_zero : stage C A 0 = ⊥ := Ordinal.limitRecOn_zero ..
 
@@ -79,7 +79,7 @@ theorem stage_add_one (α : Ordinal.{w}) : stage C A (α + 1) = succStep C (stag
   Ordinal.limitRecOn_add_one ..
 
 theorem stage_limit {α : Ordinal.{w}} (hα : IsSuccLimit α) :
-    stage C A α = ⨆ β : Set.Iio α, stage C A β.1 :=
+    stage C A α = ⨆ β : Set.Iio α, stage C A β.val :=
   Ordinal.limitRecOn_limit _ _ _ _ hα
 
 /-- The stages increase. -/
@@ -114,15 +114,15 @@ instance instIsConvexSetoidStage (α : Ordinal.{w}) : IsConvexSetoid (stage C A 
     rw [stage_limit C hγ]
     have : Nonempty (Set.Iio γ) := ⟨⟨0, hγ.bot_lt⟩⟩
     exact isConvexSetoid_iSup_of_directed
-      (Monotone.directed_le fun a b h ↦ stage_mono C h) fun β ↦ ih β.1 β.2
+      (Monotone.directed_le fun a b h ↦ stage_mono C h) fun β ↦ ih β.val β.property
 
 /-- At a limit, the stage is the union of the earlier stages. -/
 theorem stage_limit_apply {α : Ordinal.{w}} (hα : IsSuccLimit α) {x y : A} :
     stage C A α x y ↔ ∃ β < α, stage C A β x y := by
   have : Nonempty (Set.Iio α) := ⟨⟨0, hα.bot_lt⟩⟩
-  rw [stage_limit C hα, iSup_apply_of_directed (f := fun β : Set.Iio α ↦ stage C A β.1)
+  rw [stage_limit C hα, iSup_apply_of_directed (f := fun β : Set.Iio α ↦ stage C A β.val)
     (Monotone.directed_le fun a b h ↦ stage_mono C h)]
-  exact ⟨fun ⟨β, h⟩ ↦ ⟨β.1, β.2, h⟩, fun ⟨β, hβ, h⟩ ↦ ⟨⟨β, hβ⟩, h⟩⟩
+  exact ⟨fun ⟨β, h⟩ ↦ ⟨β.val, β.property, h⟩, fun ⟨β, hβ, h⟩ ↦ ⟨⟨β, hβ⟩, h⟩⟩
 
 /-- At a successor, the stage is one condensation step of the previous stage. -/
 theorem stage_add_one_eq (β : Ordinal.{w}) : stage C A (β + 1) = condSetoid C (stage C A β) := by

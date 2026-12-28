@@ -142,8 +142,8 @@ private theorem inHS_of_hrel (hC : HypC C) (hA : Order.IsAronszajnLine A ∨ Cou
   by_cases hr : ∃ y ∈ Y, π' y = r
   · obtain ⟨y, hy, rfl⟩ := hr
     have : Subsingleton {k // π' k = π' y} := ⟨fun a b ↦ Subtype.ext <|
-      (hinj y hy a.1 (congrArg (fun r ↦ r.down.1) a.2)).trans
-        (hinj y hy b.1 (congrArg (fun r ↦ r.down.1) b.2)).symm⟩
+      (hinj y hy a.val (congrArg (fun r ↦ r.down.val) a.property)).trans
+        (hinj y hy b.val (congrArg (fun r ↦ r.down.val) b.property)).symm⟩
     exact inH_of_countable hC (inferInstanceAs (Countable {k // π' k = π' y}))
   · push Not at hr
     by_cases hne : Nonempty {k // π' k = r}
@@ -151,17 +151,17 @@ private theorem inHS_of_hrel (hC : HypC C) (hA : Order.IsAronszajnLine A ∨ Cou
       obtain ⟨y₁, hy₁, hy₁k⟩ := hcoi k₀ trivial
       obtain ⟨y₂, hy₂, hy₂k⟩ := hcof k₀ trivial
       have hconv := ordConnected_fiber hπ' r
-      have hlo : ∀ k : {k // π' k = r}, y₁ ≤ k.1 := fun k ↦ by
+      have hlo : ∀ k : {k // π' k = r}, y₁ ≤ k.val := fun k ↦ by
         by_contra hlt
         push Not at hlt
-        exact hr y₁ (Or.inr hy₁) (hconv.out k.2 hk₀ ⟨hlt.le, hy₁k⟩)
-      have hhi : ∀ k : {k // π' k = r}, k.1 ≤ y₂ := fun k ↦ by
+        exact hr y₁ (Or.inr hy₁) (hconv.out k.property hk₀ ⟨hlt.le, hy₁k⟩)
+      have hhi : ∀ k : {k // π' k = r}, k.val ≤ y₂ := fun k ↦ by
         by_contra hlt
         push Not at hlt
-        exact hr y₂ (Or.inl hy₂) (hconv.out hk₀ k.2 ⟨hy₂k, hlt.le⟩)
-      have hH : HRel C y₁.1 y₂.1 := hK _ y₁.2 _ y₂.2
+        exact hr y₂ (Or.inl hy₂) (hconv.out hk₀ k.property ⟨hy₂k, hlt.le⟩)
+      have hH : HRel C y₁.val y₂.val := hK _ y₁.property _ y₂.property
       refine InH.of_emb hH (Emb.ofStrictMono
-        (fun k ↦ (⟨k.1.1, Set.Icc_subset_uIcc ⟨hlo k, hhi k⟩⟩ : Set.uIcc y₁.1 y₂.1))
+        (fun k ↦ (⟨k.val.val, Set.Icc_subset_uIcc ⟨hlo k, hhi k⟩⟩ : Set.uIcc y₁.val y₂.val))
         fun _ _ h ↦ h)
     · have : IsEmpty {k // π' k = r} := not_nonempty_iff.mp hne
       exact inH_of_countable hC (inferInstanceAs (Countable {k // π' k = r}))
@@ -201,13 +201,13 @@ private theorem inH_of_isAronszajnLine_or_countable (hPFA : Forcing.ProperForcin
   let R : Set A := Set.range rep
   let c : A → R := fun x ↦ ⟨rep x, x, rfl⟩
   have hcm : Monotone c := fun x y h ↦ hmono h
-  have hc_rep : ∀ r : R, c r.1 = r := by
+  have hc_rep : ∀ r : R, c r.val = r := by
     rintro ⟨_, z, rfl⟩
     exact Subtype.ext (hidem z)
   have hfib : ∀ r : R, InH C (LinOrd.of {x // c x = r}) := by
     intro r
     refine (inHS_of_hrel hC hA {x | c x = r} fun x hx y hy ↦ ?_).of_emb
-      (Emb.ofStrictMono (fun x ↦ (⟨x.1, x.2⟩ : {x | c x = r})) fun _ _ h ↦ h)
+      (Emb.ofStrictMono (fun x ↦ (⟨x.val, x.property⟩ : {x | c x = r})) fun _ _ h ↦ h)
     have : c x = c y := hx.trans hy.symm
     exact (hrep_eq x y).mp (congrArg Subtype.val this)
   have hemb : Emb A (Σₗ r : R, {x // c x = r}) := emb_fiber_sigma c hcm
@@ -234,20 +234,21 @@ private theorem inH_of_isAronszajnLine_or_countable (hPFA : Forcing.ProperForcin
     wlog hlt : r₁ < r₂ generalizing r₁ r₂
     · exact this r₂ r₁ hr.symm (lt_of_le_of_ne (not_lt.mp hlt) hr.symm)
     let E : Set A := {x | c x ∈ I}
-    let ψ : E → I := fun e ↦ ⟨c e.1, e.2⟩
+    let ψ : E → I := fun e ↦ ⟨c e.val, e.property⟩
     have hψ : Monotone ψ := fun a b h ↦ hcm h
     have hE : InHS C E := InH.of_emb_sigma hC hIC (fun i ↦ {e : E // ψ e = i})
-      (fun i ↦ (hfib i.1).of_emb (Emb.ofStrictMono
-        (fun e ↦ (⟨e.1.1, congrArg Subtype.val e.2⟩ : {x // c x = i.1})) fun _ _ h ↦ h))
+      (fun i ↦ (hfib i.val).of_emb (Emb.ofStrictMono
+        (fun e ↦ (⟨e.val.val, congrArg Subtype.val e.property⟩ : {x // c x = i.val}))
+          fun _ _ h ↦ h))
       (emb_fiber_sigma ψ hψ)
-    have hsub : Set.uIcc r₁.1.1 r₂.1.1 ⊆ E := by
+    have hsub : Set.uIcc r₁.val.val r₂.val.val ⊆ E := by
       intro x hx
-      rw [Set.uIcc_of_le (le_of_lt (show r₁.1.1 < r₂.1.1 from hlt))] at hx
-      have h1 : r₁.1 ≤ c x := (hc_rep r₁.1) ▸ hcm hx.1
-      have h2 : c x ≤ r₂.1 := (hc_rep r₂.1) ▸ hcm hx.2
-      exact hIc.out r₁.2 r₂.2 ⟨h1, h2⟩
-    have hH : HRel C r₁.1.1 r₂.1.1 := InHS.mono hE hsub
-    have heq : c r₁.1.1 = c r₂.1.1 := Subtype.ext ((hrep_eq _ _).mpr hH)
+      rw [Set.uIcc_of_le (le_of_lt (show r₁.val.val < r₂.val.val from hlt))] at hx
+      have h1 : r₁.val ≤ c x := (hc_rep r₁.val) ▸ hcm hx.1
+      have h2 : c x ≤ r₂.val := (hc_rep r₂.val) ▸ hcm hx.2
+      exact hIc.out r₁.property r₂.property ⟨h1, h2⟩
+    have hH : HRel C r₁.val.val r₂.val.val := InHS.mono hE hsub
+    have heq : c r₁.val.val = c r₂.val.val := Subtype.ext ((hrep_eq _ _).mpr hH)
     rw [hc_rep, hc_rep] at heq
     exact hr (Subtype.ext heq)
 

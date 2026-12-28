@@ -297,7 +297,7 @@ theorem countable_of_separated (hL : Order.IsAronszajnLine L) {S : Set L} (hS : 
   have hsum : ∀ r, Summable ((T r).indicator w) := fun r ↦ hw.indicator _
   have hmono : StrictMono (fun r : R ↦ φ r) := by
     intro r r' hrr'
-    obtain ⟨d, hd, h1, h2⟩ := hsep r.1 r.2 r'.1 r'.2 hrr'
+    obtain ⟨d, hd, h1, h2⟩ := hsep r.val r.property r'.val r'.property hrr'
     refine Summable.tsum_lt_tsum (i := e ⟨d, hd⟩) (fun n ↦ ?_) ?_ (hsum _) (hsum _)
     · by_cases hn : n ∈ T r
       · have hn' : n ∈ T r' := by

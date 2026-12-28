@@ -205,14 +205,15 @@ theorem isEmpty_orderEmbedding_real (hC : IsCountryman C) : IsEmpty (C ↪o ℝ)
   let E : ℕ → Set C := fun n ↦ {x | ∃ y₁ y₂, y₁ < y₂ ∧ (x, y₁) ∈ K n ∧ (x, y₂) ∈ K n}
   have hE : ∀ n, (E n).Countable := by
     intro n
-    have hx : ∀ x : E n, ∃ y₁ y₂, y₁ < y₂ ∧ (x.1, y₁) ∈ K n ∧ (x.1, y₂) ∈ K n := fun x ↦ x.2
+    have hx : ∀ x : E n, ∃ y₁ y₂, y₁ < y₂ ∧ (x.val, y₁) ∈ K n ∧ (x.val, y₂) ∈ K n :=
+      fun x ↦ x.property
     choose y₁ y₂ hy hy₁ hy₂ using hx
     have hq : ∀ x : E n, ∃ q : ℚ, g (y₁ x) < q ∧ (q : ℝ) < g (y₂ x) := fun x ↦
       exists_rat_btwn (g.lt_iff_lt.mpr (hy x))
     choose q hq₁ hq₂ using hq
-    have hmono : ∀ x x' : E n, x.1 < x'.1 → q x < q x' := by
+    have hmono : ∀ x x' : E n, x.val < x'.val → q x < q x' := by
       intro x x' hxx'
-      have hne : (x.1, y₂ x) ≠ (x'.1, y₁ x') := by
+      have hne : (x.val, y₂ x) ≠ (x'.val, y₁ x') := by
         intro h; simp only [Prod.mk.injEq] at h; exact hxx'.ne h.1
       rcases hch n (hy₂ x) (hy₁ x') hne with h | h
       · have h1 : g (y₂ x) ≤ g (y₁ x') := g.le_iff_le.mpr h.2
@@ -221,7 +222,7 @@ theorem isEmpty_orderEmbedding_real (hC : IsCountryman C) : IsEmpty (C ↪o ℝ)
       · exact absurd h.1 (not_le.mpr hxx')
     rw [← Set.countable_coe_iff]
     refine Function.Injective.countable (f := q) fun x x' hxx' ↦ ?_
-    rcases lt_trichotomy x.1 x'.1 with h | h | h
+    rcases lt_trichotomy x.val x'.val with h | h | h
     · exact absurd hxx' (hmono x x' h).ne
     · exact Subtype.ext h
     · exact absurd hxx' (hmono x' x h).ne'

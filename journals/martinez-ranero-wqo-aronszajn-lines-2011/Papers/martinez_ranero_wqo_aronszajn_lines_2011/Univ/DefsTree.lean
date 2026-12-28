@@ -330,10 +330,10 @@ variable {X : Set (Node.{u} β)}
 
 /-- The node underlying a point of `toLexSet X`. -/
 noncomputable def node (x : toLexSet X) : Node.{u} β :=
-  Order.ofEndExtensionLex x.1
+  Order.ofEndExtensionLex x.val
 
 theorem node_mem (x : toLexSet X) : x.node ∈ X :=
-  x.2
+  x.property
 
 /-- The point of `toLexSet X` given by a node of `X`. -/
 noncomputable def mk (t : Node.{u} β) (ht : t ∈ X) : toLexSet X :=
@@ -370,7 +370,7 @@ theorem lt_of_node_lt [LinearOrder β] {x y : toLexSet X} (h : x.node < y.node) 
 /-- The inclusion `toLexSet X ↪o toLexSet Y` for `X ⊆ Y`. -/
 noncomputable def inclusion [LinearOrder β] {Y : Set (Node.{u} β)} (h : X ⊆ Y) :
     toLexSet X ↪o toLexSet Y where
-  toFun x := ⟨x.1, h x.2⟩
+  toFun x := ⟨x.val, h x.property⟩
   inj' _ _ hxy := Subtype.ext (congrArg Subtype.val hxy :)
   map_rel_iff' := Iff.rfl
 
@@ -424,7 +424,7 @@ noncomputable def meet (s b : Node.{u} β) : Node.{u} β :=
 
 /-- `σ_ξ(s)`: flip the bit at `ξ` (the identity when `len s ≤ ξ`; G1b §1.2, §5.2). -/
 noncomputable def flip (ξ : Omega1.{u}) (s : Node.{u} Bool) : Node.{u} Bool :=
-  ⟨s.len, fun i ↦ if i.1 = ξ then !(s.val i) else s.val i⟩
+  ⟨s.len, fun i ↦ if i.val = ξ then !(s.val i) else s.val i⟩
 
 end Node
 

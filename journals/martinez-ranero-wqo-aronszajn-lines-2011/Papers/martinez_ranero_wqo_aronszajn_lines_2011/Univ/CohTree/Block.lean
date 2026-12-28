@@ -64,7 +64,7 @@ def extendFin (N : ℕ) (x : (Fin N → Bool) × Bool) : ℕ → WithBot Bool :=
 countable). -/
 theorem setOf_isBlockShape_subset : {f | IsBlockShape f} ⊆ ⋃ N, range (extendFin N) := by
   rintro f (⟨k, hk⟩ | ⟨hne, N, hN⟩)
-  · have hk' : ∀ i : Fin k, f i ≠ ⊥ := fun i h ↦ absurd ((hk i).mp h) (not_le.mpr i.2)
+  · have hk' : ∀ i : Fin k, f i ≠ ⊥ := fun i h ↦ absurd ((hk i).mp h) (not_le.mpr i.isLt)
     refine mem_iUnion.mpr ⟨k, (fun i ↦ (f i).unbot (hk' i), true), funext fun n ↦ ?_⟩
     by_cases h : n < k
     · simp [extendFin, h, WithBot.coe_unbot]
@@ -80,7 +80,7 @@ instance : Countable Block := by
     ((countable_iUnion fun N ↦ countable_range (extendFin N)).mono
       setOf_isBlockShape_subset).to_subtype
   exact Function.Injective.countable
-    (f := fun b : Block ↦ (⟨ofLex b.1, b.2⟩ : {f : ℕ → WithBot Bool | IsBlockShape f}))
+    (f := fun b : Block ↦ (⟨ofLex b.val, b.property⟩ : {f : ℕ → WithBot Bool | IsBlockShape f}))
     fun a b h ↦ Subtype.ext (ofLex.injective (congrArg Subtype.val h))
 
 theorem le_coe_true (x : WithBot Bool) : x ≤ ↑true := by
@@ -111,8 +111,8 @@ theorem find_le_find_of_le {f g : ℕ → WithBot Bool} (hf : ∃ n, f n ≠ ↑
 namespace Block
 
 /-- Every element of `V` contains an entry other than `1` (`⊥` or `0`). -/
-theorem exists_ne_true (b : Block) : ∃ n, ofLex b.1 n ≠ ↑true := by
-  rcases b.2 with ⟨k, hk⟩ | ⟨-, N, hN⟩
+theorem exists_ne_true (b : Block) : ∃ n, ofLex b.val n ≠ ↑true := by
+  rcases b.property with ⟨k, hk⟩ | ⟨-, N, hN⟩
   · exact ⟨k, by rw [(hk k).mpr le_rfl]; exact WithBot.bot_ne_coe⟩
   · exact ⟨N, by rw [hN N le_rfl]; simp⟩
 
@@ -126,7 +126,7 @@ theorem monotone_lead : Monotone lead :=
   fun a b h ↦ find_le_find_of_le a.exists_ne_true b.exists_ne_true h
 
 /-- **Lemma 6.2** (GB1b Step 6): `π(1^m 0^ω) = m`. -/
-theorem lead_eq {b : Block} {m : ℕ} (h : ∀ n, ofLex b.1 n = ↑(decide (n < m))) : lead b = m := by
+theorem lead_eq {b : Block} {m : ℕ} (h : ∀ n, ofLex b.val n = ↑(decide (n < m))) : lead b = m := by
   rw [lead, Nat.find_eq_iff]
   exact ⟨by simp [h], fun n hn ↦ by simp [h, hn]⟩
 

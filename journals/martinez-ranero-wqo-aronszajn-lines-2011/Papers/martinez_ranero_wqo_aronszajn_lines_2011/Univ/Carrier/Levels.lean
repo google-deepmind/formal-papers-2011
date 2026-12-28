@@ -88,7 +88,7 @@ theorem delta_lt_ord_of_mem_hereditarilyLt {x : ZFSet.{u}} (hx : x ∈ H_ κ) :
     delta (x : Set ZFSet.{u}) < κ.ord := by
   by_contra! H
   have hinj : Function.Injective fun α : Set.Iio κ.ord ↦
-      (⟨α.1.toZFSet, toZFSet_mem_of_lt_delta (α.2.trans_le H)⟩ : x) := fun α β hαβ ↦
+      (⟨α.val.toZFSet, toZFSet_mem_of_lt_delta (α.property.trans_le H)⟩ : x) := fun α β hαβ ↦
     Subtype.ext (toZFSet_injective (congrArg Subtype.val hαβ))
   have hle := Cardinal.mk_le_of_injective hinj
   rw [cardinalMk_Iio, card_ord, cardinalMk_coe_sort, Cardinal.lift_le] at hle

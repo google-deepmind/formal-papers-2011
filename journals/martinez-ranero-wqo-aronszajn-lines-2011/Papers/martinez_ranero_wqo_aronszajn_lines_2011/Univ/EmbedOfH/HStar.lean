@@ -52,7 +52,7 @@ theorem hStar_of_forall_embedding (hC : IsCountryman D)
   obtain ⟨hDunc, K, hKcov, hKchain⟩ := hC
   have hX : ¬ (x '' S).Countable := fun h ↦ hS (MapsTo.countable_of_injOn (mapsTo_image x S) hx h)
   obtain ⟨e⟩ := hH (x '' S) hX
-  have hsec : ∀ d : D, ∃ ξ ∈ S, x ξ = (e d : A) := fun d ↦ (e d).2
+  have hsec : ∀ d : D, ∃ ξ ∈ S, x ξ = (e d : A) := fun d ↦ (e d).property
   choose ξ hξS hξx using hsec
   have hξinj : Function.Injective ξ := fun d d' h ↦
     e.injective (Subtype.ext (by rw [← hξx d, ← hξx d', h]))

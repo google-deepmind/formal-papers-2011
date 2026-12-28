@@ -86,7 +86,7 @@ theorem nonempty_aronszajnLine : Nonempty {L : LinOrd.{u} // Order.IsAronszajnLi
 `C*`. -/
 theorem exists_incomparable_aronszajnLines :
     ∃ A B : {L : LinOrd.{u} // Order.IsAronszajnLine L},
-      ¬ Nonempty (A.1 ↪o B.1) ∧ ¬ Nonempty (B.1 ↪o A.1) := by
+      ¬ Nonempty (A.val ↪o B.val) ∧ ¬ Nonempty (B.val ↪o A.val) := by
   have hC := isCountryman_denseCountrymanLine.{u}
   refine ⟨⟨LinOrd.of DenseCountrymanLine.{u}, hC.isAronszajnLine⟩,
     ⟨LinOrd.of DenseCountrymanLine.{u}ᵒᵈ, hC.orderDual.isAronszajnLine⟩, ?_, ?_⟩
@@ -138,8 +138,8 @@ variable {C : Type u} [LinearOrder C]
 
 /-- The sequence `f ∈ η_C` with its `m`-th coordinate replaced by `z`. -/
 private def setAt (f : MooreEta C) (m : ℕ) (z : MooreZeta C) : MooreEta C :=
-  ⟨toLex (Function.update (ofLex f.1) m z), by
-    obtain ⟨N, hN⟩ := f.2
+  ⟨toLex (Function.update (ofLex f.val) m z), by
+    obtain ⟨N, hN⟩ := f.property
     refine ⟨max N (m + 1), fun n hn ↦ ?_⟩
     rw [ofLex_toLex, Function.update_of_ne (by omega)]
     exact hN n (le_of_max_le_left hn)⟩
@@ -166,36 +166,36 @@ private theorem setAt_lt {f g : MooreEta C} (h : f < g) :
     ∃ M, ∀ m, M ≤ m → ∀ z, setAt f m z < g := by
   obtain ⟨i, hi, hlt⟩ := lt_iff.mp h
   refine ⟨i + 1, fun m hm z ↦ lt_iff.mpr ⟨i, fun j hj ↦ ?_, ?_⟩⟩
-  · change Function.update (ofLex f.1) m z j = _
+  · change Function.update (ofLex f.val) m z j = _
     rw [Function.update_of_ne (by omega)]
     exact hi j hj
-  · change Function.update (ofLex f.1) m z i < _
+  · change Function.update (ofLex f.val) m z i < _
     rwa [Function.update_of_ne (by omega)]
 
 /-- Raising a vanishing coordinate of `f` to a point of `C` gives an element above `f`. -/
-private theorem lt_setAt_pos {f : MooreEta C} {m : ℕ} (hm : ofLex f.1 m = MooreZeta.zero C)
+private theorem lt_setAt_pos {f : MooreEta C} {m : ℕ} (hm : ofLex f.val m = MooreZeta.zero C)
     (c : C) : f < setAt f m (pos c) := by
   refine lt_iff.mpr ⟨m, fun j hj ↦ ?_, ?_⟩
-  · change _ = Function.update (ofLex f.1) m (pos c) j
+  · change _ = Function.update (ofLex f.val) m (pos c) j
     rw [Function.update_of_ne (by omega)]
-  · change _ < Function.update (ofLex f.1) m (pos c) m
+  · change _ < Function.update (ofLex f.val) m (pos c) m
     rw [Function.update_self, hm]
     exact zero_lt_pos c
 
 /-- Lowering a vanishing coordinate of `f` to a point of `C*` gives an element below `f`. -/
-private theorem setAt_neg_lt {f : MooreEta C} {m : ℕ} (hm : ofLex f.1 m = MooreZeta.zero C)
+private theorem setAt_neg_lt {f : MooreEta C} {m : ℕ} (hm : ofLex f.val m = MooreZeta.zero C)
     (c : C) : setAt f m (neg c) < f := by
   refine lt_iff.mpr ⟨m, fun j hj ↦ ?_, ?_⟩
-  · change Function.update (ofLex f.1) m (neg c) j = _
+  · change Function.update (ofLex f.val) m (neg c) j = _
     rw [Function.update_of_ne (by omega)]
-  · change Function.update (ofLex f.1) m (neg c) m < _
+  · change Function.update (ofLex f.val) m (neg c) m < _
     rw [Function.update_self, hm]
     exact neg_lt_zero c
 
 omit [LinearOrder C] in
 private theorem setAt_injective (f : MooreEta C) (m : ℕ) :
     Function.Injective fun c : C ↦ setAt f m (pos c) := fun c c' h ↦ by
-  have := congrArg (fun g : MooreEta C ↦ ofLex g.1 m) h
+  have := congrArg (fun g : MooreEta C ↦ ofLex g.val m) h
   simp only [setAt, ofLex_toLex, Function.update_self] at this
   exact pos_injective this
 
@@ -209,11 +209,11 @@ theorem isAleph1Dense (hC : Order.IsAronszajnLine C) : IsAleph1Dense (MooreEta C
   have := hC.uncountable
   obtain ⟨c⟩ : Nonempty C := inferInstance
   refine ⟨hmk, ⟨fun f ↦ ?_⟩, ⟨fun f ↦ ?_⟩, fun f g hfg ↦ ?_⟩
-  · obtain ⟨N, hN⟩ := f.2
+  · obtain ⟨N, hN⟩ := f.property
     exact ⟨_, setAt_neg_lt (hN N le_rfl) c⟩
-  · obtain ⟨N, hN⟩ := f.2
+  · obtain ⟨N, hN⟩ := f.property
     exact ⟨_, lt_setAt_pos (hN N le_rfl) c⟩
-  · obtain ⟨N, hN⟩ := f.2
+  · obtain ⟨N, hN⟩ := f.property
     obtain ⟨M, hM⟩ := setAt_lt hfg
     have hm := hN (max N M) (le_max_left _ _)
     refine le_antisymm ((Cardinal.mk_set_le _).trans hmk.le) ?_

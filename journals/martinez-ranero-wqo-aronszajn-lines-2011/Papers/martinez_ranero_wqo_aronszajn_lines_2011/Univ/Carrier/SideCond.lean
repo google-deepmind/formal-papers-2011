@@ -131,14 +131,14 @@ theorem le_def {p q : SCond β SM adm passes} : q ≤ p ↔ p.X ⊆ q.X ∧ p.Ns
 /-- The side-condition poset is `u`-small: a condition is determined by `X_p ⊆ Node β` and by
 `N_p ⊆ SM`, and the members of the ZFSet `SM` form a `u`-small type (`ZFSet.small_coe`). -/
 instance : Small.{u} (SCond β SM adm passes) :=
-  small_of_injective (f := fun p : SCond β SM adm passes ↦ (p.X, {x : SM | x.1 ∈ p.Ns}))
+  small_of_injective (f := fun p : SCond β SM adm passes ↦ (p.X, {x : SM | x.val ∈ p.Ns}))
     fun p q hpq ↦ by
       simp only [Prod.mk.injEq] at hpq
       refine ext hpq.1 (Set.ext fun N ↦ ⟨fun hN ↦ ?_, fun hN ↦ ?_⟩)
-      · have hmem : (⟨N, p.mem_SM N hN⟩ : SM) ∈ {x : SM | x.1 ∈ p.Ns} := hN
+      · have hmem : (⟨N, p.mem_SM N hN⟩ : SM) ∈ {x : SM | x.val ∈ p.Ns} := hN
         rw [hpq.2] at hmem
         exact hmem
-      · have hmem : (⟨N, q.mem_SM N hN⟩ : SM) ∈ {x : SM | x.1 ∈ q.Ns} := hN
+      · have hmem : (⟨N, q.mem_SM N hN⟩ : SM) ∈ {x : SM | x.val ∈ q.Ns} := hN
         rw [← hpq.2] at hmem
         exact hmem
 

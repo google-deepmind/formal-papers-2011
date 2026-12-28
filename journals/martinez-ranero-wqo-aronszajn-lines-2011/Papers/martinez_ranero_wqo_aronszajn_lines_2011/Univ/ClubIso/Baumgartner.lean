@@ -151,7 +151,7 @@ theorem exists_pair_incomparable {R : Set (Node.{u} β)} (hR : IsATree R) {Γ : 
     intro ξ
     by_cases hξ : ξ ∈ S'
     · let eqv := (x ξ).equivFinOfCardEq hξ.2
-      refine ⟨fun j ↦ (eqv.symm j).1, fun _ ↦ ⟨fun j ↦ (eqv.symm j).2, fun v hv ↦ ?_⟩⟩
+      refine ⟨fun j ↦ (eqv.symm j).val, fun _ ↦ ⟨fun j ↦ (eqv.symm j).property, fun v hv ↦ ?_⟩⟩
       exact ⟨eqv ⟨v, hv⟩, by simp⟩
     · exact ⟨fun _ ↦ ⊥, fun h ↦ absurd h hξ⟩
   choose e he using henum

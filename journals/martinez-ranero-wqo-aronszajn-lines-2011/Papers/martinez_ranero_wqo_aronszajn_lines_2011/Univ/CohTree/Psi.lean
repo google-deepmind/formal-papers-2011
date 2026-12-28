@@ -59,7 +59,7 @@ noncomputable def toBlock (f : ℕ → WithBot Bool) : Block := by
   classical
   exact if h : IsBlockShape f then ⟨toLex f, h⟩ else Block.nil
 
-theorem toBlock_val {f : ℕ → WithBot Bool} (h : IsBlockShape f) : (toBlock f).1 = toLex f := by
+theorem toBlock_val {f : ℕ → WithBot Bool} (h : IsBlockShape f) : (toBlock f).val = toLex f := by
   simp [toBlock, h]
 
 /-- The values of `Ψ` lie in `V` (GB1b Step 7): for `u ∈ T`, block `η` of `u` is a finite string or
@@ -89,13 +89,13 @@ noncomputable def blockVal (u : Node.{u} Bool) (η : Omega1.{u}) : Block :=
   toBlock (rawBlock u η)
 
 theorem blockVal_val {u : Node.{u} Bool} (hu : u ∈ cohTree) (η : Omega1.{u}) :
-    (blockVal u η).1 = toLex (rawBlock u η) :=
+    (blockVal u η).val = toLex (rawBlock u η) :=
   toBlock_val (isBlockShape_rawBlock hu η)
 
 /-- **The block map `Ψ`** (GB1b Step 7): `Ψ(u)` has height `blockLen (ht u)` (that is, `ξ + [k > 0]`
 for `ht u = ι(ξ,k)`) and `Ψ(u)(η) = (u(ι(η,n)))_n`. -/
 noncomputable def blocks (u : Node.{u} Bool) : Node.{u} Block :=
-  ⟨blockLen u.len, fun η ↦ blockVal u η.1⟩
+  ⟨blockLen u.len, fun η ↦ blockVal u η.val⟩
 
 @[simp] theorem len_blocks (u : Node.{u} Bool) : (blocks u).len = blockLen u.len :=
   rfl
@@ -141,7 +141,7 @@ theorem key_blocks_lt_key_blocks {u v : Node.{u} Bool} (hu : u ∈ cohTree) (hv 
     by_cases h1 : blk p < blockLen u.len
     · rw [key_blocks_of_lt h1]
       refine WithBot.coe_lt_coe.mpr ?_
-      change (blockVal u (blk p)).1 < (blockVal v (blk p)).1
+      change (blockVal u (blk p)).val < (blockVal v (blk p)).val
       rw [blockVal_val hu, blockVal_val hv]
       exact hraw_lt
     · rw [key_blocks_of_le (not_lt.mp h1)]
@@ -197,7 +197,7 @@ theorem finite_lead_blocks {u : Node.{u} Bool} (hu : u ∈ cohTree) (N : ℕ) :
         exact hd n ⟨hc n, fun h' ↦ h (by rw [h'])⟩
       have hlead : Block.lead ((blocks u).val ⟨η, hη⟩) = eSeq α η := by
         refine Block.lead_eq fun n ↦ ?_
-        change ofLex (toBlock (rawBlock u η)).1 n = _
+        change ofLex (toBlock (rawBlock u η)).val n = _
         rw [toBlock_val (isBlockShape_rawBlock ⟨α, hα, hfin⟩ η)]
         exact hraw n
       have hηα : η < α := by

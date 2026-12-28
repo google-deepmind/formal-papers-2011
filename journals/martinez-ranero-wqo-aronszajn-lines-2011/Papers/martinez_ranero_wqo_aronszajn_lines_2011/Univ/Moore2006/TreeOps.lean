@@ -156,7 +156,7 @@ theorem delta_eq_of_mem_diff {s t : Node.{u} β} {α : Omega1.{u}} (h : α ∈ N
 theorem isTreeIncompatible_of_trunc_ne {s t : Node.{u} β} {γ : Omega1.{u}} (hs : γ ≤ s.len)
     (ht : γ ≤ t.len) (hne : s.trunc γ ≠ t.trunc γ) :
     IsTreeIncompatible s t ∧ Node.delta s t < γ := by
-  rw [Ne, trunc_eq_trunc_iff hs ht, ← Ne, ← nonempty_iff_ne_empty] at hne
+  rw [Ne, trunc_eq_trunc_iff hs ht, ← Ne, ne_empty_iff_nonempty] at hne
   obtain ⟨ξ, hξ, hξγ⟩ := hne
   exact ⟨isTreeIncompatible_of_mem_diff hξ, (Univ.Node.delta_le hξ).trans_lt hξγ⟩
 

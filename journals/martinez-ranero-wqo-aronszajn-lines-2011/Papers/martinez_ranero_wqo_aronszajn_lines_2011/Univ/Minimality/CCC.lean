@@ -74,7 +74,7 @@ theorem exists_injective_omega1 {α : Type u} {S : Set α} (hS : ¬ S.Countable)
     rw [mk_toType, card_ord, aleph_one_le_iff, lt_iff_not_ge, le_aleph0_iff_set_countable]
     exact hS
   obtain ⟨e⟩ := (Cardinal.le_def _ _).mp h1
-  exact ⟨fun ν ↦ (e ν).1, fun _ _ h ↦ e.injective (Subtype.ext h), fun ν ↦ (e ν).2⟩
+  exact ⟨fun ν ↦ (e ν).val, fun _ _ h ↦ e.injective (Subtype.ext h), fun ν ↦ (e ν).property⟩
 
 /-- A stationary subset of `ω₁` is uncountable. -/
 theorem not_countable_of_isStationary {S : Set Omega1.{u}} (hS : IsStationary S) :
@@ -272,7 +272,7 @@ theorem hasCCC {f : D ↪o A} {K : ℕ → Set (A × A)} (hyp : CCCHyp ιA ιD E
       (∀ j, pr j ∈ (qf ν).graph \ T) ∧ ∀ p ∈ (qf ν).graph \ T, ∃ j, pr j = p := fun ν ↦
     ⟨fun j ↦ (((qf ν).graph \ T).equivFinOfCardEq (hcard ν)).symm j,
       fun _ _ h ↦ (Equiv.injective _) (Subtype.ext h),
-      fun j ↦ (((qf ν).graph \ T).equivFinOfCardEq (hcard ν)).symm j |>.2,
+      fun j ↦ (((qf ν).graph \ T).equivFinOfCardEq (hcard ν)).symm j |>.property,
       fun p hp ↦ ⟨((qf ν).graph \ T).equivFinOfCardEq (hcard ν) ⟨p, hp⟩, by simp⟩⟩
   choose pr hprinj hprmem hprsurj using hpr
   have hprq : ∀ ν j, pr ν j ∈ (qf ν).graph := fun ν j ↦ (Finset.mem_sdiff.mp (hprmem ν j)).1
@@ -301,7 +301,7 @@ theorem hasCCC {f : D ↪o A} {K : ℕ → Set (A × A)} (hyp : CCCHyp ιA ιD E
     · exact (hne.csSup_mem ((hΛfin ν).inter_of_left _)).2
     · rw [not_nonempty_iff_eq_empty] at hne
       change sSup (Λ ν ∩ Iio ν) < ν
-      rw [hne, csSup_empty]
+      rw [hne, sSup_empty]
       exact bot_lt_iff_ne_bot.mpr fun h ↦ hyp.not_isMin ν hν (h ▸ isMin_bot)
   obtain ⟨γ0, hS0⟩ := exists_isStationary_preimage_singleton Omega1.cof_ne_aleph0
     (hyp.club.isStationary Omega1.cof_ne_aleph0) hg

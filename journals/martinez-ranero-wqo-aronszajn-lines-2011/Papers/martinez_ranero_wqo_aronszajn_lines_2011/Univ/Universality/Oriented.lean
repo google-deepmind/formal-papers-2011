@@ -110,30 +110,30 @@ theorem nonempty_orderEmbedding_of_downClosure
   have hinc : ∀ a ∈ Z₀, ∀ b ∈ Z₀, a ≠ b → IsTreeIncompatible a b := fun a ha b hb hab ↦
     ⟨hanti ha hb hab, hanti hb ha hab.symm⟩
   -- `φ(z) = y (cz z)` above each `z ∈ Z₀`
-  have hc : ∀ z : Z₀, ∃ c, z.1 ≤ y c := fun z ↦ (hZ'V (hZ₀Z' z.2)).2
+  have hc : ∀ z : Z₀, ∃ c, z.val ≤ y c := fun z ↦ (hZ'V (hZ₀Z' z.property)).2
   choose cz hcz using hc
   have hczinj : Function.Injective cz := by
     intro a b hab
     by_contra hne
-    have hne' : a.1 ≠ b.1 := fun h ↦ hne (Subtype.ext h)
+    have hne' : a.val ≠ b.val := fun h ↦ hne (Subtype.ext h)
     rcases Node.le_total_of_le (hcz a) (hab ▸ hcz b) with h | h
-    · exact (hinc a.1 a.2 b.1 b.2 hne').1 h
-    · exact (hinc a.1 a.2 b.1 b.2 hne').2 h
+    · exact (hinc a.val a.property b.val b.property hne').1 h
+    · exact (hinc a.val a.property b.val b.property hne').2 h
   have : Uncountable Z₀ := ⟨fun h ↦ hZ₀ (countable_coe_iff.mp h)⟩
   have hS : Uncountable (range cz) :=
     ⟨fun h ↦ not_countable_range hczinj (countable_coe_iff.mp h)⟩
   -- Theorem M8: `C ↪o S`
   obtain ⟨g⟩ := mooreMinimality hMA C hC (range cz) hS
-  choose zsel hzsel using fun c ↦ (g c).2
-  have hw : ∀ c, ∃ w ∈ Z, w.node = (zsel c).1 := fun c ↦ hZ₀Z' (zsel c).2
+  choose zsel hzsel using fun c ↦ (g c).property
+  have hw : ∀ c, ∃ w ∈ Z, w.node = (zsel c).val := fun c ↦ hZ₀Z' (zsel c).property
   choose w hwZ hwnode using hw
   refine ⟨OrderEmbedding.ofStrictMono (fun c ↦ ⟨w c, hwZ c⟩) fun c₁ c₂ h ↦ ?_⟩
   have h1 : cz (zsel c₁) < cz (zsel c₂) := by
     rw [hzsel c₁, hzsel c₂]
     exact g.strictMono h
   have h2 := hy h1
-  have hne : (zsel c₁).1 ≠ (zsel c₂).1 := fun he ↦ h1.ne (congrArg cz (Subtype.ext he))
-  have h3 := (lex_lt_iff_of_incomparable (hinc _ (zsel c₁).2 _ (zsel c₂).2 hne)
+  have hne : (zsel c₁).val ≠ (zsel c₂).val := fun he ↦ h1.ne (congrArg cz (Subtype.ext he))
+  have h3 := (lex_lt_iff_of_incomparable (hinc _ (zsel c₁).property _ (zsel c₂).property hne)
     (hcz (zsel c₁)) (hcz (zsel c₂))).mpr h2
   change toEndExtensionLex (w c₁).node < toEndExtensionLex (w c₂).node
   rw [hwnode c₁, hwnode c₂]
@@ -183,16 +183,16 @@ theorem perp_subset_orientedFamily_orderDual (hPFA : Forcing.ProperForcingAxiom.
     intro X hX
     rcases hN hPFA C hC X (IsAronszajnLine.subtype hUA X hX) with ⟨⟨e⟩⟩ | ⟨⟨e⟩⟩
     · exfalso
-      have hyT : ∀ c, (e c).1.node ∈ T := fun c ↦ hU.1.1 (e c).1.node_mem
-      have hy : StrictMono fun c ↦ toEndExtensionLex (e c).1.node := fun a b hab ↦
-        (show (e a).1 < (e b).1 from e.strictMono hab)
-      have hyinj : Function.Injective fun c ↦ (e c).1.node := fun a b h ↦
+      have hyT : ∀ c, (e c).val.node ∈ T := fun c ↦ hU.1.1 (e c).val.node_mem
+      have hy : StrictMono fun c ↦ toEndExtensionLex (e c).val.node := fun a b hab ↦
+        (show (e a).val < (e b).val from e.strictMono hab)
+      have hyinj : Function.Injective fun c ↦ (e c).val.node := fun a b h ↦
         hy.injective (congrArg toEndExtensionLex h)
       have : Uncountable C := hC.uncountable
       have hV := downClosure_mem_orientedFamily hPFA hS hC hT hyT hy
       refine not_countable_range hyinj ((hU.2 _ hV).mono ?_)
       rintro _ ⟨c, rfl⟩
-      exact ⟨(e c).1.node_mem, hyT c, c, le_rfl⟩
+      exact ⟨(e c).val.node_mem, hyT c, c, le_rfl⟩
     · exact ⟨(OrderEmbedding.subtype _).trans e⟩
   obtain ⟨g⟩ := hS hPFA (toLexSet U) Dm hUA (hC.orderDual.subtype Dm hDmc) hDmd hDmns hH
   exact ⟨hU.1, ⟨g.trans (OrderEmbedding.subtype _)⟩⟩

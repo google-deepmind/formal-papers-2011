@@ -63,7 +63,7 @@ def col (σ : Node.{u} (Fin n → Bool)) (j : Fin n) : Node.{u} Bool :=
 length `δ`, `col_ofCols`). -/
 noncomputable def ofCols (δ : Omega1.{u}) (f : Fin n → Node.{u} Bool) :
     Node.{u} (Fin n → Bool) :=
-  ⟨δ, fun i j ↦ if h : i.1 < (f j).len then (f j).val ⟨i.1, h⟩ else false⟩
+  ⟨δ, fun i j ↦ if h : i.val < (f j).len then (f j).val ⟨i.val, h⟩ else false⟩
 
 @[simp] theorem len_ofCols (δ : Omega1.{u}) (f : Fin n → Node.{u} Bool) :
     (ofCols δ f).len = δ :=

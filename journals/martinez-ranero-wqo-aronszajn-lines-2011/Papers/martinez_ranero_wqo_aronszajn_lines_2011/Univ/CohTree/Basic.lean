@@ -115,7 +115,7 @@ theorem finite_code_ne_of_le {γ α α' : Omega1.{u}} (h : γ ≤ pos α 0) (h' 
 
 /-- `b_α↾γ` as a node. -/
 noncomputable def codeNode (α γ : Omega1.{u}) : Node.{u} Bool :=
-  ⟨γ, fun p ↦ code α p.1⟩
+  ⟨γ, fun p ↦ code α p.val⟩
 
 @[simp] theorem len_codeNode (α γ : Omega1.{u}) : (codeNode α γ).len = γ :=
   rfl
@@ -243,7 +243,7 @@ theorem snoc_mem_cohTree {s : Node.{u} Bool} (hs : s ∈ cohTree) (b : Bool) :
 theorem isPruned_cohTree : IsPruned (cohTree.{u}) := by
   intro s hs γ hγ
   obtain ⟨α, hα⟩ := exists_le_pos γ
-  let t : Node.{u} Bool := ⟨γ, fun p ↦ if h : p.1 < s.len then s.val ⟨p.1, h⟩ else code α p.1⟩
+  let t : Node.{u} Bool := ⟨γ, fun p ↦ if h : p.val < s.len then s.val ⟨p.val, h⟩ else code α p.val⟩
   have hst : s ≤ t := ⟨hγ, fun i hi ↦ by simp [t, hi]⟩
   refine ⟨t, ⟨α, hα, (finite_diffSet_of_mem hs (hγ.trans hα)).subset ?_⟩, hst, rfl⟩
   rintro p ⟨hp, hne⟩

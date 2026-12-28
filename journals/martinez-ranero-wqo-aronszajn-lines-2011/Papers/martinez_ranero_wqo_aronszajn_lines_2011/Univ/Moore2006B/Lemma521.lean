@@ -180,7 +180,7 @@ theorem exists_stationary_uniform (hT : IsStandingTree T) {n : ℕ}
   let tup : Omega1.{u} → Fin (n + 1) → Node.{u} Bool := fun ξ j ↦ (X ξ j).trunc ζ
   let W : Set (Fin (n + 1) → Node.{u} Bool) := {w | ∀ j, w j ∈ level T ζ}
   have hW : W.Countable := countable_pi fun _ ↦ hT.aTree.countable_level ζ
-  have hcover : S ⊆ ⋃ w : W, S ∩ tup ⁻¹' {w.1} := by
+  have hcover : S ⊆ ⋃ w : W, S ∩ tup ⁻¹' {w.val} := by
     intro ξ hξ
     have hz : zeta ξ = ζ := hξ.2
     have hζξ : ζ < ξ := hz ▸ (hzeta ξ hξ.1).1
@@ -189,7 +189,7 @@ theorem exists_stationary_uniform (hT : IsStandingTree T) {n : ℕ}
   have : Countable W := hW.to_subtype
   obtain ⟨w, hw⟩ :=
     (isStationary_iUnion_iff_of_countable Omega1.cof_ne_aleph0).mp (hζ.mono hcover)
-  refine ⟨S ∩ tup ⁻¹' {w.1}, ζ, w.1, hw, fun ξ hξ ↦ ?_⟩
+  refine ⟨S ∩ tup ⁻¹' {w.val}, ζ, w.val, hw, fun ξ hξ ↦ ?_⟩
   obtain ⟨⟨hξC, hξζ⟩, hξw⟩ := hξ
   have hz : zeta ξ = ζ := hξζ
   obtain ⟨hlt, hdiff⟩ := hzeta ξ hξC

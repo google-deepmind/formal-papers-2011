@@ -151,22 +151,22 @@ include hPFA hCc
 /-- **The fragmented Aronszajn lines are bqo** under embeddability (`PFA`, relative to
 `HypC C`). -/
 theorem isBQO_isFragmented (hC : HypC C) :
-    IsBQO (fun A B : {A : LinOrd.{u} // IsFragmented C A} ↦ Emb A.1 B.1) :=
-  IsBQO.of_reflect (fun A ↦ (⟨A.1, inH_of_isFragmented hPFA hCc hC A.2⟩ : EmbQ (InH C)))
+    IsBQO (fun A B : {A : LinOrd.{u} // IsFragmented C A} ↦ Emb A.val B.val) :=
+  IsBQO.of_reflect (fun A ↦ (⟨A.val, inH_of_isFragmented hPFA hCc hC A.property⟩ : EmbQ (InH C)))
     (fun _ _ hAB ↦ hAB) (inH_bqo hC)
 
 /-- **[MR] Theorem 4.8, relative to `HypC C`**: under `PFA`, the Aronszajn lines (carriers in
 `Type u`) are bqo under embeddability. -/
 theorem isBQO_aronszajnLine_of_hypC (hC : HypC C) :
-    IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Emb A.1 B.1) := by
+    IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Emb A.val B.val) := by
   classical
   have key : ∀ A : {L : LinOrd.{u} // Order.IsAronszajnLine L},
       ∃ s : PUnit.{1} ⊕ EmbQ (InH C),
-        Sum.elim (fun _ ↦ Emb (MooreEta C) A.1) (fun X : EmbQ (InH C) ↦ Equi A.1 X.1) s := by
+        Sum.elim (fun _ ↦ Emb (MooreEta C) A.val) (fun X : EmbQ (InH C) ↦ Equi A.val X.val) s := by
     intro A
-    by_cases hη : Emb (MooreEta C) A.1
+    by_cases hη : Emb (MooreEta C) A.val
     · exact ⟨Sum.inl PUnit.unit, hη⟩
-    · exact ⟨Sum.inr ⟨A.1, inH_of_isFragmented hPFA hCc hC ⟨A.2, hη⟩⟩, Equi.refl _⟩
+    · exact ⟨Sum.inr ⟨A.val, inH_of_isFragmented hPFA hCc hC ⟨A.property, hη⟩⟩, Equi.refl _⟩
   choose σ hσ using key
   refine IsBQO.of_reflect σ (fun A B hAB ↦ ?_)
     (IsBQO.sum (bqo_of_wellFoundedLT PUnit.{1}) (inH_bqo hC))
@@ -178,10 +178,10 @@ theorem isBQO_aronszajnLine_of_hypC (hC : HypC C) :
   intro hAB hA hB
   cases hAB with
   | inl _ =>
-    exact Emb.trans (theorem_1_4 hPFA hCc A.2) (hB : Emb (MooreEta C) B.1)
+    exact Emb.trans (theorem_1_4 hPFA hCc A.property) (hB : Emb (MooreEta C) B.val)
   | @inr X Y hXY =>
-    have hXY' : Emb X.1 Y.1 := hXY
-    exact (hA : Equi A.1 X.1).1.trans (hXY'.trans (hB : Equi B.1 Y.1).2)
+    have hXY' : Emb X.val Y.val := hXY
+    exact (hA : Equi A.val X.val).1.trans (hXY'.trans (hB : Equi B.val Y.val).2)
 
 variable [DenselyOrdered C]
 
@@ -189,16 +189,16 @@ variable [DenselyOrdered C]
 lines with carriers in `Type u` are bqo under embeddability, in the locally-constant-map form
 `PaperLib.Order.BQO.IsBQO`. -/
 theorem theorem_4_8_of_isCountryman :
-    IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
+    IsBQO (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.val ↪o B.val)) :=
   isBQO_aronszajnLine_of_hypC hPFA hCc (hypC_of_pfa hPFA hCc)
 
 /-- **[MR] Theorem 4.8** for a given densely ordered Countryman line `C`, stated with
 `Descriptive.IsBetterQuasiOrder`. -/
 theorem isBetterQuasiOrder_of_isCountryman :
     Descriptive.IsBetterQuasiOrder
-      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) := by
+      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.val ↪o B.val)) := by
   have : IsTrans {L : LinOrd.{u} // Order.IsAronszajnLine L}
-      (fun A B ↦ Nonempty (A.1 ↪o B.1)) := ⟨fun _ _ _ ⟨f⟩ ⟨g⟩ ↦ ⟨f.trans g⟩⟩
+      (fun A B ↦ Nonempty (A.val ↪o B.val)) := ⟨fun _ _ _ ⟨f⟩ ⟨g⟩ ↦ ⟨f.trans g⟩⟩
   rw [← isBQO_iff_isBetterQuasiOrder]
   exact theorem_4_8_of_isCountryman hPFA hCc
 
@@ -206,7 +206,7 @@ theorem isBetterQuasiOrder_of_isCountryman :
 are well-quasi-ordered by embeddability. -/
 theorem theorem_1_2_of_isCountryman :
     WellQuasiOrdered
-      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1)) :=
+      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.val ↪o B.val)) :=
   (theorem_4_8_of_isCountryman hPFA hCc).wellQuasiOrdered
 
 /-- **[MR] Theorem 1.2**, sequence form, for a given densely ordered Countryman line `C`: in
@@ -218,13 +218,13 @@ theorem theorem_1_2_seq_of_isCountryman (A : ℕ → Type u) [∀ n, LinearOrder
 /-- **[MR] Theorem 4.8 for the literal class `𝒜`** of [MR] §1 (countable orders included),
 for a given densely ordered Countryman line `C`. -/
 theorem theorem_4_8_literal_of_isCountryman :
-    IsBQO (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) :=
+    IsBQO (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.val ↪o B.val)) :=
   isBQO_literal_of_isBQO (theorem_4_8_of_isCountryman hPFA hCc)
 
 /-- **[MR] Theorem 1.2 for the literal class `𝒜`** of [MR] §1, for a given densely ordered
 Countryman line `C`. -/
 theorem theorem_1_2_literal_of_isCountryman :
-    WellQuasiOrdered (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.1 ↪o B.1)) :=
+    WellQuasiOrdered (fun A B : {L : LinOrd.{u} // IsLiteralA L} ↦ Nonempty (A.val ↪o B.val)) :=
   (theorem_4_8_literal_of_isCountryman hPFA hCc).wellQuasiOrdered
 
 end Theorem48

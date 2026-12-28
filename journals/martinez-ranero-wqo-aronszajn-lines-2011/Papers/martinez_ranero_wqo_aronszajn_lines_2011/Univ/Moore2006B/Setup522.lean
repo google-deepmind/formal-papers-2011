@@ -127,7 +127,7 @@ theorem npCode_injective : Function.Injective (npCode : Node.{u} Bool × ℕ →
 
 /-- The code of a set `F` of node-colour pairs. -/
 noncomputable def fCode (F : Set (Node.{u} Bool × ℕ)) : ZFSet.{u} :=
-  ZFSet.range fun p : F ↦ npCode p.1
+  ZFSet.range fun p : F ↦ npCode p.val
 
 theorem npCode_mem_fCode {F : Set (Node.{u} Bool × ℕ)} {p : Node.{u} Bool × ℕ} :
     npCode p ∈ fCode F ↔ p ∈ F := by
@@ -141,7 +141,7 @@ theorem fCode_injective : Function.Injective (fCode : Set (Node.{u} Bool × ℕ)
 
 theorem fCode_mem {M : Set ZFSet.{u}} (hM : IsBasic M) {F : Set (Node.{u} Bool × ℕ)}
     (hF : F.Finite) (h : ∀ p ∈ F, nodeCode p.1 ∈ M) : fCode F ∈ M := by
-  have hcoe : (fCode F : Set ZFSet.{u}) = range fun p : F ↦ npCode p.1 := by
+  have hcoe : (fCode F : Set ZFSet.{u}) = range fun p : F ↦ npCode p.val := by
     ext x
     exact ZFSet.mem_range
   have := hF.to_subtype

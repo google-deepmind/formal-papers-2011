@@ -101,7 +101,7 @@ theorem countable_Iio_omega1 (a : (Cardinal.aleph.{u} 1).ord.ToType) : (Set.Iio 
   rw [h1]
   refine Set.Countable.image ?_ _
   have hlt : ((ToType.mk.symm a : Set.Iio (Cardinal.aleph.{u} 1).ord) : Ordinal.{u}) < ω₁ :=
-    lt_of_lt_of_eq (ToType.mk.symm a).2 (Cardinal.ord_aleph 1)
+    lt_of_lt_of_eq (ToType.mk.symm a).property (Cardinal.ord_aleph 1)
   have hc := countable_Iio_of_lt_omega_one hlt
   have : (Set.Iio (ToType.mk.symm a)) = (Subtype.val ⁻¹' Set.Iio
       ((ToType.mk.symm a : Set.Iio (Cardinal.aleph.{u} 1).ord) : Ordinal.{u})) := by
@@ -250,9 +250,9 @@ private theorem dual (h : NoBad A) : NoBad Aᵒᵈ := by
   let T : Set A := {a | toDual a ∈ S}
   have hT : T.Countable := by
     refine h.countable_of_emb_real T (Emb.ofStrictMono
-      (fun a : T ↦ -(g ⟨toDual a.1, a.2⟩)) fun a a' haa' ↦ ?_)
-    have : (⟨toDual a'.1, a'.2⟩ : S) < ⟨toDual a.1, a.2⟩ := by
-      change toDual a'.1 < toDual a.1
+      (fun a : T ↦ -(g ⟨toDual a.val, a.property⟩)) fun a a' haa' ↦ ?_)
+    have : (⟨toDual a'.val, a'.property⟩ : S) < ⟨toDual a.val, a.property⟩ := by
+      change toDual a'.val < toDual a.val
       exact toDual_lt_toDual.mpr haa'
     exact neg_lt_neg (g.lt_iff_lt.mpr this)
   exact (hT.image toDual).mono (fun x (hx : x ∈ S) ↦ (⟨ofDual x, hx, rfl⟩ : x ∈ toDual '' T))
@@ -265,7 +265,7 @@ private theorem of_cover {L : Type u} [LinearOrder L] {ι : Type w} [Countable �
     intro W _ hn hW hP ⟨f⟩
     obtain ⟨n, hn'⟩ := exists_not_countable_of_forall_exists_mem hW (fun n ↦ f ⁻¹' S n)
       (fun a ↦ hcov (f a))
-    exact hn n ((hP _ hn').trans (Emb.ofStrictMono (fun a : f ⁻¹' S n ↦ (⟨f a, a.2⟩ : S n))
+    exact hn n ((hP _ hn').trans (Emb.ofStrictMono (fun a : f ⁻¹' S n ↦ (⟨f a, a.property⟩ : S n))
       fun a b hab ↦ f.lt_iff_lt.mpr hab))
   refine ⟨hω _ (fun n ↦ (h n).not_emb_omega1) not_countable_omega1
       (fun P hP ↦ nonempty_omega1_orderEmbedding_of_not_countable P hP), ?_, ?_⟩
@@ -276,11 +276,11 @@ private theorem of_cover {L : Type u} [LinearOrder L] {ι : Type w} [Countable �
       nonempty_omega1_orderEmbedding_of_not_countable _
         (fun hc ↦ hP ((hc.image toDual).mono fun x (hx : x ∈ P) ↦
           (⟨ofDual x, hx, rfl⟩ : x ∈ toDual '' (ofDual ⁻¹' P))))
-    exact this.dual.trans (Emb.ofStrictMono (fun a ↦ ⟨toDual (ofDual a).1, (ofDual a).2⟩)
+    exact this.dual.trans (Emb.ofStrictMono (fun a ↦ ⟨toDual (ofDual a).val, (ofDual a).property⟩)
       fun a b hab ↦ hab)
   · intro T ⟨g⟩
     have hc : ∀ n, ({y : S n | (y : L) ∈ T} : Set (S n)).Countable := fun n ↦
-      (h n).countable_of_emb_real _ (Emb.ofStrictMono (fun y ↦ g ⟨y.1.1, y.2⟩)
+      (h n).countable_of_emb_real _ (Emb.ofStrictMono (fun y ↦ g ⟨y.val.val, y.property⟩)
         fun a b hab ↦ g.lt_iff_lt.mpr hab)
     refine (Set.countable_iUnion fun n ↦ (hc n).image Subtype.val).mono fun x hx ↦ ?_
     obtain ⟨n, hn⟩ := hcov x
@@ -297,16 +297,16 @@ private theorem sum (hA : NoBad A) (hB : NoBad B) : NoBad (A ⊕ₗ B) := by
     · exact ⟨false, b, rfl⟩
   · cases b
     · change NoBad (Set.range (fun b : B ↦ (toLex (Sum.inr b) : A ⊕ₗ B)))
-      refine hB.of_emb (Emb.ofStrictMono (fun y ↦ (Classical.choose y.2)) fun y y' hyy' ↦ ?_)
-      have h1 := Classical.choose_spec y.2
-      have h2 := Classical.choose_spec y'.2
+      refine hB.of_emb (Emb.ofStrictMono (fun y ↦ (Classical.choose y.property)) fun y y' hyy' ↦ ?_)
+      have h1 := Classical.choose_spec y.property
+      have h2 := Classical.choose_spec y'.property
       have : (y : A ⊕ₗ B) < y' := hyy'
       rw [← h1, ← h2] at this
       simpa using this
     · change NoBad (Set.range (fun a : A ↦ (toLex (Sum.inl a) : A ⊕ₗ B)))
-      refine hA.of_emb (Emb.ofStrictMono (fun y ↦ (Classical.choose y.2)) fun y y' hyy' ↦ ?_)
-      have h1 := Classical.choose_spec y.2
-      have h2 := Classical.choose_spec y'.2
+      refine hA.of_emb (Emb.ofStrictMono (fun y ↦ (Classical.choose y.property)) fun y y' hyy' ↦ ?_)
+      have h1 := Classical.choose_spec y.property
+      have h2 := Classical.choose_spec y'.property
       have : (y : A ⊕ₗ B) < y' := hyy'
       rw [← h1, ← h2] at this
       simpa using this
@@ -348,12 +348,12 @@ private theorem not_emb_omega1_lex (hA : ¬ Emb (Cardinal.aleph.{0} 1).ord.ToTyp
     obtain ⟨t, -, ht⟩ := this
     apply hB
     refine Emb.trans (nonempty_omega1_orderEmbedding_of_not_countable _ ht) (Emb.ofStrictMono
-      (fun b ↦ (ofLex (f b.1)).2) fun b b' hbb' ↦ ?_)
-    have h1 := f.lt_iff_lt.mpr (show b.1 < b'.1 from hbb')
-    have e : π b.1 = π b'.1 := b.2.trans b'.2.symm
+      (fun b ↦ (ofLex (f b.val)).2) fun b b' hbb' ↦ ?_)
+    have h1 := f.lt_iff_lt.mpr (show b.val < b'.val from hbb')
+    have e : π b.val = π b'.val := b.property.trans b'.property.symm
     revert h1 e
     simp only [π]
-    generalize f b.1 = p; generalize f b'.1 = p'
+    generalize f b.val = p; generalize f b'.val = p'
     obtain ⟨p1, p2⟩ := p; obtain ⟨p1', p2'⟩ := p'
     intro h1 e
     rcases Prod.Lex.toLex_lt_toLex.mp h1 with h' | ⟨-, h'⟩
@@ -361,7 +361,7 @@ private theorem not_emb_omega1_lex (hA : ¬ Emb (Cardinal.aleph.{0} 1).ord.ToTyp
     · exact h'
   · apply hA
     exact Emb.trans (nonempty_omega1_orderEmbedding_of_not_countable T hT)
-      (Emb.ofStrictMono (fun a ↦ π a.1) fun a b hab ↦ b.2 a.1 hab)
+      (Emb.ofStrictMono (fun a ↦ π a.val) fun a b hab ↦ b.property a.val hab)
 
 /-- No uncountable real type in a lexicographic product of orders without one. -/
 private theorem countable_of_emb_real_lex (hA : ∀ S : Set A, Emb S ℝ → S.Countable)
@@ -370,7 +370,7 @@ private theorem countable_of_emb_real_lex (hA : ∀ S : Set A, Emb S ℝ → S.C
   obtain ⟨g⟩ := hS
   let π : A ×ₗ B → A := fun p ↦ (ofLex p).1
   let X : Set A := π '' S
-  have hs : ∀ x : X, ∃ p ∈ S, π p = x := fun x ↦ x.2
+  have hs : ∀ x : X, ∃ p ∈ S, π p = x := fun x ↦ x.property
   choose s hsS hsπ using hs
   have hX : X.Countable := hA X (Emb.ofStrictMono (fun x ↦ g ⟨s x, hsS x⟩) fun x x' hxx' ↦ by
     apply g.lt_iff_lt.mpr
@@ -385,8 +385,8 @@ private theorem countable_of_emb_real_lex (hA : ∀ S : Set A, Emb S ℝ → S.C
     have e2 : p1' = x' := h2
     exact Prod.Lex.toLex_lt_toLex.mpr (Or.inl (by rw [e1, e2]; exact hxx')))
   have hT : ∀ x : A, ({b : B | toLex (x, b) ∈ S} : Set B).Countable := fun x ↦
-    hB _ (Emb.ofStrictMono (fun b ↦ g ⟨toLex (x, b.1), b.2⟩) fun b b' hbb' ↦
-      g.lt_iff_lt.mpr (show toLex (x, b.1) < toLex (x, b'.1) from
+    hB _ (Emb.ofStrictMono (fun b ↦ g ⟨toLex (x, b.val), b.property⟩) fun b b' hbb' ↦
+      g.lt_iff_lt.mpr (show toLex (x, b.val) < toLex (x, b'.val) from
         Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, hbb'⟩)))
   refine (hX.biUnion fun x _ ↦ (hT x).image fun b ↦ toLex (x, b)).mono fun p hp ↦ ?_
   obtain ⟨p1, p2⟩ := p
@@ -416,9 +416,9 @@ theorem isAronszajnLine_or_countable_iff :
         IsEmpty ((Cardinal.aleph.{w} 1).ord.ToTypeᵒᵈ ↪o A) ∧
         ∀ S : Set A, Nonempty (S ↪o ℝ) → S.Countable := by
   rw [← NoBad.iff_isAronszajnLine_or_countable]
-  refine ⟨fun h ↦ ⟨?_, ?_, h.3⟩, fun h ↦ ⟨?_, ?_, h.2.2⟩⟩
-  · exact not_nonempty_iff.mp fun h' ↦ h.1 (emb_omega1_iff.{w, 0}.mp h')
-  · exact not_nonempty_iff.mp fun h' ↦ h.2 (emb_omega1_dual_iff.{w, 0}.mp h')
+  refine ⟨fun h ↦ ⟨?_, ?_, h.countable_of_emb_real⟩, fun h ↦ ⟨?_, ?_, h.2.2⟩⟩
+  · exact not_nonempty_iff.mp fun h' ↦ h.not_emb_omega1 (emb_omega1_iff.{w, 0}.mp h')
+  · exact not_nonempty_iff.mp fun h' ↦ h.not_emb_omega1_dual (emb_omega1_dual_iff.{w, 0}.mp h')
   · exact fun h' ↦ (not_nonempty_iff.mpr h.1) (emb_omega1_iff.{0, w}.mp h')
   · exact fun h' ↦ (not_nonempty_iff.mpr h.2.1) (emb_omega1_dual_iff.{0, w}.mp h')
 
@@ -526,10 +526,10 @@ private theorem countable_of_HS {L : LinOrd.{u}} (h : HS L) :
       by_contra hc
       apply h1
       refine Emb.trans (nonempty_omega1_orderEmbedding_of_wellFoundedLT W' hc) (Emb.ofStrictMono
-        (fun w : W' ↦ toLex (⟨w.1, Classical.choice w.2⟩ : Σ w, A w)) fun w w' hww' ↦ ?_)
+        (fun w : W' ↦ toLex (⟨w.val, Classical.choice w.property⟩ : Σ w, A w)) fun w w' hww' ↦ ?_)
       exact Sigma.Lex.left _ _ hww'
-    let φ : (Σₗ w, A w) → Σ w : W', (A w.1 : Type u) := fun x ↦
-      Sigma.mk (β := fun w : W' ↦ (A w.1 : Type u))
+    let φ : (Σₗ w, A w) → Σ w : W', (A w.val : Type u) := fun x ↦
+      Sigma.mk (β := fun w : W' ↦ (A w.val : Type u))
         (⟨(ofLex x).1, Nonempty.intro (ofLex x).2⟩ : W') (ofLex x).2
     have : Function.Injective φ := by
       intro x y hxy
@@ -551,10 +551,10 @@ private theorem countable_of_HS {L : LinOrd.{u}} (h : HS L) :
       have : Emb (Cardinal.aleph.{u} 1).ord.ToType W'ᵒᵈ :=
         nonempty_omega1_orderEmbedding_of_wellFoundedLT W'ᵒᵈ hc
       refine (emb_dual_right.mp this).trans (Emb.ofStrictMono
-        (fun w : W' ↦ toLex (⟨w.1, Classical.choice w.2⟩ : Σ w, A w)) fun w w' hww' ↦ ?_)
+        (fun w : W' ↦ toLex (⟨w.val, Classical.choice w.property⟩ : Σ w, A w)) fun w w' hww' ↦ ?_)
       exact Sigma.Lex.left _ _ hww'
-    let φ : (Σₗ w, A w) → Σ w : W', (A w.1 : Type u) := fun x ↦
-      Sigma.mk (β := fun w : W' ↦ (A w.1 : Type u))
+    let φ : (Σₗ w, A w) → Σ w : W', (A w.val : Type u) := fun x ↦
+      Sigma.mk (β := fun w : W' ↦ (A w.val : Type u))
         (⟨(ofLex x).1, Nonempty.intro (ofLex x).2⟩ : W') (ofLex x).2
     have : Function.Injective φ := by
       intro x y hxy
@@ -634,8 +634,8 @@ private theorem not_sep_refl {S : Set L} {x : L} (hx : x ∉ S) : ¬ Sep S x x :
 
 /-- The equivalence "not separated by `S`" on `L ∖ S`. -/
 private def sepSetoid (S : Set L) : Setoid {x : L // x ∉ S} where
-  r x y := ¬ Sep S x.1 y.1
-  iseqv := ⟨fun x ↦ not_sep_refl x.2, not_sep_symm, not_sep_trans⟩
+  r x y := ¬ Sep S x.val y.val
+  iseqv := ⟨fun x ↦ not_sep_refl x.property, not_sep_symm, not_sep_trans⟩
 
 /-- A set pairwise separated by points of a countable set embeds into `ℝ`. -/
 private theorem emb_real_of_separated (S : Set L) (hS : S.Countable) (R : Set L)
@@ -647,7 +647,7 @@ private theorem emb_real_of_separated (S : Set L) (hS : S.Countable) (R : Set L)
   let φ : L → ℝ := fun r ↦ ∑' n, (T r).indicator w n
   have hsum : ∀ r, Summable ((T r).indicator w) := fun r ↦ hw.indicator _
   refine Emb.ofStrictMono (fun r : R ↦ φ r) fun r r' hrr' ↦ ?_
-  obtain ⟨d, hd, h1, h2⟩ := hsep r.1 r.2 r'.1 r'.2 hrr'
+  obtain ⟨d, hd, h1, h2⟩ := hsep r.val r.property r'.val r'.property hrr'
   refine Summable.tsum_lt_tsum (i := e ⟨d, hd⟩) (fun n ↦ ?_) ?_ (hsum _) (hsum _)
   · by_cases hn : n ∈ T r
     · have hn' : n ∈ T r' := by
@@ -670,7 +670,7 @@ representatives of the classes of `L ∖ S` modulo "not separated by `S`". -/
 private theorem exists_reps (hreal : ∀ S : Set L, Emb S ℝ → S.Countable) {S : Set L}
     (hS : S.Countable) :
     ∃ R : Set L, R.Countable ∧ ∀ x, x ∉ S → ∃ r ∈ R, r ∉ S ∧ ¬ Sep S x r := by
-  let rep : Quotient (sepSetoid S) → L := fun q ↦ q.out.1
+  let rep : Quotient (sepSetoid S) → L := fun q ↦ q.out.val
   refine ⟨Set.range rep, hreal _ (emb_real_of_separated S hS _ ?_), fun x hx ↦ ?_⟩
   · rintro _ ⟨q, rfl⟩ _ ⟨q', rfl⟩ hlt
     have hne : q ≠ q' := by rintro rfl; exact lt_irrefl _ hlt
@@ -680,8 +680,8 @@ private theorem exists_reps (hreal : ∀ S : Set L, Emb S ℝ → S.Countable) {
       rw [← Quotient.out_eq q, ← Quotient.out_eq q']
       exact Quotient.sound hc
     obtain ⟨d, hd, h1, h2⟩ := hsep
-    have hq : rep q ∉ S := q.out.2
-    have hq' : rep q' ∉ S := q'.out.2
+    have hq : rep q ∉ S := q.out.property
+    have hq' : rep q' ∉ S := q'.out.property
     refine ⟨d, hd, ?_, ?_⟩
     · rcases h1 with h1 | h1
       · exact lt_of_le_of_ne h1 (fun h ↦ hq (h ▸ hd))
@@ -694,7 +694,7 @@ private theorem exists_reps (hreal : ∀ S : Set L, Emb S ℝ → S.Countable) {
         · exact absurd (le_antisymm h2 h1 ▸ hd) hq
         · exact absurd (lt_of_lt_of_le hlt (le_trans h1 h2)) (lt_irrefl _)
       · exact lt_of_le_of_ne h2 (fun h ↦ hq' (h ▸ hd))
-  · refine ⟨rep ⟦⟨x, hx⟩⟧, ⟨_, rfl⟩, (Quotient.out ⟦(⟨x, hx⟩ : {x // x ∉ S})⟧).2, ?_⟩
+  · refine ⟨rep ⟦⟨x, hx⟩⟧, ⟨_, rfl⟩, (Quotient.out ⟦(⟨x, hx⟩ : {x // x ∉ S})⟧).property, ?_⟩
     have := Quotient.mk_out (s := sepSetoid S) (⟨x, hx⟩ : {x // x ∉ S})
     exact not_sep_symm this
 
@@ -724,10 +724,10 @@ private theorem exists_rep_mem_closeStep {S : Set L} (hS : S.Countable) {x : L} 
 /-- The closing-off sequence `D a = ⋃_{b < a} closeStep (D b)` along `ω₁`. -/
 private noncomputable def closeSeq : (Cardinal.aleph.{u} 1).ord.ToType → Set L :=
   (wellFounded_lt (α := (Cardinal.aleph.{u} 1).ord.ToType)).fix fun a IH ↦
-    ⋃ b : Set.Iio a, closeStep hreal (IH b.1 b.2)
+    ⋃ b : Set.Iio a, closeStep hreal (IH b.val b.property)
 
 private theorem closeSeq_eq (a : (Cardinal.aleph.{u} 1).ord.ToType) :
-    closeSeq hreal a = ⋃ b : Set.Iio a, closeStep hreal (closeSeq hreal b.1) :=
+    closeSeq hreal a = ⋃ b : Set.Iio a, closeStep hreal (closeSeq hreal b.val) :=
   (wellFounded_lt (α := (Cardinal.aleph.{u} 1).ord.ToType)).fix_eq _ a
 
 private theorem closeSeq_countable (a : (Cardinal.aleph.{u} 1).ord.ToType) :
@@ -736,7 +736,7 @@ private theorem closeSeq_countable (a : (Cardinal.aleph.{u} 1).ord.ToType) :
   | _ a ih =>
     rw [closeSeq_eq]
     have : Countable (Set.Iio a) := (countable_Iio_omega1 a).to_subtype
-    exact Set.countable_iUnion fun b ↦ closeStep_countable hreal (ih b.1 b.2)
+    exact Set.countable_iUnion fun b ↦ closeStep_countable hreal (ih b.val b.property)
 
 private theorem closeStep_subset_closeSeq {a b : (Cardinal.aleph.{u} 1).ord.ToType} (h : a < b) :
     closeStep hreal (closeSeq hreal a) ⊆ closeSeq hreal b := by
@@ -779,17 +779,17 @@ private theorem exists_mem_closeSeq (x : L) : ∃ a, x ∈ closeSeq hreal a := b
       · exact Or.inr h
     apply h2
     refine (Emb.dual (nonempty_omega1_orderEmbedding_of_not_countable Q hQ)).trans
-      (Emb.ofStrictMono (fun a : Qᵒᵈ ↦ r (ofDual a).1) fun a b hab ↦ ?_)
-    have hab' : (ofDual b).1 < (ofDual a).1 := hab
+      (Emb.ofStrictMono (fun a : Qᵒᵈ ↦ r (ofDual a).val) fun a b hab ↦ ?_)
+    have hab' : (ofDual b).val < (ofDual a).val := hab
     have := key _ _ hab'
-    have hb : x < r (ofDual b).1 := (ofDual b).2
+    have hb : x < r (ofDual b).val := (ofDual b).property
     by_contra hc
     exact this ⟨Or.inl hb.le, Or.inr (not_lt.mp hc)⟩
   · apply h1
     refine Emb.trans (nonempty_omega1_orderEmbedding_of_not_countable P hP)
-      (Emb.ofStrictMono (fun a : P ↦ r a.1) fun a b hab ↦ ?_)
-    have := key a.1 b.1 hab
-    have ha : r a.1 < x := a.2
+      (Emb.ofStrictMono (fun a : P ↦ r a.val) fun a b hab ↦ ?_)
+    have := key a.val b.val hab
+    have ha : r a.val < x := a.property
     by_contra hc
     exact this ⟨Or.inr (not_lt.mp hc), Or.inl ha.le⟩
 

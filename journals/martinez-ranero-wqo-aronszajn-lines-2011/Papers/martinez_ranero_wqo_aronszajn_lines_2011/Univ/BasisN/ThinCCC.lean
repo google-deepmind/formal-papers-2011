@@ -83,12 +83,12 @@ def BinCond (E : Set Omega1.{u}) (Z : Set (Node.{u} β)) : Type u :=
   {p : Finset (Node.{u} β) // (p : Set (Node.{u} β)) ⊆ Z ∧ IsBinMeet E (p : Set (Node.{u} β))}
 
 instance (E : Set Omega1.{u}) (Z : Set (Node.{u} β)) : Preorder (BinCond E Z) where
-  le p q := q.1 ⊆ p.1
+  le p q := q.val ⊆ p.val
   le_refl _ := Finset.Subset.refl _
   le_trans _ _ _ hpq hqr := Finset.Subset.trans hqr hpq
 
 theorem BinCond.le_def {E : Set Omega1.{u}} {Z : Set (Node.{u} β)} {p q : BinCond E Z} :
-    p ≤ q ↔ q.1 ⊆ p.1 :=
+    p ≤ q ↔ q.val ⊆ p.val :=
   Iff.rfl
 
 /-! ### Step 2: tails start high -/
@@ -375,17 +375,18 @@ theorem hasCCC_binCond {R : Set (Node.{u} β)} (hR : IsATree R) {E : Set Omega1.
   obtain ⟨p, hpinj, hpA⟩ := Minimality.exists_injective_omega1 hAunc
   -- Step 1: Δ-system
   obtain ⟨J, -, r, hJunc, hrJ, hJpw⟩ :=
-    exists_not_countable_pairwise_inter_eq (F := fun ν ↦ (p ν).1) Omega1.not_countable_univ
+    exists_not_countable_pairwise_inter_eq (F := fun ν ↦ (p ν).val) Omega1.not_countable_univ
   obtain ⟨g, hginj, hgJ⟩ := Minimality.exists_injective_omega1 hJunc
   obtain ⟨ξ, η, hne, hbin⟩ := exists_ne_isBinMeet_union hR hE hZR hZa
-    (q := fun ξ ↦ (p (g ξ)).1) (fun ξ ↦ (p (g ξ)).2.1) (fun ξ ↦ (p (g ξ)).2.2) (r := r)
+    (q := fun ξ ↦ (p (g ξ)).val) (fun ξ ↦ (p (g ξ)).property.1) (fun ξ ↦ (p (g ξ)).property.2)
+    (r := r)
     (fun ξ ↦ hrJ _ (hgJ ξ)) fun ξ η hne x hxξ hxη ↦ by
-      have hx : x ∈ (p (g ξ)).1 ∩ (p (g η)).1 := Finset.mem_inter.mpr ⟨hxξ, hxη⟩
+      have hx : x ∈ (p (g ξ)).val ∩ (p (g η)).val := Finset.mem_inter.mpr ⟨hxξ, hxη⟩
       rwa [hJpw (hgJ ξ) (hgJ η) (hginj.ne hne)] at hx
   have hne' : p (g ξ) ≠ p (g η) := (hpinj.comp hginj).ne hne
-  refine hA (hpA (g ξ)) (hpA (g η)) hne' ⟨⟨(p (g ξ)).1 ∪ (p (g η)).1, ?_, ?_⟩, ?_, ?_⟩
+  refine hA (hpA (g ξ)) (hpA (g η)) hne' ⟨⟨(p (g ξ)).val ∪ (p (g η)).val, ?_, ?_⟩, ?_, ?_⟩
   · rw [Finset.coe_union]
-    exact union_subset (p (g ξ)).2.1 (p (g η)).2.1
+    exact union_subset (p (g ξ)).property.1 (p (g η)).property.1
   · rw [Finset.coe_union]
     exact hbin
   · exact Finset.subset_union_left

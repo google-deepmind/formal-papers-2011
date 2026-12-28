@@ -99,7 +99,7 @@ theorem ordConnected_image_val {A : Type u} [LinearOrder A] {I : Set A} (hI : I.
     {J : Set I} (hJ : J.OrdConnected) : (Subtype.val '' J).OrdConnected := by
   refine ⟨?_⟩
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ z ⟨haz, hzb⟩
-  have hzI : z ∈ I := hI.out a.2 b.2 ⟨haz, hzb⟩
+  have hzI : z ∈ I := hI.out a.property b.property ⟨haz, hzb⟩
   exact ⟨⟨z, hzI⟩, hJ.out ha hb ⟨haz, hzb⟩, rfl⟩
 
 /-- Mixedness is inherited by intervals. -/
@@ -110,15 +110,15 @@ theorem mixed_interval {C : Type u} [LinearOrder C] {A : Type u} [LinearOrder A]
   have hJ'u : ¬ (Subtype.val '' J).Countable := fun h ↦
     hJu ((h.preimage Subtype.val_injective).mono (subset_preimage_image _ _))
   obtain ⟨⟨e⟩, ⟨e'⟩⟩ := hmix _ hJ'c hJ'u
-  have memI : ∀ w : (Subtype.val '' J : Set A), w.1 ∈ I := fun w ↦ by
-    obtain ⟨a, -, ha⟩ := w.2
-    exact ha ▸ a.2
-  have memJ : ∀ w : (Subtype.val '' J : Set A), (⟨w.1, memI w⟩ : I) ∈ J := fun w ↦ by
-    obtain ⟨a, haJ, ha⟩ := w.2
-    have : a = ⟨w.1, memI w⟩ := Subtype.ext ha
+  have memI : ∀ w : (Subtype.val '' J : Set A), w.val ∈ I := fun w ↦ by
+    obtain ⟨a, -, ha⟩ := w.property
+    exact ha ▸ a.property
+  have memJ : ∀ w : (Subtype.val '' J : Set A), (⟨w.val, memI w⟩ : I) ∈ J := fun w ↦ by
+    obtain ⟨a, haJ, ha⟩ := w.property
+    have : a = ⟨w.val, memI w⟩ := Subtype.ext ha
     exact this ▸ haJ
   let f : (Subtype.val '' J : Set A) ↪o J :=
-    OrderEmbedding.ofStrictMono (fun w ↦ ⟨⟨w.1, memI w⟩, memJ w⟩) fun _ _ h ↦ h
+    OrderEmbedding.ofStrictMono (fun w ↦ ⟨⟨w.val, memI w⟩, memJ w⟩) fun _ _ h ↦ h
   exact ⟨⟨e.trans f⟩, ⟨e'.trans f⟩⟩
 
 /-- **Mixed lines, TFAE** (`PFA`). For a Countryman line `C` and an Aronszajn line `A`, the
